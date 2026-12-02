@@ -50,7 +50,7 @@ In our lab, we explore how neurosymbolic methods, probabilistic inference, and l
 
 **Example Work:**
 
-- **CaptainCook4D**: Egocentric 4D dataset for procedural task understanding (NeurIPS'24, DMLR'23)
+- **[CaptainCook4D](/projects/CaptainCook4D/)**: Egocentric 4D dataset for procedural task understanding (NeurIPS'24, DMLR'23)
 - **Explainable Activity Recognition**: Interpretable models for human activity understanding (TiiS'23)
 - **Neurosymbolic Models for Activity Recognition and Image Classification**: Deep dependency networks for multi-label classification in images and videoss (AISTATS'24)
 
@@ -76,7 +76,7 @@ In our lab, we explore how neurosymbolic methods, probabilistic inference, and l
 **Example Work:**
 
 - **Predictive Task Guidance in AR**: Real-time guidance systems for complex tasks (IEEE VR'24)
-- **CaptainCook4D**: Egocentric 4D dataset for procedural task understanding (NeurIPS'24, DMLR'23)
+- **[CaptainCook4D](/projects/CaptainCook4D/)**: Egocentric 4D dataset for procedural task understanding (NeurIPS'24, DMLR'23)
 - **Real-time AR Guidance Systems**: Built systems accelerating task completion (DARPA PTG)
 
 ---

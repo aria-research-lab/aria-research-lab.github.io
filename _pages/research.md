@@ -35,7 +35,7 @@ Our core research agenda focuses on **neuro-symbolic reasoning and probabilistic
 
 ## Neuro-Symbolic Reasoning and Probabilistic Inference
 
-{% include research_pillar_bar.liquid pillar="Neuro-Symbolic Reasoning and Probabilistic Inference" resources="NeuPI|https://github.com/Shivvrat/NeuPI|fa-brands fa-github;NeuPI Docs|https://neupi.readthedocs.io/en/latest/|fa-solid fa-book;L2C|https://github.com/brijml/L2C|fa-brands fa-github" %}
+{% include research_pillar_bar.liquid pillar="Neuro-Symbolic Reasoning and Probabilistic Inference" resources="NeuPI Project|/projects/neupi/|fa-solid fa-globe;Neural Dual Bounds|/projects/neural-dual-bounds/|fa-solid fa-globe;L2C Project|/projects/l2c/|fa-solid fa-globe;NeuPI Docs|https://neupi.readthedocs.io/en/latest/|fa-solid fa-book;All Projects|/projects/|fa-solid fa-folder-open" %}
 
 We develop learning-based and optimization-based methods for reasoning under uncertainty in structured probabilistic models. Our research combines neural networks with probabilistic inference, symbolic structure, classical algorithms, and mathematical optimization to improve the efficiency and scalability of challenging inference tasks. Rather than committing to a single computational paradigm, we study how learned and algorithmic components can be combined at different levels of the inference pipeline.
 
@@ -57,18 +57,18 @@ Our work currently spans three complementary directions:
 
 Neural approximation treats probabilistic inference itself as a learnable mapping. Given a probabilistic model and evidence, a neural network predicts high-quality solutions to inference queries in one or a few forward passes. These predictions can also be refined through inference-time or test-time self-supervised optimization when additional accuracy is required.
 
-- **SINE: Scalable MPE Inference for Probabilistic Graphical Models using Advanced Neural Embeddings** ([AISTATS 2025](https://proceedings.mlr.press/v258/arya25a.html))
+- **SINE: Scalable MPE Inference for Probabilistic Graphical Models using Advanced Neural Embeddings** ([AISTATS 2025](https://proceedings.mlr.press/v258/arya25a.html); [Project Page](/projects/sine/); [Code](https://github.com/Shivvrat/SINE-Advanced-Embedding-And-Discretization-For-MPE-in-PGMs))
   - Learns structural and parameter-aware embeddings of probabilistic graphical models together with advanced discretization schemes to predict near-optimal Most Probable Explanation (MPE) assignments in real time.
 
-- **A Neural Network Approach for Efficiently Answering Most Probable Explanation Queries in Probabilistic Models** ([NeurIPS 2024](https://proceedings.neurips.cc/paper_files/paper/2024/hash/3ae2d3297891cad0c56dd12d60ff7dde-Abstract-Conference.html); [UAI TPM 2024](https://openreview.net/forum?id=Gn7mpdBqqf); [Code](https://github.com/Shivvrat/NeuPI)) <span class="award-badge"><i class="fa-solid fa-trophy award-icon" aria-hidden="true"></i> Best Paper Award</span> <span class="award-badge"><i class="fa-solid fa-star award-icon" aria-hidden="true"></i> Spotlight (Top 2%)</span> <a href="https://shivvrat.github.io/certificates/tpm_certificate.jpg" target="_blank" rel="noopener noreferrer" class="award-badge award-badge-certificate"><i class="fa-solid fa-certificate award-icon" aria-hidden="true"></i> Certificate</a>
+- **A Neural Network Approach for Efficiently Answering Most Probable Explanation Queries in Probabilistic Models** ([NeurIPS 2024](https://proceedings.neurips.cc/paper_files/paper/2024/hash/3ae2d3297891cad0c56dd12d60ff7dde-Abstract-Conference.html); [UAI TPM 2024](https://openreview.net/forum?id=Gn7mpdBqqf); [Project Page](/projects/neupi/); [Code](https://github.com/Shivvrat/NeuPI)) <span class="award-badge"><i class="fa-solid fa-trophy award-icon" aria-hidden="true"></i> Best Paper Award</span> <span class="award-badge"><i class="fa-solid fa-star award-icon" aria-hidden="true"></i> Spotlight (Top 2%)</span> <a href="https://shivvrat.github.io/certificates/tpm_certificate.jpg" target="_blank" rel="noopener noreferrer" class="award-badge award-badge-certificate"><i class="fa-solid fa-certificate award-icon" aria-hidden="true"></i> Certificate</a>
   - Introduces the **ITSELF** engine: distills MPE queries for a probabilistic model into a neural network approximator and refines predicted configurations through inference-time self-supervised optimization for fast, high-accuracy query answering.
 
-- **Neural Network Approximators for Marginal MAP in Probabilistic Circuits** ([AAAI 2024](https://ojs.aaai.org/index.php/AAAI/article/view/28966/29836); [Code](https://github.com/Shivvrat/NeuPI)) <span class="award-badge"><i class="fa-solid fa-bullhorn award-icon" aria-hidden="true"></i> Oral Presentation (Top 3%)</span>
+- **Neural Network Approximators for Marginal MAP in Probabilistic Circuits** ([AAAI 2024](https://ojs.aaai.org/index.php/AAAI/article/view/28966/29836); [Project Page](/projects/neupi/); [Code](https://github.com/Shivvrat/NeuPI)) <span class="award-badge"><i class="fa-solid fa-bullhorn award-icon" aria-hidden="true"></i> Oral Presentation (Top 3%)</span>
   - Introduces **SSMP**: solves challenging marginal MAP queries in probabilistic circuits by training neural network approximators over a continuous multilinear relaxation, enabling fast linear-time inference during evaluation.
 
 {% include research-interactive-demos/ssmp_benchmark.html %}
 
-- **Learning to Solve the Constrained Most Probable Explanation Task in Probabilistic Graphical Models** ([AISTATS 2024](https://proceedings.mlr.press/v238/arya24b.html))
+- **Learning to Solve the Constrained Most Probable Explanation Task in Probabilistic Graphical Models** ([AISTATS 2024](https://proceedings.mlr.press/v238/arya24b.html); [Project Page](/projects/ss-cmpe/); [Code](https://github.com/Shivvrat/SS-CMPE))
   - Develops a self-supervised neural framework for probabilistic inference under explicit constraints, jointly optimizing solution quality and constraint satisfaction through specialized loss formulations.
 
 ### Neural-Augmented Classical Probabilistic Inference
@@ -86,12 +86,12 @@ Neural augmentation preserves the structure of classical inference algorithms wh
   - Guarantees progressive tightening as evidence accumulates via architectural monotonicity constraints, and enforces statistical admissibility through conformal calibration techniques.
   - Delivers bounds 5–10&times; tighter than Mini-Bucket Elimination (MBE) computed in milliseconds, yielding measurable improvements when integrated into branch-and-bound on high-treewidth graphical models.
 
-- **Neural Dual Bounds: Valid-by-Construction JGLP Warm-Starts for MAP and Constrained MAP** ([NeurIPS 2026](https://openreview.net/forum?id=fdwZvjybdN)) <span class="award-badge"><i class="fa-solid fa-star award-icon" aria-hidden="true"></i> Spotlight (Top 1%)</span>
+- **Neural Dual Bounds: Valid-by-Construction JGLP Warm-Starts for MAP and Constrained MAP** ([NeurIPS 2026](https://openreview.net/forum?id=fdwZvjybdN); [Project Page](/projects/neural-dual-bounds/)) <span class="award-badge"><i class="fa-solid fa-star award-icon" aria-hidden="true"></i> Spotlight (Top 1%)</span>
   - Predicts valid-by-construction dual bounds to warm-start Join Graph Linear Programming (JGLP) for MAP and constrained MAP inference in graphical models, guaranteeing bound validity architecturally while accelerating solver convergence and providing rigorous bounding certificates.
 
 {% include research-interactive-demos/dual_bounds_simulation.html %}
 
-- **Learning to Condition: A Neural Heuristic for Scalable MPE Inference** ([NeurIPS 2025](https://openreview.net/forum?id=otIdC4tsYf); [Code](https://github.com/brijml/L2C))
+- **Learning to Condition: A Neural Heuristic for Scalable MPE Inference** ([NeurIPS 2025](https://openreview.net/forum?id=otIdC4tsYf); [Project Page](/projects/l2c/); [Code](https://github.com/brijml/L2C))
   - Learns a neural conditioning policy from solver search traces that serves both as a variable-conditioning strategy before exact inference and as a branching and node-selection heuristic within branch-and-bound, substantially reducing search spaces while maintaining solution quality.
 
 {% include research-interactive-demos/l2c_conditioning_walkthrough.html %}
@@ -120,7 +120,7 @@ Neural augmentation preserves the structure of classical inference algorithms wh
 
 We develop optimization-based structured inference methods that explicitly reason over structured dependencies and combinatorial constraints.
 
-- **Deep Dependency Networks and Advanced Inference Schemes for Multi-Label Classification** ([AISTATS 2024](https://proceedings.mlr.press/v238/arya24a.html))
+- **Deep Dependency Networks and Advanced Inference Schemes for Multi-Label Classification** ([AISTATS 2024](https://proceedings.mlr.press/v238/arya24a.html); [Project Page](/projects/ddn/); [Code](https://github.com/Shivvrat/Advanced-Inference-Schemes-for-DDNs))
   - Formulates multi-label prediction in images and videos by coupling deep dependency networks with local search and integer linear programming (ILP) inference, capturing complex label dependencies without sacrificing training simplicity.
 
 {% include research-interactive-demos/ddn_ilp_benchmark.html %}
@@ -155,7 +155,7 @@ Our current work investigates neural combinatorial optimization for decision-mak
 
 ## Structured and Multimodal Intelligence
 
-{% include research_pillar_bar.liquid pillar="Structured and Multimodal Intelligence" resources="CaptainCook4D|https://captaincook4d.github.io/captain-cook/|fa-solid fa-globe;CaptainCook4D Code|https://github.com/CaptainCook4D/|fa-brands fa-github" %}
+{% include research_pillar_bar.liquid pillar="Structured and Multimodal Intelligence" resources="CaptainCook4D Project|/projects/CaptainCook4D/|fa-solid fa-globe;CaptainCook4D Website|https://captaincook4d.github.io/captain-cook/|fa-solid fa-arrow-up-right-from-square;CaptainCook4D Code|https://github.com/CaptainCook4D/|fa-brands fa-github" %}
 
 We develop learning methods for reasoning over complex perceptual and multimodal data by combining high-dimensional representations with explicit structure. Our research studies how temporal dependencies, task structure, relational representations, and human feedback can improve the reliability, interpretability, and adaptability of models operating across visual, linguistic, and multimodal domains. More broadly, we investigate how structured reasoning can bridge low-level perception and higher-level understanding, prediction, and decision-making.
 
@@ -177,7 +177,7 @@ We develop learning methods for reasoning over complex perceptual and multimodal
 
 Our work in video understanding focuses on modeling the temporal and procedural structure of complex activities. Rather than treating videos as collections of isolated frames or short clips, we study representations that capture multi-step workflows, dependencies among actions, deviations from expected procedures, and the context needed for explanation and prediction. These structured models support tasks such as activity recognition, procedural error detection, temporal localization, explanation, and predictive task guidance.
 
-- **CaptainCook4D: a dataset for understanding errors in procedural activities** ([NeurIPS D&B Track 2024](https://neurips.cc/virtual/2024/poster/97640); DMLR 2023)
+- **CaptainCook4D: a dataset for understanding errors in procedural activities** ([NeurIPS D&B Track 2024](https://neurips.cc/virtual/2024/poster/97640); DMLR 2023; [Project Page](/projects/CaptainCook4D/); [Website](https://captaincook4d.github.io/captain-cook/); [Code](https://github.com/CaptainCook4D/))
   - Introduces a 94.5-hour egocentric 4D dataset of recipe execution containing both normal and errorful trials, with fine-grained annotations supporting error recognition, multi-step temporal localization, and procedure learning.
 
 {% include research-interactive-demos/captaincook4d_taxonomy_explorer.html %}
@@ -207,7 +207,7 @@ We study multimodal systems that integrate visual and linguistic representations
 
 ## AI for Scientific Discovery
 
-{% include research_pillar_bar.liquid pillar="AI for Scientific Discovery" resources="CoLa-VAE|https://github.com/Yeqing95/CoLa-VAE|fa-brands fa-github" %}
+{% include research_pillar_bar.liquid pillar="AI for Scientific Discovery" resources="CoLa-VAE Project|/projects/cola-vae/|fa-solid fa-globe;CoLa-VAE Code|https://github.com/Yeqing95/CoLa-VAE|fa-brands fa-github" %}
 
 We develop machine learning methods that incorporate scientific structure, prior knowledge, and domain constraints into data-driven models for scientific discovery. Our research focuses on problems where observations are high-dimensional, interactions are structured, and purely black-box learning may fail to capture the mechanisms underlying the data. By combining representation learning, generative modeling, graph-based reasoning, and optimization with domain knowledge, we aim to build models that support both accurate prediction and scientifically meaningful interpretation.
 
@@ -221,7 +221,7 @@ We develop machine learning methods that incorporate scientific structure, prior
 
 Our work in computational biology develops structured representation-learning methods for complex biological systems, with a current emphasis on single-cell genomics and transcriptomics. We incorporate biological knowledge, including molecular interactions and cell-cell communication structure, directly into deep generative models to learn representations that better reflect cellular organization, heterogeneity, and intercellular relationships.
 
-- **CoLa-VAE: Cell-Cell Communication-aware Variational Autoencoder with Dynamic Graph Laplacian Constraints** ([bioRxiv 2026](https://doi.org/10.64898/2026.03.28.715052); [Code](https://github.com/Yeqing95/CoLa-VAE))
+- **CoLa-VAE: Cell-Cell Communication-aware Variational Autoencoder with Dynamic Graph Laplacian Constraints** ([bioRxiv 2026](https://doi.org/10.64898/2026.03.28.715052); [Project Page](/projects/cola-vae/); [Code](https://github.com/Yeqing95/CoLa-VAE))
   - Integrates cell-cell communication structure into a variational autoencoder through dynamic graph Laplacian regularization derived from ligand-receptor interactions, improving learned representations of single-cell transcriptomic data.
 
 <script src="{{ '/assets/js/gif-replay.js' | relative_url }}" defer></script>
