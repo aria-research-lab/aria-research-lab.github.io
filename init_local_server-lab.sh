@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 
-# Usage: ./init_local_server.sh [port] [livereload_port]
+# Usage: ./init_local_server-lab.sh [port] [livereload_port]
 # Defaults: port=8080 (LOCAL_PORT), livereload_port=35730 (LIVERELOAD_PORT).
-# Choose any unused host port from 1 through 65535, for example: ./init_local_server.sh 8082 35732.
+# Choose any unused host port from 1 through 65535, for example: ./init_local_server-lab.sh 8082 35732.
 
 set -euo pipefail
 
