@@ -1,9 +1,10 @@
 ---
 layout: page
-title: open-source projects
+title: Software & Research Artifacts
+nav_title: projects
 permalink: /projects/
-description: Open-source research projects and repositories from the ARIA Research Lab at NJIT, including NeuPI, CaptainCook4D, Learning to Condition, CoLa-VAE, and neural optimization.
-keywords: ARIA Lab projects, NJIT AI projects, Shivvrat Arya, NeuPI, CaptainCook4D, Learning to Condition, CoLa-VAE, neural combinatorial optimization, structured AI
+description: Software, datasets, benchmarks, and reusable research artifacts from the ARIA Research Lab at NJIT, including Neural Dual Bounds, NeuPI, CaptainCook4D, Learning to Condition, CoLa-VAE, and neural optimization.
+keywords: ARIA Lab software, ARIA Lab research artifacts, ARIA Lab projects, NJIT AI software, open-source datasets, AI benchmarks, Shivvrat Arya, Neural Dual Bounds, NeuPI, CaptainCook4D, Learning to Condition, CoLa-VAE, neural combinatorial optimization, structured AI
 nav: true
 nav_order: 4
 display_categories: [datasets, libraries, research]
@@ -11,9 +12,8 @@ horizontal: false
 ---
 
 <div class="page-description" style="margin-bottom: 2em;">
-  <!-- <h2>ARIA Lab GitHub Repositories</h2> -->
   <p>
-    This page showcases the public GitHub repositories and open-source resources maintained by the ARIA Research Lab. Explore our code, datasets, and collaborative projects. For more details, visit our <a href="https://github.com/aria-research-lab" target="_blank">GitHub organization</a>.
+    Explore our software libraries, algorithm implementations, datasets, benchmarks, and other research artifacts that enable reproducible research and advance the development of intelligent systems.
   </p>
 </div>
 
