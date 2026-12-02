@@ -19,3 +19,6 @@ vendor
 # Python bytecode from bin/ helper scripts
 __pycache__/
 *.pyc
+
+# Internal reports and screenshots. This repository is public, so keep them local.
+/bugs-and-improvements/
