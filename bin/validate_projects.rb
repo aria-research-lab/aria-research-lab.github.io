@@ -5,10 +5,13 @@
 # files it refers to. Standard library only.
 #
 #   ruby bin/validate_projects.rb           # metadata, offline
-#   ruby bin/validate_projects.rb --links   # also request every external link
+#   ruby bin/validate_projects.rb --links   # also request every external link and look for its #section
+#   ruby bin/validate_projects.rb --site _site   # also check a production build (JEKYLL_ENV=production)
 #
 # Guide: docs/PROJECT-CATALOG.md
 
+require "cgi"
+require "json"
 require "net/http"
 require "uri"
 require "yaml"
@@ -17,6 +20,8 @@ Encoding.default_external = Encoding::UTF_8
 
 ROOT = File.expand_path("..", __dir__)
 REQUIRED = %w[project_id title description img_alt importance research_areas artifact_types publications].freeze
+# Relations that would overstate the library's coverage without a note.
+PARTIAL = %w[partly_in components_in].freeze
 # Sites that answer automated requests with a challenge page; check these by hand.
 BLOCKED = [401, 403, 429].freeze
 
@@ -57,6 +62,9 @@ ids.compact.group_by(&:itself).each { |id, same| errors << "duplicate project_id
     warnings << "#{same.size} projects share #{field}: #{value}" if same.size > 1
   end
 end
+projects.group_by { |_, data| data["img"] }.each do |image, same|
+  warnings << "#{same.map(&:first).join(' and ')} use the same image: #{image}" if image && same.size > 1
+end
 
 projects.each do |file, data|
   fail_with = ->(message) { errors << "#{file}: #{message}" }
@@ -96,6 +104,7 @@ projects.each do |file, data|
   (data["relations"] || []).each do |relation|
     fail_with.call("unknown related project: #{relation['id']}") unless ids.include?(relation["id"])
     fail_with.call("unknown relation kind: #{relation['kind']}") unless relation_kinds.include?(relation["kind"])
+    fail_with.call("relation #{relation['kind']} needs a note that says what the library has") if PARTIAL.include?(relation["kind"]) && relation["note"].to_s.empty?
   end
 
   next unless data["redirect"]
@@ -104,26 +113,107 @@ projects.each do |file, data|
   fail_with.call("entries with a redirect also need sitemap: false") unless data["sitemap"] == false
 end
 
-def status_of(url, hops = 5)
+# Returns the status and the page, following redirects.
+def fetch(url, hops = 5)
   uri = URI(url)
   response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https", open_timeout: 15, read_timeout: 20) do |http|
     http.request(Net::HTTP::Get.new(uri, "User-Agent" => "Mozilla/5.0 (link check)"))
   end
-  return status_of(URI.join(url, response["location"]).to_s, hops - 1) if response.is_a?(Net::HTTPRedirection) && hops.positive?
+  return fetch(URI.join(url, response["location"]).to_s, hops - 1) if response.is_a?(Net::HTTPRedirection) && hops.positive?
 
-  response.code.to_i
+  [response.code.to_i, response.body.to_s.dup.force_encoding("UTF-8").scrub]
 rescue StandardError => e
-  e.class.name
+  [e.class.name, ""]
+end
+
+# Whether the page has an element for `#fragment`. GitHub prefixes README headings with "user-content-".
+def anchor?(html, fragment)
+  id = Regexp.escape(CGI.unescape(fragment))
+  html.match?(/\b(?:id|name)=(["']?)(?:user-content-)?#{id}\1[\s>\/]/)
 end
 
 if ARGV.include?("--links")
   urls = projects.flat_map { |file, data| (data["links"] || []).map { |link| [link["url"], file] } }
   urls.select { |url, _| url.start_with?("https://") }.uniq(&:first).each do |url, file|
-    status = status_of(url)
+    status, body = fetch(url)
     puts "#{status}  #{url}"
-    next if status == 200
+    fragment = URI(url).fragment
+    if status == 200
+      warnings << "#{file}: section not found in the page: #{url}" if fragment && !anchor?(body, fragment)
+    elsif BLOCKED.include?(status)
+      warnings << "#{file}: check by hand (#{status}): #{url}"
+    else
+      errors << "#{file}: link failed (#{status}): #{url}"
+    end
+  end
+end
 
-    BLOCKED.include?(status) ? warnings << "#{file}: check by hand (#{status}): #{url}" : errors << "#{file}: link failed (#{status}): #{url}"
+# Checks of a finished production build.
+if (index = ARGV.index("--site"))
+  site_dir = File.expand_path(ARGV[index + 1] || "_site")
+  origin = load_yaml("_config.yml")["url"]
+  catalog_path = File.join(site_dir, "projects/index.html")
+  abort "error: no built catalog at #{catalog_path}" unless File.file?(catalog_path)
+
+  Dir[File.join(site_dir, "**/*.{html,xml,txt,json}")].each do |path|
+    local = File.read(path).scrub[%r{https?://(?:localhost|0\.0\.0\.0|127\.0\.0\.1)[^\s"'<]*}]
+    errors << "#{path.delete_prefix("#{site_dir}/")}: development URL: #{local}" if local
+  end
+
+  built_file = lambda do |path|
+    file = File.join(site_dir, CGI.unescape(path.gsub("+", "%2B")))
+    file = File.join(file, "index.html") if File.directory?(file)
+    file += ".html" if !File.file?(file) && File.file?("#{file}.html") # GitHub Pages serves /page for page.html
+    file if File.file?(file)
+  end
+  attribute = ->(html, pattern) { html[pattern, 1] && CGI.unescapeHTML(html[pattern, 1]) }
+  # Card-only entries build a small forwarding page without its own metadata.
+  pages = [["/projects/", "project catalog"]] + projects.reject { |_, data| data["redirect"] }.map { |file, _| ["/projects/#{File.basename(file, '.md')}/", file] }
+  pages.each do |path, source|
+    page = built_file.call(path)
+    next errors << "#{source}: page not built: #{path}" unless page
+
+    html = File.read(page)
+    canonical = attribute.call(html, /<link rel="?canonical"? href="?([^"\s>]+)/)
+    og_url = attribute.call(html, /<meta property="?og:url"? content="?([^"\s>]+)/)
+    og_image = attribute.call(html, /<meta property="?og:image"? content="?([^">]+)/)
+    errors << "#{source}: canonical URL is #{canonical.inspect}" unless canonical == origin + path
+    errors << "#{source}: og:url is #{og_url.inspect}" unless og_url == origin + path
+    errors << "#{source}: og:image not found: #{og_image.inspect}" unless og_image.to_s.start_with?(origin) && built_file.call(og_image.delete_prefix(origin))
+    html.scan(%r{<script type="?application/ld\+json"?>(.*?)</script>}m).flatten.each do |block|
+      JSON.parse(block)
+    rescue JSON::ParserError
+      errors << "#{source}: structured data is not valid JSON"
+    end
+
+    targets = html.scan(/<(?:a|link|img|script|source)\b[^>]*?\s(?:href|src)=(?:"([^"]*)"|([^"\s>]+))/).map { |pair| pair.compact.first }
+    targets.map { |target| CGI.unescapeHTML(target).delete_prefix(origin) }.uniq.each do |target|
+      next unless target.start_with?("/", "#") && !target.start_with?("//")
+
+      target_path, fragment = target.split("#", 2)
+      file = target_path.empty? ? page : built_file.call(target_path.split("?").first)
+      if file.nil?
+        errors << "#{source}: broken internal link: #{target}"
+      elsif fragment.to_s != "" && file.end_with?(".html") && !anchor?(File.read(file), fragment)
+        errors << "#{source}: broken internal link, no such section: #{target}"
+      end
+    end
+  end
+
+  # Static cards and counts, as shown without JavaScript, against the metadata.
+  catalog = File.read(catalog_path)
+  cards = catalog.scan(/<article class="?pc-card"? id="?([a-z0-9-]+)/).flatten
+  errors << "project catalog: cards do not match the projects: #{(cards - ids) + (ids - cards) + cards.select { |id| cards.count(id) > 1 }.uniq}" unless cards.sort == ids.sort
+  shown = lambda do |name, value|
+    catalog[/data-pc-#{name}=(?:"#{value}"|#{value}(?=[\s>])).*?class="?pc-count"?>(\d+)/m, 1].to_i
+  end
+  types.each do |type|
+    count = projects.count { |_, data| strings(data["artifact_types"]).include?(type) }
+    errors << "project catalog: #{type} count is not #{count}" if count.positive? && shown.call("type", type) != count
+  end
+  taxonomy["resources"].each do |resource|
+    count = projects.count { |_, data| (data["links"] || []).any? { |link| link["kind"] == resource["kind"] } }
+    errors << "project catalog: #{resource['kind']} count is not #{count}" if count.positive? && shown.call("has", resource["kind"]) != count
   end
 end
 
