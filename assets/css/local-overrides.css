@@ -251,7 +251,6 @@ html .post h2 > a:hover {
 html .post-header .desc,
 html .post-description,
 html .publications ol.bibliography li .periodical,
-html .profile .more-info,
 html .card .card-text {
   color: var(--global-text-color-light);
 }
@@ -276,12 +275,39 @@ html .navbar {
   border-bottom: 1px solid var(--global-divider-color);
 }
 
-html .navbar.navbar-light .navbar-brand {
-  color: var(--aria-heading-color);
+html .navbar > .container {
+  max-width: 1320px;
+  width: 100%;
 }
 
-html .navbar.navbar-light .navbar-nav .nav-item .nav-link {
+html .navbar.navbar-light .navbar-brand {
+  color: var(--aria-heading-color);
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 1.02rem;
+  margin-right: 0.75rem;
+}
+
+html .navbar.navbar-light .navbar-nav .nav-item .nav-link,
+html .navbar #search-toggle .nav-link {
   color: var(--global-text-color);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+
+@media (min-width: 576px) {
+  html .navbar.navbar-light .navbar-nav {
+    align-items: center;
+    column-gap: 0.1rem;
+  }
+
+  html .navbar.navbar-light .navbar-nav .nav-item .nav-link {
+    padding-left: 0.48rem;
+    padding-right: 0.48rem;
+    font-size: 0.92rem;
+  }
 }
 
 html .navbar.navbar-light .navbar-nav .nav-item .nav-link:hover {
@@ -2138,4 +2164,489 @@ html button.home-news-toggle i {
 
 html button.home-news-toggle[aria-expanded="true"] i {
   transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   Hero Hiring CTA, News Category Pills & Section Headers
+   ========================================================================== */
+
+.hero-cta-row {
+  margin-top: 0.85rem;
+}
+
+html a.hero-hiring-cta,
+html a.hero-hiring-cta:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  background: var(--aria-btn-bg);
+  color: var(--aria-btn-text);
+  border: 1px solid var(--aria-btn-border);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+html a.hero-hiring-cta span,
+html a.hero-hiring-cta i {
+  color: inherit;
+}
+
+html a.hero-hiring-cta:hover,
+html a.hero-hiring-cta:focus-visible {
+  background: var(--global-theme-color);
+  border-color: var(--global-theme-color);
+  color: var(--global-hover-text-color);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.home-section-block {
+  margin-top: 2rem;
+}
+
+.section-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.section-heading-row h2 {
+  margin: 0;
+}
+
+.news-kind-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-right: 0.35rem;
+  vertical-align: 0.05em;
+  background: var(--aria-accent-bg);
+  color: var(--global-theme-color);
+  border: 1px solid var(--aria-accent-border);
+}
+
+.news-kind-pill.news-kind-paper_award,
+.news-kind-pill.news-kind-award {
+  background: var(--aria-award-bg);
+  color: var(--aria-award-text);
+  border-color: var(--aria-award-border);
+}
+
+.news-kind-pill.news-kind-funding {
+  background: rgba(16, 185, 129, 0.12);
+  color: #065f46;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+html:root[data-theme="dark"] .news-kind-pill.news-kind-funding {
+  background: rgba(52, 211, 153, 0.16);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+.news-kind-pill.news-kind-milestone {
+  background: rgba(139, 92, 246, 0.12);
+  color: #5b21b6;
+  border-color: rgba(139, 92, 246, 0.32);
+}
+
+html:root[data-theme="dark"] .news-kind-pill.news-kind-milestone {
+  background: rgba(167, 139, 250, 0.16);
+  color: #ddd6fe;
+  border-color: rgba(167, 139, 250, 0.35);
+}
+
+/* ==========================================================================
+   Publications TL;DR & Preliminary Notes
+   ========================================================================== */
+
+.pub-tldr {
+  margin: 0.4rem 0 0.55rem;
+  padding: 0.05rem 0 0.05rem 0.65rem;
+  background: transparent;
+  border-left: 2px solid var(--global-divider-color);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--global-text-color-light);
+}
+
+.pub-tldr-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--global-theme-color);
+  margin-right: 0.3rem;
+}
+
+.award-paper-highlight .pub-tldr {
+  border-left-color: var(--aria-award-icon);
+}
+
+.award-paper-highlight .pub-tldr-label {
+  color: var(--aria-award-text);
+}
+
+.pub-preliminary-note {
+  margin: 0.18rem 0 0.45rem;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--global-text-color-light);
+}
+
+/* ==========================================================================
+   2-Column Talk Cards Grid (Home & /talks/)
+   ========================================================================== */
+
+.talk-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .talk-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.talk-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  background: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-left: 3px solid var(--global-theme-color);
+  border-radius: 8px;
+  padding: 0.95rem 1.05rem;
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.talk-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.talk-card--award {
+  border-left-color: #d97706;
+}
+
+.talk-card-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.talk-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.talk-card-type {
+  color: var(--global-theme-color);
+}
+
+.talk-card-sep {
+  color: var(--global-text-color-light);
+}
+
+.talk-card-date {
+  color: var(--global-text-color-light);
+}
+
+.talk-format-pill {
+  padding: 0.06rem 0.42rem;
+  border-radius: 9999px;
+  background: var(--aria-accent-bg);
+  color: var(--global-text-color-light);
+  border: 1px solid var(--aria-accent-border);
+  font-weight: 600;
+  text-transform: capitalize;
+  letter-spacing: 0;
+}
+
+h3.talk-card-title {
+  margin: 0 0 0.28rem;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--global-text-color);
+}
+
+.talk-card-venue {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--global-text-color-light);
+}
+
+.talk-card-award {
+  margin: 0.45rem 0 0;
+}
+
+.talk-abstract-details {
+  margin-top: 0.55rem;
+  font-size: 0.82rem;
+  color: var(--global-text-color);
+}
+
+.talk-abstract-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--global-theme-color);
+  user-select: none;
+}
+
+.talk-abstract-text {
+  margin: 0.4rem 0 0;
+  padding: 0.55rem 0.7rem;
+  background: var(--global-bg-color);
+  border-radius: 6px;
+  border: 1px solid var(--global-divider-color);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   Research Support & Sponsors Logo Grid
+   ========================================================================== */
+
+.sponsor-group-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--global-text-color);
+  margin: 0.75rem 0 0.6rem;
+}
+
+.sponsor-group-title--prior {
+  margin-top: 1.25rem;
+  color: var(--global-text-color-light);
+}
+
+.sponsors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 0.85rem;
+}
+
+.sponsor-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 10px;
+  padding: 0.8rem;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.sponsor-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+}
+
+.sponsor-logo-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 64px;
+  padding: 0.45rem 0.7rem;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  text-decoration: none;
+}
+
+.sponsor-logo-img {
+  display: block;
+  max-height: 44px;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.sponsor-logo-invert-light {
+  filter: brightness(0);
+}
+
+.sponsor-meta {
+  border-top: 1px solid var(--global-divider-color);
+  margin-top: 0.55rem;
+  padding-top: 0.45rem;
+  text-align: center;
+}
+
+.sponsor-programs {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--global-text-color);
+}
+
+.sponsor-role {
+  margin: 0.15rem 0 0;
+  font-size: 0.72rem;
+  color: var(--global-text-color-light);
+}
+
+/* ==========================================================================
+   People Page (/people/)
+   ========================================================================== */
+
+.people-top-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(300px, 1.4fr);
+  gap: 1.75rem;
+  align-items: start;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .people-top-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.people-top-grid h2,
+.people-section-heading {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 1.5rem 0 0.85rem;
+}
+
+.people-top-grid h2 {
+  margin-top: 0;
+}
+
+.pi-card {
+  display: flex;
+  gap: 1.1rem;
+  align-items: flex-start;
+  padding: 1rem;
+  background: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 10px;
+}
+
+.pi-card-photo {
+  width: 104px;
+  height: 104px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--global-divider-color);
+  flex-shrink: 0;
+}
+
+.pi-card-info h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+.pi-card-role,
+.pi-card-affil,
+.pi-card-office {
+  margin: 0.1rem 0;
+  font-size: 0.85rem;
+  color: var(--global-text-color-light);
+}
+
+.pi-card-links {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.55rem;
+  font-size: 1.05rem;
+}
+
+.member-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 1rem;
+}
+
+.member-card {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  padding: 0.9rem 1rem;
+  background: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 8px;
+}
+
+
+.member-avatar-initials {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.member-avatar-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--global-theme-color);
+  background: var(--aria-accent-bg);
+  border: 1px solid var(--aria-accent-border);
+}
+
+.member-card-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.member-card-body h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.member-role {
+  margin: 0.12rem 0 0;
+  font-size: 0.82rem;
+  color: var(--global-text-color-light);
+}
+
+.member-research {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  color: var(--global-text-color);
+  line-height: 1.35;
 }
