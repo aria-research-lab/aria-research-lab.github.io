@@ -1,0 +1,90 @@
+# Vocabulary for the Software & Research Artifacts catalog (/projects/).
+# Guide: docs/PROJECT-CATALOG.md. Check with: ruby bin/validate_projects.rb
+#
+# Research areas are NOT defined here: they are the research pillars in the synced
+# _data/publication_tags.yml, so the catalog always matches the Research page.
+
+# Entry points and type filter, in display order. A project lists slugs in `artifact_types`.
+# `from_link` types are derived: any project with a link of that kind belongs to them automatically.
+artifact_types:
+  - slug: library
+    label: Libraries & frameworks
+    singular: Software library
+    icon: fa-solid fa-cubes
+  - slug: algorithm
+    label: Algorithm implementations
+    singular: Algorithm implementation
+    icon: fa-solid fa-code-branch
+  - slug: dataset
+    label: Datasets
+    singular: Dataset
+    icon: fa-solid fa-database
+  - slug: benchmark
+    label: Benchmarks & evaluation
+    singular: Benchmark
+    icon: fa-solid fa-chart-simple
+  - slug: utility
+    label: Research utilities
+    singular: Research utility
+    icon: fa-solid fa-screwdriver-wrench
+  - slug: demo
+    label: Interactive demos
+    singular: Interactive demo
+    icon: fa-solid fa-hand-pointer
+    from_link: demo
+  - slug: reproduce
+    label: Experiment guides
+    singular: Experiment guide
+    icon: fa-solid fa-flask
+    from_link: reproduce
+
+# Tasks and problems. `aliases` are search-only synonyms; never shown on the page.
+tasks:
+  - slug: mpe
+    label: MPE / MAP inference
+    aliases: most probable explanation maximum a posteriori MAP inference probabilistic inference graphical models PGM
+  - slug: marginal-map
+    label: Marginal MAP
+    aliases: MMAP marginal maximum a posteriori probabilistic inference probabilistic circuits sum-product networks
+  - slug: constrained-mpe
+    label: Constrained MPE / MAP
+    aliases: CMPE constrained most probable explanation constrained inference probabilistic inference
+  - slug: inference-bounds
+    label: Upper bounds for MAP
+    aliases: dual bounds upper bound certificate JGLP join graph linear programming mini-bucket warm start
+  - slug: multi-label-classification
+    label: Multi-label classification
+    aliases: structured prediction label dependencies image video classification
+  - slug: influence-maximization
+    label: Influence maximization
+    aliases: network optimization graph optimization social networks combinatorial optimization edge activation diffusion
+  - slug: procedural-error-recognition
+    label: Procedural error recognition
+    aliases: procedural activity understanding mistake detection procedure learning egocentric video
+  - slug: step-localization
+    label: Multi-step localization
+    aliases: temporal action localization temporal segmentation video understanding
+  - slug: vlm-feedback
+    label: Human feedback for VLMs
+    aliases: human-in-the-loop vision-language model feedback video description verification
+  - slug: single-cell-denoising
+    label: Single-cell representation & denoising
+    aliases: scRNA-seq single-cell RNA sequencing spatial transcriptomics cell-cell communication imputation computational biology
+
+# Link kinds a project may use in `links`. Cards show one link per kind, in the order the project lists them;
+# the first link is emphasized.
+link_kinds:
+  code: { label: Code, icon: fa-brands fa-github }
+  docs: { label: Docs, icon: fa-solid fa-book }
+  library: { label: NeuPI library, icon: fa-solid fa-cubes } # for methods also available in NeuPI
+  quickstart: { label: Quick start, icon: fa-solid fa-play }
+  dataset: { label: Dataset, icon: fa-solid fa-database }
+  paper: { label: Paper, icon: fa-solid fa-file-pdf }
+  demo: { label: Demo, icon: fa-solid fa-hand-pointer }
+  benchmark: { label: Benchmark, icon: fa-solid fa-chart-simple }
+  models: { label: Models, icon: fa-solid fa-cube }
+  reproduce: { label: Experiments, icon: fa-solid fa-flask }
+  package: { label: PyPI, icon: fa-brands fa-python }
+  release: { label: Releases, icon: fa-solid fa-tag }
+  archive: { label: Archive, icon: fa-solid fa-box-archive }
+  website: { label: Website, icon: fa-solid fa-globe }

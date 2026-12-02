@@ -1,0 +1,9 @@
+---
+---
+{%- comment -%}
+  Not a page layout: a jekyll-scholar template that serializes one papers.bib entry for
+  _includes/projects/pub_index.liquid. Field order is documented there.
+{%- endcomment -%}
+@@PUB@@{{ entry.key }}@@F@@{{ entry.title }}@@F@@{{ entry.abbr }}@@F@@{{ entry.year }}@@F@@{{ entry.url | default: entry.html }}@@F@@
+{{- entry.pdf -}}
+@@F@@{{ entry.tags }}@@F@@{{ entry.annotation }}@@F@@{{ entry.doi }}@@F@@{{ entry.bibtex | hideCustomBibtex }}@@END@@

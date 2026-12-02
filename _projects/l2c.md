@@ -1,49 +1,54 @@
 ---
-layout: page
-title: "Learning to Condition (L2C)"
-description: A scalable neural heuristic framework for accelerating Most Probable Explanation (MPE) inference in probabilistic graphical models.
+layout: project
+project_id: l2c
+title: "L2C"
+subtitle: "Learning to Condition: A Neural Heuristic for Scalable MPE Inference"
+seo: { title: "Learning to Condition (L2C)" }
+description: Neural heuristic that scores which variables to fix, and to what values, to speed up search for the most probable explanation in graphical models.
 img: assets/img/publication_preview/L2C.png
-importance: 2
-category: research
+img_alt: L2C network with variable and evidence embeddings, multi-head attention, residual blocks, and separate optimality and simplification heads
+importance: 5
+research_areas: [Neuro-Symbolic Reasoning and Probabilistic Inference]
+artifact_types: [algorithm]
+tasks: [mpe]
+publications: [malhotra2025learning]
+frameworks: [PyTorch, PySCIPOpt]
+search_terms: [Learning to Condition, branch and bound, SCIP, DAOOPT, conditioning, beam search, neural heuristic, UAI]
+license: MIT
+requirements: Python 3.8, PyTorch 2.4, PySCIPOpt 5.2 (versions used by the authors)
+links:
+  - { kind: code, url: "https://github.com/brijml/L2C" }
+  - { kind: demo, url: "/research/#l2c-details-wrapper", label: Conditioning walkthrough }
+  - { kind: reproduce, url: "https://github.com/brijml/L2C#5-data-collection", label: "Data, training, and evaluation" }
 ---
 
 Learning to Condition (L2C) is a scalable, data-driven framework for accelerating **Most Probable Explanation (MPE)** inference in Probabilistic Graphical Models (PGMs).
 
 MPE inference—finding the most likely assignment to unobserved variables given evidence—is fundamentally NP-hard and computationally intractable in high-treewidth models. L2C trains a neural network to score variable-value assignments based on their utility for conditioning, given observed evidence, substantially reducing search spaces while maintaining or improving solution quality.
 
-### Links
+## Problem Setting & Motivation
 
-- **GitHub repository**: [`https://github.com/brijml/L2C`](https://github.com/brijml/L2C)
-- **Paper**: [_Learning to Condition: A Neural Heuristic for Scalable MPE Inference_](https://proceedings.neurips.cc/paper_files/paper/2025/file/af80ce1011eb35fe1023c320158c2ad9-Paper-Conference.pdf) (NeurIPS 2025)
+- **Task (MPE Inference)**: Given a probabilistic graphical model, evidence $$e$$, and query variables $$Q$$, find the assignment $$q^*$$ to the query variables that is most probable given the evidence: $$q^* = \arg\max_{q} P(q \mid e)$$
+- **Challenge**: In high-treewidth models, exact inference is intractable.
+- **Conditioning Approach**: Assigning values to a subset of variables simplifies the remaining problem by reducing it to the remaining variables. However, selecting which variables to condition on and which values to assign is a critical combinatorial challenge.
 
-### Problem Setting & Motivation
-
-- **Task (MPE Inference)**: Given a probabilistic graphical model defined over random variables $X$ and evidence $e$, find an assignment $x^*$ that maximizes the joint probability:
-  $$x^* = \arg\max_{x} P(x \mid e)$$
-- **Challenge**: In high-treewidth models, exact inference algorithms like variable elimination or junction tree require exponential time and memory in the treewidth.
-- **Conditioning Approach**: Assigning values to a subset of variables simplifies the remaining problem by removing edges and reducing graph complexity. However, selecting which variables to condition on and which values to assign is a critical combinatorial challenge.
-
-### Key Ideas
+## Key Ideas
 
 - **Neural Conditioning Heuristic**: L2C trains a deep neural network that evaluates candidate variable-value assignments based on how effectively they reduce downstream search complexity without sacrificing solution quality.
-- **Scalable Data Generation**: Extracts supervisory signals directly from the search traces of existing exact and approximate MPE solvers, circumventing the need for intractable ground-truth solutions during training data collection.
+- **Scalable Data Generation**: Extracts training signals from the search traces of existing MPE solvers. An oracle solves each training query once, then re-solves it with sampled variables fixed. The solutions and solver statistics provide the labels.
 - **Flexible Search Integration**:
   - _Pre-conditioning_: Applies the learned heuristic to condition high-impact variables prior to invoking exact inference solvers.
-  - _Branch-and-Bound Guidance_: Serves as a dynamic variable and value ordering policy within tree search algorithms.
-- **Empirical Scalability**: Demonstrates significant reduction in search runtime and explored tree size across benchmark graphical models with challenging cyclic topologies.
+  - _Branch-and-Bound Guidance_: Serves as a branching and node selection policy within branch-and-bound solvers.
+- **Empirical Scalability**: On MPE queries over high-treewidth models, the paper reports that the learned heuristic significantly reduces the search space while maintaining or improving solution quality.
 
-### Citation
+## Quick Start
 
-If you use L2C in your research, please cite:
-
-```bibtex
-@inproceedings{malhotra2025learning,
-  author    = {Malhotra, Brij and Arya, Shivvrat and Rahman, Tahrima and Gogate, Vibhav},
-  title     = {Learning to Condition: A Neural Heuristic for Scalable MPE Inference},
-  booktitle = {Advances in Neural Information Processing Systems},
-  year      = {2025},
-  volume    = {38},
-  pages     = {121270--121316},
-  publisher = {Curran Associates, Inc.}
-}
+```bash
+git clone https://github.com/brijml/L2C.git
+cd L2C
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
 ```
+
+Download a benchmark model in UAI format and save it as `MPE/dataset/<NETWORK_NAME>/pgm-model.uai`. The repository README then gives the commands for sampling, dataset creation, training, and evaluation.

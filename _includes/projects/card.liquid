@@ -1,0 +1,114 @@
+{%- comment -%}
+  include projects/card.liquid project=<doc> [featured=true]
+  One project card with its anchor id, filter data, and search text. Each project is rendered once: either in
+  the featured row or in the main grid (assets/js/project-catalog.js merges them while filtering).
+  Requires `pub_index`.
+{%- endcomment -%}
+{%- assign project = include.project -%}
+{%- assign taxonomy = site.data.project_taxonomy -%}
+{%- include projects/types.liquid project=project -%}
+
+{%- comment -%} Title target: detail page, or the primary resource for projects without one. {%- endcomment -%}
+{%- assign title_href = project.url | relative_url -%}
+{%- if project.redirect -%}
+  {%- assign primary_link = project.links | first -%}
+  {%- assign title_href = primary_link.url -%}
+  {%- unless title_href contains '://' -%}{%- assign title_href = title_href | relative_url -%}{%- endunless -%}
+{%- endif -%}
+
+{%- comment -%} Visible type label: declared types, else the first derived one. {%- endcomment -%}
+{%- assign type_labels = '' -%}
+{%- assign type_icon = '' -%}
+{%- for type in taxonomy.artifact_types -%}
+  {%- capture type_token -%}|{{ type.slug }}|{%- endcapture -%}
+  {%- if project_types contains type_token -%}
+    {%- if type.from_link and type_labels != '' -%}{%- continue -%}{%- endif -%}
+    {%- if type_icon == '' -%}{%- assign type_icon = type.icon -%}{%- endif -%}
+    {%- if type_labels != '' -%}{%- assign type_labels = type_labels | append: ' · ' -%}{%- endif -%}
+    {%- assign type_labels = type_labels | append: type.singular -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- comment -%} Publication badges, plus the text and venue-year pairs that search uses. {%- endcomment -%}
+{%- assign search_pubs = '' -%}
+{%- assign venue_pairs = '' -%}
+{%- assign newest_rank = 999 -%}
+{%- capture badges -%}
+  {%- for key in project.publications -%}
+    {%- include projects/pub_lookup.liquid key=key -%}
+    {%- if pub_found -%}
+      {%- if pub_rank < newest_rank -%}{%- assign newest_rank = pub_rank -%}{%- endif -%}
+      {%- capture search_pubs -%}{{ search_pubs }} {{ pub_title }} {{ pub_tags }} {{ pub_venue }} {{ pub_year }} {{ pub_award }} {{ site.data.venues[pub_venue].full_name }}{%- endcapture -%}
+      {%- capture venue_pairs -%}{{ venue_pairs }}{{ pub_venue }} {{ pub_year }}|{%- endcapture -%}
+      <a class="pub-venue-badge venue-cat-{{ pub_category }}" href="{{ pub_url }}" title="{{ pub_title | escape }}">
+        {{- pub_venue }} {{ pub_year }}{% if pub_award != '' %} {{ pub_award }}{% endif -%}
+      </a>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- assign task_text = '' -%}
+{%- for task in taxonomy.tasks -%}
+  {%- if project.tasks contains task.slug -%}
+    {%- capture task_text -%}{{ task_text }} {{ task.label }} {{ task.aliases }}{%- endcapture -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- assign parent = null -%}
+{%- if project.implemented_in -%}
+  {%- assign parent = site.projects | where: 'project_id', project.implemented_in.id | first -%}
+{%- endif -%}
+
+<article
+  class="pc-card{% if include.featured %} pc-card-featured{% endif %}"
+  id="{{ project.project_id }}"
+  data-pc-card
+  data-types="{{ project_types }}"
+  data-areas="|{% for area in project.research_areas %}{{ area | slugify }}|{% endfor %}"
+  data-tasks="|{{ project.tasks | join: '|' }}|"
+  data-order="{{ project.importance | default: 999 }}"
+  data-recent="{{ newest_rank }}"
+  data-name="{{ project.title | downcase | escape }}"
+  data-venues="{{ venue_pairs | escape }}"
+  data-search="{{ project.title | escape }} {{ project.subtitle | escape }} {{ project.description | escape }} {{ project.research_areas | join: ' ' | escape }} {{ type_labels | escape }} {{ task_text | escape }} {{ project.frameworks | join: ' ' | escape }} {{ project.search_terms | join: ' ' | escape }} {{ search_pubs | strip_html | escape }} {% if parent %}{{ parent.title | escape }}{% endif %}"
+>
+  <div class="pc-figure">{% include projects/figure.liquid project=project eager=include.featured %}</div>
+  <div class="pc-body">
+    <p class="pc-type"><i class="{{ type_icon }}" aria-hidden="true"></i> {{ type_labels }}</p>
+    <h3 class="pc-title">
+      <a href="{{ title_href }}">{{ project.title }}</a>
+    </h3>
+    {% if project.subtitle %}
+      <p class="pc-subtitle">{{ project.subtitle }}</p>
+    {% endif %}
+    <p class="pc-description">{{ project.description }}</p>
+    <p class="pc-area">
+      {%- for area in project.research_areas -%}
+        <a href="{{ '/research/' | relative_url }}#{{ area | slugify }}">{{ area }}</a>
+        {%- unless forloop.last %}; {% endunless %}
+      {%- endfor -%}
+    </p>
+    {% if parent %}
+      <p class="pc-relation">
+        Implemented in <a href="{{ parent.url | relative_url }}">{{ parent.title }}</a>
+        {%- if project.implemented_in.note %} ({{ project.implemented_in.note }}){% endif %}
+      </p>
+    {% endif %}
+  </div>
+  <div class="pc-foot">
+    {% assign badges = badges | strip %}
+    {% if badges != '' %}
+      <div class="pc-pubs">{{ badges }}</div>
+    {% endif %}
+    {% include projects/links.liquid project=project %}
+  </div>
+  <a
+    class="pc-permalink"
+    href="#{{ project.project_id }}"
+    data-pc-copy-url
+    data-pc-done="Link copied"
+    aria-label="Copy link to {{ project.title | escape }}"
+    title="Copy link"
+    ><i class="fa-solid fa-link" aria-hidden="true"></i
+  ></a>
+</article>

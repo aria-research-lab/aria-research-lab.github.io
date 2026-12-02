@@ -1,11 +1,29 @@
 ---
-layout: page
-title: "SINE: Scalable MPE Inference for PGMs"
-description: Advanced Neural embeddings and discretization schemes for scalable MPE inference for discrete graphical models.
+layout: project
+project_id: sine
+title: "SINE"
+subtitle: Scalable MPE Inference for Probabilistic Graphical Models using Advanced Neural Embeddings
+seo: { title: "SINE: Scalable MPE Inference for Probabilistic Graphical Models using Advanced Neural Embeddings" }
+description: Neural MPE solver that embeds the graphical model's structure and parameters, with improved methods for turning continuous outputs into discrete solutions.
 img: assets/img/projects/neupi/nn_pipeline.png
-importance: 3
-category: research
-# related_publications: true
+img_alt: Neural inference pipeline with model and query embedding, a neural network, self-supervised training, and a discretization module
+importance: 6
+research_areas: [Neuro-Symbolic Reasoning and Probabilistic Inference]
+artifact_types: [algorithm]
+tasks: [mpe]
+publications: [pmlr-v258-arya25a]
+frameworks: [PyTorch, Lightning]
+license: MIT
+search_terms: [hypergraph neural network, discretization, k-nearest binary vectors, OAUAI, oracle, self-supervised, UAI]
+links:
+  - { kind: code, url: "https://github.com/Shivvrat/SINE-Advanced-Embedding-And-Discretization-For-MPE-in-PGMs" }
+  - { kind: library, url: "https://neupi.readthedocs.io/en/latest/" }
+  - {
+      kind: reproduce,
+      url: "https://github.com/Shivvrat/SINE-Advanced-Embedding-And-Discretization-For-MPE-in-PGMs#usage",
+      label: Running experiments,
+    }
+implemented_in: { id: neupi, note: the two discretization methods }
 ---
 
 SINE is a neural approach for **Most Probable Explanation (MPE)** inference in discrete probabilistic graphical models (PGMs).
@@ -23,8 +41,8 @@ Core limitations addressed compared to prior neural MPE methods:
 
 ## Main Components
 
-- **ConfigManager**: Sets up configuration, logging, experiment directories, and device (CPU/GPU) selection.
-- **DataManager**: Loads PGM instances and prepares query/evidence splits and batches for training/testing.
+- **ConfigManager**: Handles configuration settings and initializes the experiment environment.
+- **DataManager**: Manages data loading and preprocessing.
 - **ModelManager**: Instantiates the neural model (NN or Transformer) and its optimizer/scheduler.
 - **Trainer**: Runs training and testing loops, logging metrics and saving checkpoints.
 
@@ -55,7 +73,7 @@ The `--threshold_type` flag controls how continuous network outputs are turned i
   - Oracle-based branch-and-bound style refinement.
   - Adds evidence on confidently predicted variables and infers the rest via the PGM.
 - **`knearest_binary_vectors,branch_and_bound`**
-  - Hybrid: first explores nearby binary vectors, then refines using the oracle-style procedure.
+  - Runs both methods and keeps the better solution for each query.
 
 These correspond to the different discretization strategies evaluated in the SINE paper.
 
@@ -70,13 +88,12 @@ python src/main.py [arguments]
 **Important arguments** (see `utils_folder/arguments.py` for the full list):
 
 - `--model` : `nn` or `transformer` (neural architecture).
-- `--pgm` : PGM family / benchmark type (e.g., UAI-06 vs UAI-22 models).
+- `--pgm` : Type of graphical model: `bn`, `mn_pairwise`, or `mn_higher_order`.
 - `--dataset` : Specific dataset/benchmark instance.
-- `--task` : Inference task (e.g., MPE).
+- `--task` : Inference task; `mpe` is the only choice.
 - `--embedding-type` : `discrete` or `hgnn`.
 - `--threshold_type` : `basic`, `knearest_binary_vectors`, `branch_and_bound`, or the combined option.
 - `--experiment-dir` : Output directory for logs, metrics, and checkpoints.
-- `--partition_type` : How queries are partitioned across variables/instances.
 
 ### Example command
 
@@ -86,17 +103,17 @@ python src/main.py \
   --query-prob <query_prob> \
   --model <nn|transformer> \
   --dataset <dataset_name> \
-  --task <task_name> \
+  --task mpe \
   --partition_type <partition_type> \
   --embedding-type <discrete|hgnn> \
   --experiment-dir <experiment_dir> \
-  --pgm <pgm_type> \
+  --pgm <bn|mn_pairwise|mn_higher_order> \
   --threshold_type <basic|knearest_binary_vectors|branch_and_bound|knearest_binary_vectors,branch_and_bound>
 ```
 
 ## Probabilistic Graphical Models
 
-SINE is evaluated on PGM benchmarks from the **UAI 2006** and **UAI 2022** competitions.
+The code uses benchmark models from the **UAI 2006** and **UAI 2022** inference competitions.
 You should download these models and place them in the appropriate dataset folders used by the code:
 
 - UAI 2006 benchmark models from `https://sli.ics.uci.edu/~ihler/uai-data/index.html`
@@ -113,17 +130,11 @@ conda env create -f sine_mpe.yml
 conda activate mmap-advanced
 ```
 
-If the `sine_mpe.yml` environment file fails, you can fall back to pip:
-
-```bash
-pip install -r requirements.txt
-```
-
 The environment includes PyTorch (with CUDA support if available), Lightning, and supporting libraries.
 
 ## Running Experiments & Outputs
 
-1. **Install dependencies** using Conda or pip (see above).
+1. **Install dependencies** using Conda (see above).
 2. **Prepare datasets** by downloading UAI benchmark PGMs into the expected folders.
 3. **Choose configuration** via command-line arguments (model, dataset, embedding, thresholding, etc.).
 4. **Run** `src/main.py` and monitor logs for training and evaluation metrics.

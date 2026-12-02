@@ -1,0 +1,155 @@
+{%- comment -%}
+  The whole /projects/ catalog. Works without JavaScript as a plain list; assets/js/project-catalog.js adds
+  search, filters, sorting, views, and shareable URLs.
+{%- endcomment -%}
+{%- include projects/pub_index.liquid -%}
+{%- assign taxonomy = site.data.project_taxonomy -%}
+{%- assign all_projects = site.projects | sort: 'importance' -%}
+{%- assign featured_projects = all_projects | where_exp: 'p', 'p.featured' | sort: 'featured' -%}
+{%- assign other_projects = all_projects | where_exp: 'p', 'p.featured == nil' -%}
+
+{%- comment -%} Types and areas that at least one project uses. {%- endcomment -%}
+{%- assign all_types = '' -%}
+{%- assign all_areas = '' | split: '' -%}
+{%- assign all_tasks = '' | split: '' -%}
+{%- for project in all_projects -%}
+  {%- include projects/types.liquid project=project -%}
+  {%- assign all_types = all_types | append: project_types -%}
+  {%- assign all_areas = all_areas | concat: project.research_areas -%}
+  {%- if project.tasks -%}{%- assign all_tasks = all_tasks | concat: project.tasks -%}{%- endif -%}
+{%- endfor -%}
+{%- assign pillars = '' | split: '' -%}
+{%- for tag in site.data.publication_tags -%}
+  {%- if tag[1].research_pillar and all_areas contains tag[1].research_pillar -%}
+    {%- assign pillars = pillars | push: tag[1].research_pillar -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign pillars = pillars | uniq | sort -%}
+
+<link rel="stylesheet" href="{{ '/assets/css/project-catalog.css' | relative_url | bust_file_cache }}">
+{%- comment -%} Keeps a shared, filtered link from painting the unfiltered list first. {%- endcomment -%}
+<script>
+  if (location.search.length > 1) document.documentElement.classList.add('pc-pending');
+</script>
+<noscript>
+  <style>
+    .pc-toolbar,
+    .pc-status,
+    .pc-permalink {
+      display: none !important;
+    }
+  </style>
+</noscript>
+
+<div class="post pc-page" data-pc-catalog>
+  <header class="post-header pc-header">
+    <h1 class="post-title">{{ page.title | escape }}</h1>
+    <p class="pc-lede">
+      Software libraries, algorithm implementations, datasets, benchmarks, and interactive demos from the lab, with direct links to the code, data,
+      documentation, and papers.
+    </p>
+    <p class="pc-header-links">
+      <a href="https://github.com/aria-research-lab"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub organization</a>
+      <a href="{{ '/research/' | relative_url }}">Research</a>
+      <a href="{{ '/publications/' | relative_url }}">Publications</a>
+    </p>
+  </header>
+
+  <nav class="pc-types" aria-label="Browse by resource type">
+    <a class="pc-type-link" href="{{ '/projects/' | relative_url }}" data-pc-type="" aria-current="true">
+      <span>All</span> <span class="pc-count">{{ all_projects.size }}</span>
+    </a>
+    {% for type in taxonomy.artifact_types %}
+      {%- capture type_token -%}|{{ type.slug }}|{%- endcapture -%}
+      {%- assign type_parts = all_types | replace: '||', '|#|' | prepend: '#' | append: '#' | split: type_token -%}
+      {%- assign type_count = type_parts.size | minus: 1 -%}
+      {% if type_count > 0 %}
+        <a class="pc-type-link" href="{{ '/projects/' | relative_url }}?type={{ type.slug }}" data-pc-type="{{ type.slug }}">
+          <i class="{{ type.icon }}" aria-hidden="true"></i> <span>{{ type.label }}</span> <span class="pc-count">{{ type_count }}</span>
+        </a>
+      {% endif %}
+    {% endfor %}
+  </nav>
+
+  <form class="pc-toolbar" role="search" aria-label="Search and filter projects" data-pc-form>
+    <label class="pc-search">
+      <span class="sr-only">Search projects</span>
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" name="q" placeholder="Search name, paper, task, or venue" autocomplete="off" spellcheck="false">
+    </label>
+    <label class="pc-select">
+      <span class="sr-only">Research area</span>
+      <select name="area">
+        <option value="">All research areas</option>
+        {% for pillar in pillars %}
+          <option value="{{ pillar | slugify }}">{{ pillar }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="pc-select">
+      <span class="sr-only">Task</span>
+      <select name="task">
+        <option value="">All tasks</option>
+        {% for task in taxonomy.tasks %}
+          {% if all_tasks contains task.slug %}
+            <option value="{{ task.slug }}">{{ task.label }}</option>
+          {% endif %}
+        {% endfor %}
+      </select>
+    </label>
+    <label class="pc-select">
+      <span class="sr-only">Sort by</span>
+      <select name="sort">
+        <option value="">Recommended</option>
+        <option value="recent">Most recent paper</option>
+        <option value="name">Name (A–Z)</option>
+      </select>
+    </label>
+    <div class="pc-views" role="group" aria-label="View">
+      <button type="button" data-pc-view="" aria-pressed="true" title="Grid view">
+        <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span class="sr-only">Grid view</span>
+      </button>
+      <button type="button" data-pc-view="list" aria-pressed="false" title="List view">
+        <i class="fa-solid fa-list" aria-hidden="true"></i><span class="sr-only">List view</span>
+      </button>
+    </div>
+  </form>
+
+  <div class="pc-status">
+    <p data-pc-count role="status">{{ all_projects.size }} projects</p>
+    <div class="pc-active" data-pc-active></div>
+    <button type="button" class="pc-clear" data-pc-clear hidden>Clear all</button>
+  </div>
+
+  <section data-pc-featured aria-labelledby="pc-featured-title">
+    <h2 id="pc-featured-title" class="pc-heading">Featured</h2>
+    <div class="pc-grid">
+      {% for project in featured_projects %}
+        {% include projects/card.liquid project=project featured=true %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section aria-labelledby="pc-rest-title">
+    <h2 id="pc-rest-title" class="pc-heading" data-pc-rest-title>More projects</h2>
+    <div class="pc-grid" data-pc-grid>
+      {% for project in other_projects %}
+        {% include projects/card.liquid project=project %}
+      {% endfor %}
+    </div>
+    <div class="pc-empty" data-pc-empty hidden>
+      <p><strong>No projects match these filters.</strong></p>
+      <p>
+        Try a shorter search or remove a filter. Papers without public code, data, or a demo are on the
+        <a href="{{ '/publications/' | relative_url }}">Publications page</a>.
+      </p>
+      <button type="button" class="pc-clear" data-pc-clear>Clear all filters</button>
+    </div>
+  </section>
+</div>
+
+<script
+  src="{{ '/assets/js/project-catalog.js' | relative_url | bust_file_cache }}"
+  defer
+  onerror="document.documentElement.classList.remove('pc-pending')"
+></script>

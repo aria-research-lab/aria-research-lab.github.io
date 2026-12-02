@@ -8,7 +8,8 @@
   {%- endif -%}
 {%- endfor -%}
 {%- assign raw_resources = include.resources | default: '' | strip -%}
-{%- if matching_tags.size > 0 or raw_resources != '' -%}
+{%- assign pillar_projects = site.projects | where_exp: 'p', 'p.research_areas contains pillar_name' -%}
+{%- if matching_tags.size > 0 or pillar_projects.size > 0 or raw_resources != '' -%}
   <div class="research-pillar-bar">
     {%- if matching_tags.size > 0 -%}
       <div class="pillar-bar-group">
@@ -23,6 +24,15 @@
             {{- tag_name -}}
           </a>
         {%- endfor -%}
+      </div>
+    {%- endif -%}
+    {%- if pillar_projects.size > 0 -%}
+      <div class="pillar-bar-group">
+        <span class="pillar-bar-label">Software &amp; Artifacts:</span>
+        <a href="{{ '/projects/' | relative_url }}?area={{ pillar_name | slugify }}" class="pillar-tag-pill">
+          {{- pillar_projects.size }}
+          {% if pillar_projects.size == 1 %}project{% else %}projects{% endif -%}
+        </a>
       </div>
     {%- endif -%}
     {%- if raw_resources != '' -%}

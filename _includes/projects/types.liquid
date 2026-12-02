@@ -1,0 +1,22 @@
+{%- comment -%}
+  include projects/types.liquid project=<doc>
+  Assigns `project_types`, a |-delimited list of every artifact type the project belongs to: the ones it
+  declares, then the ones derived from its links (see `from_link` in _data/project_taxonomy.yml).
+{%- endcomment -%}
+{%- assign project_types = '|' -%}
+{%- for type in site.data.project_taxonomy.artifact_types -%}
+  {%- assign is_member = false -%}
+  {%- if type.from_link -%}
+    {%- for link in include.project.links -%}
+      {%- if link.kind == type.from_link -%}
+        {%- assign is_member = true -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- elsif include.project.artifact_types contains type.slug -%}
+    {%- assign is_member = true -%}
+  {%- endif -%}
+  {%- if is_member -%}
+    {%- capture project_types -%}{{ project_types }}{{ type.slug }}|{%- endcapture -%}
+  {%- endif -%}
+{%- endfor -%}

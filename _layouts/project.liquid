@@ -1,0 +1,176 @@
+---
+layout: default
+---
+{%- comment -%}
+  Detail page for one _projects/*.md entry. Header, resources, facts, citation, and related projects come from
+  the front matter; the Markdown body only holds what is specific to the project. See docs/PROJECT-CATALOG.md.
+{%- endcomment -%}
+{% if page.redirect %}
+  <p>This project is listed on the <a href="{{ page.redirect | relative_url }}">Software &amp; Research Artifacts page</a>.</p>
+  <script>
+    location.replace({{ page.redirect | relative_url | jsonify }});
+  </script>
+{% else %}
+  {% include projects/pub_index.liquid %}
+  {% assign taxonomy = site.data.project_taxonomy %}
+  {% include projects/types.liquid project=page %}
+  <link rel="stylesheet" href="{{ '/assets/css/project-catalog.css' | relative_url | bust_file_cache }}">
+
+  <div class="post pd-page">
+    <nav class="pd-breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/projects/' | relative_url }}">Software &amp; Research Artifacts</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ page.title }}</span>
+    </nav>
+
+    <header class="post-header pd-header">
+      <div class="pd-intro">
+        <p class="pc-type">
+          {%- assign type_count = 0 -%}
+          {%- for type in taxonomy.artifact_types -%}
+            {%- capture type_token -%}|{{ type.slug }}|{%- endcapture -%}
+            {%- if project_types contains type_token -%}
+              {%- if type_count > 0 %} · {% endif -%}
+              <a href="{{ '/projects/' | relative_url }}?type={{ type.slug }}">{{ type.singular }}</a>
+              {%- assign type_count = type_count | plus: 1 -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </p>
+        <h1 class="post-title">{{ page.title }}</h1>
+        {% if page.subtitle %}
+          <p class="pd-subtitle">{{ page.subtitle }}</p>
+        {% endif %}
+        <p class="pd-description">{{ page.description }}</p>
+      </div>
+      {% if page.img and page.show_figure != false %}
+        <div class="pc-figure pd-figure">{% include projects/figure.liquid project=page eager=true %}</div>
+      {% endif %}
+    </header>
+
+    <section class="pd-resources" aria-label="Resources">
+      {% include projects/links.liquid project=page all=true %}
+    </section>
+
+    <dl class="pd-facts">
+      <div>
+        <dt>Research area</dt>
+        <dd>
+          {%- for area in page.research_areas -%}
+            <a href="{{ '/research/' | relative_url }}#{{ area | slugify }}">{{ area }}</a>
+            {%- unless forloop.last %}; {% endunless %}
+          {%- endfor -%}
+        </dd>
+      </div>
+      {% if page.tasks %}
+        <div>
+          <dt>Tasks</dt>
+          <dd>
+            {%- assign task_count = 0 -%}
+            {%- for task in taxonomy.tasks -%}
+              {%- if page.tasks contains task.slug -%}
+                {%- if task_count > 0 %}, {% endif -%}
+                <a href="{{ '/projects/' | relative_url }}?task={{ task.slug }}">{{ task.label }}</a>
+                {%- assign task_count = task_count | plus: 1 -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </dd>
+        </div>
+      {% endif %}
+      {% if page.frameworks %}
+        <div>
+          <dt>Built with</dt>
+          <dd>{{ page.frameworks | join: ', ' }}</dd>
+        </div>
+      {% endif %}
+      {% if page.requirements %}
+        <div>
+          <dt>Requirements</dt>
+          <dd>{{ page.requirements }}</dd>
+        </div>
+      {% endif %}
+      {% if page.license %}
+        <div>
+          <dt>License</dt>
+          <dd>{{ page.license }}</dd>
+        </div>
+      {% endif %}
+    </dl>
+
+    <article>
+      {{ content }}
+    </article>
+
+    {% if page.publications %}
+      <section class="pd-section" aria-labelledby="pd-publications">
+        <h2 id="pd-publications">Publications</h2>
+        <ul class="pd-publications">
+          {% for key in page.publications %}
+            {% include projects/pub_lookup.liquid key=key %}
+            {% if pub_found %}
+              <li>
+                <a href="{{ '/publications/' | relative_url }}#{{ key }}">{{ pub_title }}</a>
+                <span class="pub-venue-badge venue-cat-{{ pub_category }}">
+                  {{- pub_venue }}
+                  {{ pub_year -}}
+                </span>
+                {% if pub_annotation != '' -%}
+                  <span class="pd-annotation">{{ pub_annotation }}</span>
+                {%- endif %}
+                {% if pub_pdf != '' -%}
+                  <a class="pc-link" href="{{ pub_pdf }}"
+                    >PDF<span class="sr-only"> of {{ pub_title | strip_html }}</span></a
+                  >
+                {%- endif %}
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="pd-section" aria-labelledby="cite">
+        <h2 id="cite">Cite</h2>
+        {% assign primary_pub = page.publications | first %}
+        {% include projects/pub_lookup.liquid key=primary_pub %}
+        {% assign cite_bibtex = page.citation_bibtex | default: pub_bibtex | strip %}
+        {% if page.citation_note %}
+          <p>{{ page.citation_note }}</p>
+        {% endif %}
+        <div class="language-bibtex highlighter-rouge">
+          <div class="highlight">
+            <pre class="highlight"><code>{{ cite_bibtex | escape }}</code></pre>
+          </div>
+        </div>
+      </section>
+    {% endif %}
+
+    {% assign children = site.projects | where_exp: 'p', 'p.implemented_in.id == page.project_id' | sort: 'importance' %}
+    {% if page.implemented_in or page.related or children.size > 0 %}
+      <section class="pd-section" aria-labelledby="pd-related">
+        <h2 id="pd-related">Related projects</h2>
+        <ul class="pd-related">
+          {% if page.implemented_in %}
+            {% assign parent = site.projects | where: 'project_id', page.implemented_in.id | first %}
+            <li>
+              Implemented in <a href="{{ parent.url | relative_url }}">{{ parent.title }}</a>
+              {%- if page.implemented_in.note %}: {{ page.implemented_in.note }}{% endif %}
+            </li>
+          {% endif %}
+          {% for child in children %}
+            <li>
+              Implements <a href="{{ child.redirect | default: child.url | relative_url }}">{{ child.title }}</a>
+              {%- if child.implemented_in.note %}: {{ child.implemented_in.note }}{% endif %}
+            </li>
+          {% endfor %}
+          {% for item in page.related %}
+            {% assign other = site.projects | where: 'project_id', item.id | first %}
+            <li>
+              <a href="{{ other.redirect | default: other.url | relative_url }}">{{ other.title }}</a>
+              {%- if item.note %}: {{ item.note }}{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  </div>
+  <script src="{{ '/assets/js/project-catalog.js' | relative_url | bust_file_cache }}" defer></script>
+{% endif %}

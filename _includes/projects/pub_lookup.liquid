@@ -1,0 +1,36 @@
+{%- comment -%}
+  include projects/pub_lookup.liquid key="<bibkey>"
+  Requires `pub_index`. Assigns pub_found and pub_* for the entry.
+{%- endcomment -%}
+{%- assign pub_found = false -%}
+{%- for record in pub_index -%}
+  {%- assign f = record | split: '@@F@@' -%}
+  {%- if f[0] == include.key -%}
+    {%- assign pub_found = true -%}
+    {%- assign pub_rank = forloop.index0 -%}
+    {%- assign pub_title = f[1] -%}
+    {%- assign pub_venue = f[2] -%}
+    {%- assign pub_year = f[3] -%}
+    {%- assign pub_url = f[4] -%}
+    {%- assign pub_pdf = f[5] -%}
+    {%- assign pub_tags = f[6] -%}
+    {%- assign pub_annotation = f[7] -%}
+    {%- assign pub_bibtex = f[9] -%}
+    {%- if pub_url == '' and f[8] != '' -%}
+      {%- assign pub_url = 'https://doi.org/' | append: f[8] -%}
+    {%- endif -%}
+    {%- if pub_pdf != '' -%}
+      {%- unless pub_pdf contains '://' -%}
+        {%- assign pub_pdf = '/assets/pdf/' | append: pub_pdf | relative_url -%}
+      {%- endunless -%}
+    {%- endif -%}
+    {%- assign pub_award = '' -%}
+    {%- if pub_annotation contains 'Spotlight' -%}
+      {%- assign pub_award = 'Spotlight' -%}
+    {%- elsif pub_annotation contains 'Oral' -%}
+      {%- assign pub_award = 'Oral' -%}
+    {%- endif -%}
+    {%- assign pub_category = site.data.venues[pub_venue].category | default: 'conference' -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}

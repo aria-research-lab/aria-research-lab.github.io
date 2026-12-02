@@ -1,0 +1,15 @@
+{%- comment -%}
+  Reads every entry of _bibliography/papers.bib once and assigns `pub_index`, an array of
+  serialized records in bibliography order (newest first). Fields, split on @@F@@:
+  0 key, 1 title, 2 venue abbr, 3 year, 4 url, 5 pdf, 6 tags, 7 annotation, 8 doi, 9 bibtex.
+  Look entries up with _includes/projects/pub_lookup.liquid.
+{%- endcomment -%}
+{%- capture pub_index_raw -%}{% bibliography --template project_pub --group_by none %}{%- endcapture -%}
+{%- assign pub_index = '' | split: '' -%}
+{%- assign pub_chunks = pub_index_raw | split: '@@PUB@@' -%}
+{%- for chunk in pub_chunks -%}
+  {%- if chunk contains '@@END@@' -%}
+    {%- assign record = chunk | split: '@@END@@' | first -%}
+    {%- assign pub_index = pub_index | push: record -%}
+  {%- endif -%}
+{%- endfor -%}

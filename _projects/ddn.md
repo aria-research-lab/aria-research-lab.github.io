@@ -1,33 +1,69 @@
 ---
-layout: page
-title: Advanced MPE Inference Schemes for Dependency Networks
-description:
+layout: project
+project_id: ddn
+title: "DDN"
+subtitle: Deep Dependency Networks and Advanced Inference Schemes
+seo: { title: "DDN: Deep Dependency Networks and Advanced Inference Schemes" }
+description: Deep dependency networks for multi-label image and video classification, with local search and integer linear programming inference.
 img: assets/img/projects/ddn/dn_main_figure.png
-importance: 1
-category: research
-# related_publications: true
+img_alt: Deep dependency network with a neural feature extractor feeding a dependency layer that predicts each label from the others
+show_figure: false
+importance: 10
+research_areas: [Neuro-Symbolic Reasoning and Probabilistic Inference, Structured and Multimodal Intelligence]
+artifact_types: [algorithm]
+tasks: [multi-label-classification, mpe]
+publications: [pmlr-v238-arya24a]
+frameworks: [PyTorch]
+search_terms:
+  [
+    Deep Dependency Networks,
+    dependency networks,
+    ILP,
+    MILP,
+    local search,
+    Gibbs sampling,
+    Charades,
+    TACoS,
+    Wetlab,
+    MS-COCO,
+    PASCAL VOC,
+    NUS-WIDE,
+    action classification,
+  ]
+license: MIT
+links:
+  - { kind: code, url: "https://github.com/Shivvrat/Advanced-Inference-Schemes-for-DDNs" }
+  - { kind: demo, url: "/research/#ddn-details-wrapper", label: ILP benchmark explorer }
+  - {
+      kind: reproduce,
+      url: "https://github.com/Shivvrat/Advanced-Inference-Schemes-for-DDNs/blob/main/Methods/MLIC/GETTING_STARTED.md",
+      label: Image experiments,
+    }
+  - {
+      kind: reproduce,
+      url: "https://github.com/Shivvrat/Advanced-Inference-Schemes-for-DDNs/blob/main/Methods/MLAC/GETTING_STARTED.md",
+      label: Video experiments,
+    }
 ---
 
 Deep Dependency Networks (DDNs) combine dependency networks with deep neural architectures to tackle **multi-label classification** on images and videos.
 
 They keep the **easy training** of dependency networks while adding **strong inference** via local search and integer linear programming (ILP), going beyond standard Gibbs sampling.
 
-[Read the paper](https://proceedings.mlr.press/v238/arya24a/arya24a.pdf){:target="\_blank"}
-
 ## Model & Inference
 
-We build a dependency network on top of deep encoders (CNNs / video backbones). For each label \(X_i\), the network learns a conditional distribution \(p(X_i \mid \text{parents}(X_i), e_i)\) using a sigmoid output layer fed by learned features \(e_i\).
+We build a dependency network on top of deep encoders (CNNs / video backbones). For each label $$X_i$$, the network learns a conditional distribution $$P(x_i \mid x_{-i}, e)$$ given the other labels and the features $$e$$ extracted by the neural network.
 
-- **Training**: straightforward maximum-likelihood-style training using the DDN loss (one conditional per label).
+- **Training**: minimizes the conditional pseudo log-likelihood loss, with one conditional per label.
 - **Inference**: we focus on computing the **most probable explanation (MPE)** configuration of labels given the image/video.
 - **Schemes supported**:
   - Gibbs sampling
   - Local search–based methods
-  - Multi-linear integer programming (MILP)
+  - Integer linear programming (ILP)
 
 <div class="row justify-content-sm-center">
   <div class="col-sm-10 mt-3 mt-md-0">
-    {% include figure.liquid loading="eager" path="assets/img/projects/ddn/dn.png" title="DDN inference overview" class="img-fluid rounded z-depth-1" %}
+    {% include figure.liquid loading="eager" path="assets/img/projects/ddn/dn.png" alt="Comparison of DDN inference schemes on an image with a partly concealed sports ball" title="DDN inference overview" class="img-fluid rounded z-depth-1" %}
   </div>
 </div>
 <div class="caption">
@@ -36,18 +72,18 @@ We build a dependency network on top of deep encoders (CNNs / video backbones). 
 
 <div class="row justify-content-sm-center">
   <div class="col-sm-10 mt-3 mt-md-0">
-    {% include figure.liquid loading="eager" path="assets/img/projects/ddn/dn_main_figure.png" title="Dependency Network for action classification" class="img-fluid rounded z-depth-1" %}
+    {% include figure.liquid loading="eager" path="assets/img/projects/ddn/dn_main_figure.png" alt="Deep dependency network for multi-label video classification" title="Deep Dependency Network" class="img-fluid rounded z-depth-1" %}
   </div>
 </div>
 <div class="caption">
-  Dependency Network for action classification with three labels. A video backbone produces features \(e_1,e_2,e_3\) for the dependency layer (red nodes). Sigmoid outputs \(\sigma_1,\ldots,\sigma_n\) model local conditionals given parents (orange/green arrows) in the graph.
+  Dependency network for multi-label video classification. The neural network takes video frames as input and outputs features \(e_1,\ldots,e_n\) (red nodes). The sigmoid outputs \(\sigma_1,\ldots,\sigma_n\) of the dependency layer use them to model the local conditional distributions.
 </div>
 
 ## Annotation Comparison
 
 <div class="row justify-content-sm-center">
   <div class="col-sm-10 mt-3 mt-md-0">
-    {% include figure.liquid loading="lazy" path="assets/img/projects/ddn/annotations.png" title="Annotation comparison on MS-COCO" class="img-fluid rounded z-depth-1" %}
+    {% include figure.liquid loading="lazy" path="assets/img/projects/ddn/annotations.png" alt="Labels predicted by Q2L and DDN-ILP on MS-COCO images" title="Annotation comparison on MS-COCO" class="img-fluid rounded z-depth-1" %}
   </div>
 </div>
 <div class="caption">
@@ -61,21 +97,21 @@ We evaluate on:
 - **Video**: Charades, TACoS, Wetlab
 - **Image**: MS-COCO, PASCAL VOC, NUS-WIDE
 
-Across these benchmarks, our advanced DDN inference schemes outperform:
+The paper reports that:
 
-- **(a)** strong neural baselines without structured inference, and
-- **(b)** neural + Markov network models equipped with advanced inference/learning.
+- **(a)** DDNs with the proposed MILP-based inference are superior to the baseline neural networks on four of the six datasets, and
+- **(b)** jointly trained DDNs with the proposed inference are superior to the best neural + Markov network models on all six, although in some cases the results are close.
 
 ## Getting the Code
 
 The official implementation includes:
 
 - Joint training of DDNs across all datasets above.
-- Implementations of Gibbs sampling, local search, and MILP-based inference.
-- Environment files for each dataset and for the advanced inference schemes.
+- Implementations of Gibbs sampling, local search, and integer programming inference.
+- Conda environment files for Charades, for TACoS and Wetlab, for MS-COCO, for NUS-WIDE and PASCAL VOC, and for the advanced inference schemes.
 
-See the project README and `MODEL_ZOO.md` files in the code repository for:
+See the project README, `GETTING_STARTED.md`, and `MODEL_ZOO.md` files in the code repository for:
 
-- Exact environment setup (per dataset and for advanced inference),
-- Pretrained models and baseline implementations,
+- Environment setup,
+- Sources for the pretrained baseline models, which are hosted by their original authors,
 - Scripts for training and running the different inference strategies.

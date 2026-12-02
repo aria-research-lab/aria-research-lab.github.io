@@ -1,35 +1,64 @@
 ---
-layout: page
-title: "CaptainCook4D"
-description: A Dataset for Understanding Errors in Procedural Activities
-img: assets/img/publication_preview/CaptainCook4D.gif
-importance: 3
-category: datasets
+layout: project
+project_id: captaincook4d
+title: CaptainCook4D
+subtitle: A Dataset for Understanding Errors in Procedural Activities
+seo: { title: "CaptainCook4D: A Dataset for Understanding Errors in Procedural Activities" }
+description: Egocentric 4D dataset of people following recipes correctly and with errors. 384 recordings (94.5 hours) with step annotations, fine-grained action annotations for 20% of the data, and baseline code.
+img: assets/img/projects/captaincook4d/error-categories.jpg
+img_alt: Egocentric cooking frames comparing normal steps with technique, measurement, preparation, and order errors
+show_figure: false
+importance: 2
+featured: 2
+research_areas: [Structured and Multimodal Intelligence]
+artifact_types: [dataset, benchmark]
+tasks: [procedural-error-recognition, step-localization]
+publications: [2024captaincookdnips, peddi2023detectivehat]
+search_terms:
+  [
+    egocentric video,
+    first-person,
+    cooking,
+    recipes,
+    task graphs,
+    HoloLens,
+    GoPro,
+    error detection,
+    procedure learning,
+    video understanding,
+    multimodal,
+  ]
+license: Apache-2.0
+links:
+  - { kind: dataset, url: "https://github.com/CaptainCook4D/downloader", label: Dataset downloader }
+  - { kind: website, url: "https://captaincook4d.github.io/captain-cook/", label: Project website }
+  - { kind: benchmark, url: "https://github.com/CaptainCook4D/error_recognition", label: Supervised error recognition code }
+  - { kind: code, url: "https://github.com/CaptainCook4D", label: All repositories }
+  - { kind: docs, url: "https://github.com/CaptainCook4D/annotations", label: Annotations and splits, detail_only: true }
+  - { kind: demo, url: "/research/#captaincook-details-wrapper", label: Error taxonomy explorer }
+  - { kind: benchmark, url: "https://github.com/CaptainCook4D/zero_shot_error_recognition", label: Zero-shot error recognition code }
+  - { kind: code, url: "https://github.com/CaptainCook4D/feature_extractors", label: Feature extractors }
 ---
 
-<div align="center">
-  <a href="https://captaincook4d.github.io/captain-cook/">
-    <img src="https://img.shields.io/badge/project-website-green" alt="Project website">
-  </a>
-  <a href="https://arxiv.org/abs/2312.14556">
-    <img src="https://img.shields.io/badge/paper-arxiv-red" alt="Paper (arXiv)">
-  </a>
-  <a href="https://captaincook4d.github.io/captain-cook/#citation">
-    <img src="https://img.shields.io/badge/bibtex-citation-blue" alt="BibTeX citation">
-  </a>
-</div>
+## Quick Start
 
-<p align="center">
-  (This page is under continuous update and construction.)
-</p>
+```bash
+git clone https://github.com/CaptainCook4D/downloader.git
+cd downloader
+pip install -r requirements.txt
+python download_gopro_data.py --data2d
+```
+
+This downloads the GoPro videos at 360p. Add `--resolution4K` to download the 4K videos as well. The downloader README covers the HoloLens video, depth, pose, and IMU streams. Roughly 60 of the 384 recordings have GoPro video only, and about 40 more lack the spatial and IMU streams. Labels, data splits, and task graphs are in the [annotations repository](https://github.com/CaptainCook4D/annotations).
 
 ---
 
-### Updates
+## Updates
 
 - **Dec 22nd 2024**: Released all the checkpoints for error recognition models.
-- **Oct 31st 2024**: Released final code for baselines—(a) **Error Recognition** (Supervised, Zero-Shot) and (b) **Multi-Step Localization**—along with extracted features.
-- **Sep 26th 2024**: Paper accepted to NeurIPS 2024 with scores: 8, 8, 7.
+- **Oct 31st 2024**: Released final code for baselines and the features used for training the models.
+- **Oct 30th 2024**: Released updated final code for baselines on (a) **Error Recognition** (Supervised, Zero-Shot) and (b) **Multi-Step Localization**.
+- **Sep 26th 2024**: Paper accepted to the NeurIPS 2024 Datasets and Benchmarks Track with scores: 8, 8, 7.
 - **Aug 2024**: Released extracted features for the dataset using video recognition models.
 - **July 2024**: Released baseline code for (a) **Error Recognition**, (b) **Multi-Step Localization**.
 - **Dec 2023**: Released dataset v1.0.
@@ -37,7 +66,7 @@ category: datasets
 ---
 
 <div align="center">
-  <h3>Overview</h3>
+  <h2>Overview</h2>
 </div>
 
 <div align="center" class="my-3">
@@ -51,23 +80,23 @@ category: datasets
 ---
 
 <div align="center">
-  <h3>Abstract</h3>
+  <h2>Abstract</h2>
 </div>
 
-Following step-by-step procedures is an essential component of various activities carried out by individuals in their everyday lives.
-These procedures serve as a guiding framework that helps achieve goals efficiently, whether assembling furniture or preparing a recipe.
+Following step-by-step procedures is an essential component of various activities carried out by individuals in their daily lives.
+These procedures serve as a guiding framework that helps to achieve goals efficiently, whether it is assembling furniture or preparing a recipe.
 However, the complexity and duration of procedural activities inherently increase the likelihood of making errors.
 
-Understanding such procedural activities from a sequence of frames is a challenging task that demands an accurate interpretation of visual information and an ability to reason about the structure of the activity.
-To this end, we collected a new egocentric 4D dataset, CaptainCook4D, comprising 384 recordings (94.5 hrs) of people performing recipes in real kitchen environments.
-This dataset consists of two distinct activity types: one in which participants adhere to the provided recipe instructions and another where they deviate and induce errors.
+Understanding such procedural activities from a sequence of frames is a challenging task that demands an accurate interpretation of visual information and the ability to reason about the structure of the activity.
+To this end, we collect a new egocentric 4D dataset CaptainCook4D comprising 384 recordings (94.5 hours) of people performing recipes in real kitchen environments.
+This dataset consists of two distinct types of activities: one in which participants adhere to the provided recipe instructions and another in which they deviate and induce errors.
 
-We provide 5.3K step annotations and 10K fine-grained action annotations and benchmark it on the following tasks: supervised error recognition, multi-step localization, and procedure learning.
+We provide 5.3K step annotations and 10K fine-grained action annotations and benchmark the dataset for the following tasks: error recognition, multi-step localization and procedure learning.
 
 ---
 
 <div align="center">
-  <h3>Normal &amp; Error Steps</h3>
+  <h2>Normal &amp; Error Steps</h2>
 </div>
 
 <div align="center" class="my-3">
@@ -115,11 +144,11 @@ We provide 5.3K step annotations and 10K fine-grained action annotations and ben
 <p class="subtitle has-text-centered">
   <span class="recipe">Order Error:</span>
   <span class="recipe_description">
-    In the recipe <span class="recipe"><b>spicy tuna avacado wraps</b></span>,
+    In the recipe <span class="recipe"><b>spicy tuna avocado wraps</b></span>,
     the first two video snippets exhibit the outcome of correctly following the instruction
     <span class="recipe"><b><u>Top lettuce leaves with tuna mixture</u></b></span>,
     whereas the subsequent three snippets display the result when an incorrect order is
-    followed where avacado is added after topping the leaves with the mixture.
+    followed where avocado is added after topping the leaves with the mixture.
   </span>
 </p>
 
@@ -154,14 +183,14 @@ We provide 5.3K step annotations and 10K fine-grained action annotations and ben
     the first two video snippets exhibit the outcome of correctly following the instruction
     <span class="recipe"><b><u>Chop or grate the cucumber</u></b></span>, while the next three frames
     on the right show the results when the cucumber is cut improperly, sliced vertically,
-    and sliced horizontally, respectively.
+    or sliced horizontally.
   </span>
 </p>
 
 ---
 
 <div align="center">
-  <h3>4D Snippets</h3>
+  <h2>4D Snippets</h2>
 </div>
 
 <div align="center" class="my-3">
@@ -174,11 +203,10 @@ We provide 5.3K step annotations and 10K fine-grained action annotations and ben
 ---
 
 <div align="center">
-  <h3>Task Graphs</h3>
+  <h2>Task Graphs</h2>
 </div>
 
-You can find the task graphs for the following tasks in the dataset here:  
-[Task Graphs](https://github.com/Error-Dataset/annotations)
+The task graphs for the 24 recipes are in the [annotations repository](https://github.com/CaptainCook4D/annotations).
 
 <div align="center" class="my-3">
   <video controls playsinline style="max-width: 100%; width: 100%; height: auto;">
@@ -190,7 +218,7 @@ You can find the task graphs for the following tasks in the dataset here:
 ---
 
 <div align="center">
-  <h3>Annotation Overview</h3>
+  <h2>Annotation Overview</h2>
 </div>
 
 <div align="center" class="my-3">
@@ -204,7 +232,7 @@ You can find the task graphs for the following tasks in the dataset here:
 ---
 
 <div align="center">
-  <h3>Data Collection and Annotation Illustration</h3>
+  <h2>Data Collection and Annotation Illustration</h2>
 </div>
 
 <div align="center" class="my-3">
@@ -217,7 +245,7 @@ You can find the task graphs for the following tasks in the dataset here:
 ---
 
 <div align="center">
-  <h3>Error Categories</h3>
+  <h2>Error Categories</h2>
 </div>
 
 <div align="center" class="my-3">
@@ -231,11 +259,11 @@ You can find the task graphs for the following tasks in the dataset here:
 ---
 
 <div align="center">
-  <h3>Baseline Results</h3>
+  <h2>Baselines</h2>
 </div>
 
 <div align="center">
-  <h5>Supervised Error Recognition</h5>
+  <h3>Supervised Error Recognition</h3>
 </div>
 
 <div align="center" class="my-3">
@@ -247,7 +275,7 @@ You can find the task graphs for the following tasks in the dataset here:
 </div>
 
 <div align="center">
-  <h5>Zero-Shot Error Recognition</h5>
+  <h3>Zero-Shot Error Recognition</h3>
 </div>
 
 <div align="center" class="my-3">
@@ -259,7 +287,7 @@ You can find the task graphs for the following tasks in the dataset here:
 </div>
 
 <div align="center">
-  <h5>Multi-Step Localization</h5>
+  <h3>Multi-Step Localization</h3>
 </div>
 
 <div align="center" class="my-3">
@@ -273,15 +301,15 @@ You can find the task graphs for the following tasks in the dataset here:
 ---
 
 <div>
-  <h3>Data Collection System</h3>
+  <h2>Data Collection System</h2>
 </div>
 
-- [Data Collection System](https://github.com/Error-Dataset/data-collection)
+- [Data Collection System](https://github.com/CaptainCook4D/datacollection)
 
 ---
 
 <div>
-  <h3>Download Data</h3>
+  <h2>Download Data</h2>
 </div>
 
 - [Downloader](https://github.com/CaptainCook4D/downloader)
@@ -289,15 +317,15 @@ You can find the task graphs for the following tasks in the dataset here:
 ---
 
 <div>
-  <h3>Annotations</h3>
+  <h2>Annotations</h2>
 </div>
 
-- [Data Statistics &amp; Train/Test Splits](https://github.com/Error-Dataset/annotations)
+- [Data Statistics &amp; Train/Validation/Test Splits](https://github.com/CaptainCook4D/annotations)
 
 ---
 
 <div>
-  <h3>Features</h3>
+  <h2>Features</h2>
 </div>
 
 - [Feature Extraction](https://github.com/CaptainCook4D/feature_extractors)
@@ -305,12 +333,12 @@ You can find the task graphs for the following tasks in the dataset here:
 ---
 
 <div>
-  <h3>Baseline Code</h3>
+  <h2>Baseline Code</h2>
 </div>
 
 - [Supervised Error Recognition](https://github.com/CaptainCook4D/error_recognition)
 - [Zero Shot Error Recognition](https://github.com/CaptainCook4D/zero_shot_error_recognition)
-- [Multi Step Localization](https://github.com/CaptainCook4D/multi_step_localization)
+- [Multi Step Localization](https://github.com/CaptainCook4D/multi_step_localization) (its README says the code is under development)
 
 ---
 
@@ -325,16 +353,16 @@ You can find the task graphs for the following tasks in the dataset here:
 ---
 
 <div>
-  <h3>License &amp; Consent</h3>
+  <h2>License &amp; Consent</h2>
 </div>
 
-Our dataset is licensed under the Apache License 2.0: [License](https://www.apache.org/licenses/LICENSE-2.0).  
-Our dataset is approved by the Institutional Review Board (IRB) at the University of Florida: [IRB Approval](https://utdallas.box.com/s/mplxyvsowyay1lr048bur9habarjgkt9).  
-All participants provided written consent for the data collection: [Consent](https://utdallas.box.com/s/2qkvsgrn8gfs66o8ha8hnee011t03yl2).
+- Our dataset is licensed under the Apache License 2.0: [License](https://www.apache.org/licenses/LICENSE-2.0).
+- Our data collection protocol was approved by the Institutional Review Board (IRB) at the University of Florida: [IRB Approval](https://utdallas.box.com/s/mplxyvsowyay1lr048bur9habarjgkt9).
+- All participants provided written consent for the data collection: [Consent](https://utdallas.box.com/s/2qkvsgrn8gfs66o8ha8hnee011t03yl2).
 
 ---
 
-### NeurIPS Scores
+## Pre-rebuttal NeurIPS Scores
 
 <div align="center" class="my-3">
   <img
@@ -343,21 +371,3 @@ All participants provided written consent for the data collection: [Consent](htt
     style="max-width: 100%; width: 100%; height: auto;"
   >
 </div>
-
----
-
-### Citation
-
-```python
-@inproceedings{NEURIPS2024_f4a04396,
-  author    = {Peddi, Rohith and Arya, Shivvrat and Challa, Bharath and Pallapothula, Likhitha and Vyas, Akshay and Gouripeddi, Bhavya and Zhang, Qifan and Wang, Jikai and Komaragiri, Vasundhara and Ragan, Eric and Ruozzi, Nicholas and Xiang, Yu and Gogate, Vibhav},
-  booktitle = {Advances in Neural Information Processing Systems},
-  editor    = {A. Globerson and L. Mackey and D. Belgrave and A. Fan and U. Paquet and J. Tomczak and C. Zhang},
-  pages     = {135626--135679},
-  publisher = {Curran Associates, Inc.},
-  title     = {CaptainCook4D: A Dataset for Understanding Errors in Procedural Activities},
-  url       = {https://proceedings.neurips.cc/paper_files/paper/2024/file/f4a04396c2ed1342a5d8d05e94cb6101-Paper-Datasets_and_Benchmarks_Track.pdf},
-  volume    = {37},
-  year      = {2024}
-}
-```
