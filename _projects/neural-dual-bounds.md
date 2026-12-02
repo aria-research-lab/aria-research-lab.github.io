@@ -1,10 +1,22 @@
 ---
 layout: page
+project_id: neural-dual-bounds
 title: "Neural Dual Bounds"
-description: Valid-by-construction neural dual warm-starts for Join-Graph Linear Programming (JGLP) in MAP and constrained MAP inference (NeurIPS 2026 Spotlight).
+subtitle: Valid-by-Construction JGLP Warm-Starts for MAP and Constrained MAP
+description: A neural network predicts dual messages that give a valid upper bound for MAP inference in one forward pass, and a warm start for join-graph linear programming (JGLP).
 img: assets/img/publication_preview/Neural-Dual–Bounds.png
-importance: 1
-category: research
+img_alt: Neural Dual Bounds pipeline in which a learned network maps evidence and factors to edge messages, and a computed dual objective gives an upper bound on MAP
+importance: 3
+featured: 3
+research_areas: [Neuro-Symbolic Reasoning and Probabilistic Inference]
+tasks: [inference-bounds, mpe, constrained-mpe]
+publications: [vyas2026neural]
+search_terms: [NDB, JGLP, upper bounds, MAP inference, constrained MAP, warm start, graphical models]
+links:
+  - { kind: demo, url: "/projects/neural-dual-bounds/#ndb-example" }
+  - { kind: website, url: "/projects/neural-dual-bounds/", label: Project page }
+related:
+  - { id: ss-cmpe, note: a neural approach to the same constrained task }
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/neural-dual-bounds.css' | relative_url | bust_file_cache }}">
@@ -85,7 +97,7 @@ category: research
           <p class="ndb-proof-claim" id="ndb-proof-h">\(D(\theta, Am) \,\ge\, \mathrm{MAP}^*\)<span class="ndb-q">for every output \(m\)</span></p>
           <p class="ndb-proof-text">
             The paper&rsquo;s three-cluster example has a true optimum of 17. The bars count the bounds that random message vectors \(m\) produce.
-            None can land left of the line.
+            None can land left of the line. Illustrative: the messages are random integers drawn in your browser, not network outputs.
           </p>
         </figcaption>
         <div id="ndb-proof-plot"></div>
@@ -614,7 +626,7 @@ category: research
           gradient.
         </p>
         <p>
-          Two design choices matter more than the network&rsquo;s size. Predicting edge messages instead of cluster tables keeps the output in the
+          Two design choices made a large difference. Predicting edge messages instead of cluster tables keeps the output in the
           valid subspace: with edge messages the network&rsquo;s bound beat the mini-bucket bound on 94% of test instances, and with direct
           cluster-table prediction on none. Training on the bound also beat regressing onto JGLP&rsquo;s messages, 94% against 72% on BN_12.
         </p>
@@ -651,7 +663,7 @@ category: research
       </div>
       <div>
         <dt>Query time</dt>
-        <dd>0.23 to 0.39 ms per forward pass on a CPU, against 1.6 to 131 ms for one JGLP iteration</dd>
+        <dd>0.23 to 0.39 ms per forward pass on a CPU (up to 0.70 ms across the models in Table 16), against 1.6 to 131 ms for one JGLP iteration</dd>
       </div>
     </dl>
 
@@ -753,7 +765,7 @@ category: research
       <figcaption>
         <span class="ndb-fig-title" id="ndb-forest-title">At iteration 10 the warm start is significantly tighter on 9 of 15 models</span>
         <span class="ndb-fig-sub">
-          Median over seeds of the per-seed ratio of dual gaps, zero init over warm start, with 95% bootstrap intervals. 15 models, 100 seeds each.
+          Median over seeds of the per-seed ratio of dual gaps, zero init over warm start, with 95% bootstrap intervals. 15 models, 100 seeds each (99 for Seg_18 and Seg_19).
         </span>
       </figcaption>
       <div class="ndb-fig-tools">
@@ -772,7 +784,7 @@ category: research
             aria-pressed="true"
             data-v="1"
             data-title="At iteration 10 the warm start is significantly tighter on 9 of 15 models"
-            data-note="The largest effects are on the segmentation models, up to 8.6× on Seg_14. Zero initialization is significantly tighter on one model, grid10×10.f10, where the mini-bucket start is already at the optimum on many seeds."
+            data-note="The largest effects are on the segmentation models, up to 8.6× on Seg_14. Zero initialization is significantly tighter on one model, grid10×10.f10."
           >
             Iteration 10
           </button>
@@ -789,13 +801,13 @@ category: research
         <ul class="ndb-legend">
           <li><span class="ndb-key-dot"></span>warm start significantly tighter</li>
           <li><span class="ndb-key-dot ctx"></span>zero init significantly tighter</li>
-          <li><span class="ndb-key-ring"></span>not significant</li>
+          <li><span class="ndb-key-ring"></span>not significant, or median zero</li>
         </ul>
       </div>
       <div class="ndb-plot" data-chart="forest"></div>
       <p class="ndb-fig-note" id="ndb-forest-note">
         The largest effects are on the segmentation models, up to 8.6&times; on Seg_14. Zero initialization is significantly tighter on one model,
-        grid10&times;10.f10, where the mini-bucket start is already at the optimum on many seeds.
+        grid10&times;10.f10.
       </p>
       <details class="ndb-tableview">
         <summary>View as table, all five checkpoints</summary>
@@ -818,23 +830,23 @@ category: research
             </thead>
             <tbody>
               <tr class="ndb-grp"><td colspan="11">Bayesian networks</td></tr>
-              <tr><td>BN_9</td><td class="ndb-yes">&minus;0.081* [&minus;0.124, &minus;0.052]</td><td>28%</td><td>+0.070 [&minus;0.014, +0.100]</td><td>59%</td><td class="ndb-yes">&minus;0.914* [&minus;1.354, &minus;0.540]</td><td>13%</td><td class="ndb-yes">&minus;0.002* [&minus;0.006, &minus;0.001]</td><td>79%</td><td class="ndb-yes">+0.000* [+0.000, +0.000]</td><td>100%</td></tr>
-              <tr><td>BN_12</td><td class="ndb-yes">+0.105* [+0.094, +0.112]</td><td>97%</td><td class="ndb-yes">+0.230* [+0.212, +0.258]</td><td>100%</td><td class="ndb-yes">+0.206* [+0.180, +0.240]</td><td>91%</td><td class="ndb-yes">+0.152* [+0.122, +0.193]</td><td>93%</td><td>+0.000 [+0.000, +0.000]</td><td>96%</td></tr>
-              <tr><td>BN_13</td><td class="ndb-yes">+0.103* [+0.077, +0.112]</td><td>89%</td><td class="ndb-yes">+0.244* [+0.231, +0.273]</td><td>100%</td><td class="ndb-yes">+0.129* [+0.099, +0.186]</td><td>90%</td><td class="ndb-yes">+0.062* [+0.035, +0.093]</td><td>72%</td><td class="ndb-yes">+0.000* [+0.000, +0.000]</td><td>84%</td></tr>
-              <tr><td>BN_14</td><td class="ndb-yes">&minus;0.039* [&minus;0.082, &minus;0.026]</td><td>31%</td><td class="ndb-yes">+0.200* [+0.157, +0.232]</td><td>96%</td><td class="ndb-yes">+0.104* [+0.080, +0.151]</td><td>78%</td><td>+0.000 [&minus;0.020, +0.040]</td><td>54%</td><td class="ndb-yes">+0.000* [+0.000, +0.000]</td><td>96%</td></tr>
+              <tr><td>BN_9</td><td class="ndb-yes">&minus;0.081* [&minus;0.124, &minus;0.052]</td><td>28%</td><td>+0.070 [&minus;0.014, +0.100]</td><td>59%</td><td class="ndb-yes">&minus;0.914* [&minus;1.354, &minus;0.540]</td><td>13%</td><td class="ndb-yes">&minus;0.002* [&minus;0.006, &minus;0.001]</td><td>79%</td><td class="ndb-yes">&minus;0.000* [&minus;0.000, &minus;0.000]</td><td>100%</td></tr>
+              <tr><td>BN_12</td><td class="ndb-yes">+0.105* [+0.094, +0.112]</td><td>97%</td><td class="ndb-yes">+0.230* [+0.212, +0.258]</td><td>100%</td><td class="ndb-yes">+0.206* [+0.180, +0.240]</td><td>91%</td><td class="ndb-yes">+0.152* [+0.122, +0.193]</td><td>93%</td><td>&minus;0.000 [&minus;0.000, &minus;0.000]</td><td>96%</td></tr>
+              <tr><td>BN_13</td><td class="ndb-yes">+0.103* [+0.077, +0.112]</td><td>89%</td><td class="ndb-yes">+0.244* [+0.231, +0.273]</td><td>100%</td><td class="ndb-yes">+0.129* [+0.099, +0.186]</td><td>90%</td><td class="ndb-yes">+0.062* [+0.035, +0.093]</td><td>72%</td><td class="ndb-yes">&minus;0.000* [&minus;0.000, &minus;0.000]</td><td>84%</td></tr>
+              <tr><td>BN_14</td><td class="ndb-yes">&minus;0.039* [&minus;0.082, &minus;0.026]</td><td>31%</td><td class="ndb-yes">+0.200* [+0.157, +0.232]</td><td>96%</td><td class="ndb-yes">+0.104* [+0.080, +0.151]</td><td>78%</td><td>&minus;0.000 [&minus;0.020, +0.040]</td><td>54%</td><td class="ndb-yes">&minus;0.000* [&minus;0.000, &minus;0.000]</td><td>96%</td></tr>
               <tr class="ndb-grp"><td colspan="11">Image segmentation</td></tr>
-              <tr><td>Seg_12</td><td>+0.003 [&minus;0.015, +0.025]</td><td>53%</td><td class="ndb-yes">+0.180* [+0.094, +0.206]</td><td>86%</td><td class="ndb-yes">&minus;0.216* [&minus;1.164, &minus;0.038]</td><td>18%</td><td class="ndb-yes">&minus;0.099* [&minus;0.154, &minus;0.056]</td><td>26%</td><td class="ndb-yes">+0.000* [+0.000, +0.000]</td><td>99%</td></tr>
-              <tr><td>Seg_14</td><td class="ndb-yes">+0.278* [+0.202, +0.322]</td><td>96%</td><td class="ndb-yes">+0.932* [+0.754, +1.094]</td><td>97%</td><td class="ndb-yes">&minus;3.497* [&minus;3.878, &minus;3.111]</td><td>6%</td><td class="ndb-yes">&minus;1.888* [&minus;2.190, &minus;1.434]</td><td>0%</td><td class="ndb-yes">+0.000* [+0.000, +0.000]</td><td>100%</td></tr>
-              <tr><td>Seg_16</td><td class="ndb-yes">+0.445* [+0.410, +0.495]</td><td>100%</td><td class="ndb-yes">+0.783* [+0.696, +0.903]</td><td>100%</td><td class="ndb-yes">+2.251* [+1.690, +2.561]</td><td>86%</td><td>&minus;0.765 [&minus;1.335, &minus;0.101]</td><td>39%</td><td class="ndb-yes">+0.000* [&minus;0.001, +0.000]</td><td>100%</td></tr>
-              <tr><td>Seg_18</td><td>+0.024 [&minus;0.007, +0.081]</td><td>59%</td><td class="ndb-yes">+0.180* [+0.148, +0.199]</td><td>85%</td><td class="ndb-yes">&minus;0.280* [&minus;1.106, &minus;0.029]</td><td>33%</td><td class="ndb-yes">&minus;0.177* [&minus;0.536, &minus;0.053]</td><td>5%</td><td class="ndb-yes">+0.000* [+0.000, +0.000]</td><td>100%</td></tr>
-              <tr><td>Seg_19</td><td class="ndb-yes">&minus;0.279* [&minus;0.387, &minus;0.200]</td><td>12%</td><td>+0.027 [&minus;0.068, +0.108]</td><td>55%</td><td class="ndb-yes">&minus;2.489* [&minus;3.009, &minus;2.113]</td><td>20%</td><td class="ndb-yes">&minus;1.292* [&minus;1.733, &minus;0.923]</td><td>7%</td><td class="ndb-yes">+0.000* [+0.000, +0.000]</td><td>98%</td></tr>
+              <tr><td>Seg_12</td><td>+0.003 [&minus;0.015, +0.025]</td><td>53%</td><td class="ndb-yes">+0.180* [+0.094, +0.206]</td><td>86%</td><td class="ndb-yes">&minus;0.216* [&minus;1.164, &minus;0.038]</td><td>18%</td><td class="ndb-yes">&minus;0.099* [&minus;0.154, &minus;0.056]</td><td>26%</td><td class="ndb-yes">&minus;0.000* [&minus;0.000, &minus;0.000]</td><td>99%</td></tr>
+              <tr><td>Seg_14</td><td class="ndb-yes">+0.278* [+0.202, +0.322]</td><td>96%</td><td class="ndb-yes">+0.932* [+0.754, +1.094]</td><td>97%</td><td class="ndb-yes">&minus;3.497* [&minus;3.878, &minus;3.111]</td><td>6%</td><td class="ndb-yes">&minus;1.888* [&minus;2.190, &minus;1.434]</td><td>0%</td><td class="ndb-yes">&minus;0.000* [&minus;0.000, &minus;0.000]</td><td>100%</td></tr>
+              <tr><td>Seg_16</td><td class="ndb-yes">+0.445* [+0.410, +0.495]</td><td>100%</td><td class="ndb-yes">+0.783* [+0.696, +0.903]</td><td>100%</td><td class="ndb-yes">+2.251* [+1.690, +2.561]</td><td>86%</td><td>&minus;0.765 [&minus;1.335, &minus;0.101]</td><td>39%</td><td class="ndb-yes">&minus;0.000* [&minus;0.001, &minus;0.000]</td><td>100%</td></tr>
+              <tr><td>Seg_18</td><td>+0.024 [&minus;0.007, +0.081]</td><td>59%</td><td class="ndb-yes">+0.180* [+0.148, +0.199]</td><td>85%</td><td class="ndb-yes">&minus;0.280* [&minus;1.106, &minus;0.029]</td><td>33%</td><td class="ndb-yes">&minus;0.177* [&minus;0.536, &minus;0.053]</td><td>5%</td><td class="ndb-yes">&minus;0.000* [&minus;0.000, &minus;0.000]</td><td>100%</td></tr>
+              <tr><td>Seg_19</td><td class="ndb-yes">&minus;0.279* [&minus;0.387, &minus;0.200]</td><td>12%</td><td>+0.027 [&minus;0.068, +0.108]</td><td>55%</td><td class="ndb-yes">&minus;2.489* [&minus;3.009, &minus;2.113]</td><td>20%</td><td class="ndb-yes">&minus;1.292* [&minus;1.733, &minus;0.923]</td><td>7%</td><td class="ndb-yes">&minus;0.000* [&minus;0.000, &minus;0.000]</td><td>98%</td></tr>
               <tr class="ndb-grp"><td colspan="11">Grid Markov random fields</td></tr>
               <tr><td>Grids_26</td><td class="ndb-yes">+0.008* [+0.001, +0.024]</td><td>62%</td><td>+0.000 [&minus;0.001, +0.002]</td><td>54%</td><td class="ndb-yes">&minus;1.121* [&minus;2.928, &minus;0.022]</td><td>25%</td><td class="ndb-yes">&minus;1.902* [&minus;2.264, &minus;1.362]</td><td>12%</td><td class="ndb-yes">&minus;0.028* [&minus;0.054, &minus;0.015]</td><td>97%</td></tr>
-              <tr><td>Grids_28</td><td class="ndb-yes">+0.007* [+0.003, +0.021]</td><td>62%</td><td>+0.000 [&minus;0.002, +0.000]</td><td>43%</td><td class="ndb-yes">&minus;1.501* [&minus;3.758, &minus;0.016]</td><td>24%</td><td class="ndb-yes">&minus;2.484* [&minus;2.933, &minus;2.243]</td><td>7%</td><td class="ndb-yes">&minus;0.025* [&minus;0.044, &minus;0.013]</td><td>97%</td></tr>
-              <tr><td>Grids_29</td><td>&minus;0.007 [&minus;0.012, +0.001]</td><td>42%</td><td class="ndb-yes">+0.010* [+0.005, +0.013]</td><td>76%</td><td class="ndb-yes">&minus;0.095* [&minus;2.110, +0.000]</td><td>39%</td><td class="ndb-yes">&minus;1.496* [&minus;2.142, &minus;1.132]</td><td>12%</td><td class="ndb-yes">&minus;0.009* [&minus;0.017, &minus;0.004]</td><td>96%</td></tr>
-              <tr><td>grid10&times;10.f5</td><td class="ndb-yes">&minus;0.039* [&minus;0.047, &minus;0.024]</td><td>19%</td><td>+0.003 [+0.002, +0.005]</td><td>67%</td><td class="ndb-yes">&minus;3.835* [&minus;4.370, &minus;3.235]</td><td>16%</td><td class="ndb-yes">&minus;1.084* [&minus;1.900, &minus;0.151]</td><td>56%</td><td class="ndb-yes">+0.000* [+0.000, +0.000]</td><td>100%</td></tr>
+              <tr><td>Grids_28</td><td class="ndb-yes">+0.007* [+0.003, +0.021]</td><td>62%</td><td>&minus;0.000 [&minus;0.002, +0.000]</td><td>43%</td><td class="ndb-yes">&minus;1.501* [&minus;3.758, &minus;0.016]</td><td>24%</td><td class="ndb-yes">&minus;2.484* [&minus;2.933, &minus;2.243]</td><td>7%</td><td class="ndb-yes">&minus;0.025* [&minus;0.044, &minus;0.013]</td><td>97%</td></tr>
+              <tr><td>Grids_29</td><td>&minus;0.007 [&minus;0.012, +0.001]</td><td>42%</td><td class="ndb-yes">+0.010* [+0.005, +0.013]</td><td>76%</td><td class="ndb-yes">&minus;0.095* [&minus;2.110, &minus;0.000]</td><td>39%</td><td class="ndb-yes">&minus;1.496* [&minus;2.142, &minus;1.132]</td><td>12%</td><td class="ndb-yes">&minus;0.009* [&minus;0.017, &minus;0.004]</td><td>96%</td></tr>
+              <tr><td>grid10&times;10.f5</td><td class="ndb-yes">&minus;0.039* [&minus;0.047, &minus;0.024]</td><td>19%</td><td>+0.003 [+0.002, +0.005]</td><td>67%</td><td class="ndb-yes">&minus;3.835* [&minus;4.370, &minus;3.235]</td><td>16%</td><td class="ndb-yes">&minus;1.084* [&minus;1.900, &minus;0.151]</td><td>56%</td><td class="ndb-yes">+0.000* [&minus;0.000, +0.000]</td><td>100%</td></tr>
               <tr><td>grid10&times;10.f10</td><td class="ndb-yes">&minus;0.262* [&minus;7.948, &minus;0.090]</td><td>0%</td><td class="ndb-yes">&minus;0.060* [&minus;5.370, &minus;0.016]</td><td>31%</td><td class="ndb-yes">+0.000* [&minus;0.007, +0.000]</td><td>56%</td><td class="ndb-yes">&minus;0.104* [&minus;2.374, +0.000]</td><td>51%</td><td class="ndb-yes">+0.000* [+0.000, +0.000]</td><td>99%</td></tr>
-              <tr><td>grid20&times;20.f5 (same file as Grids_29)</td><td>&minus;0.007 [&minus;0.013, +0.000]</td><td>42%</td><td class="ndb-yes">+0.010* [+0.005, +0.013]</td><td>77%</td><td class="ndb-yes">&minus;0.119* [&minus;1.850, +0.000]</td><td>38%</td><td class="ndb-yes">&minus;1.816* [&minus;2.221, &minus;1.187]</td><td>12%</td><td class="ndb-yes">&minus;0.010* [&minus;0.017, &minus;0.004]</td><td>96%</td></tr>
+              <tr><td>grid20&times;20.f5 (same file as Grids_29)</td><td>&minus;0.007 [&minus;0.013, +0.000]</td><td>42%</td><td class="ndb-yes">+0.010* [+0.005, +0.013]</td><td>77%</td><td class="ndb-yes">&minus;0.119* [&minus;1.850, &minus;0.000]</td><td>38%</td><td class="ndb-yes">&minus;1.816* [&minus;2.221, &minus;1.187]</td><td>12%</td><td class="ndb-yes">&minus;0.010* [&minus;0.017, &minus;0.004]</td><td>96%</td></tr>
               <tr><td>grid20&times;20.f10</td><td class="ndb-yes">+0.227* [+0.218, +0.239]</td><td>100%</td><td class="ndb-yes">+0.064* [+0.060, +0.067]</td><td>100%</td><td class="ndb-yes">+0.023* [+0.016, +0.030]</td><td>79%</td><td class="ndb-yes">+0.013* [+0.004, +0.022]</td><td>67%</td><td>+0.003 [&minus;0.008, +0.013]</td><td>54%</td></tr>
             </tbody>
             <caption>
@@ -848,7 +860,7 @@ category: research
       <p class="ndb-fig-src">
         Source: Tables 31 and 32. Significance is a two-sided Wilcoxon signed-rank test at 0.05 after Holm correction. A seed is won or tied when the
         warm start&rsquo;s gap is no larger than zero init&rsquo;s. The suite has 16 rows for 15 distinct models, because one UAI file ships under two
-        names; the duplicate row is in the table but not in the chart. All MAP numbers use the corrected evaluation pipeline of Appendix B.24.
+        names; the duplicate row is in the table but not in the chart. The numbers in this chart and table use the corrected evaluation pipeline of Appendix B.24.
       </p>
     </figure>
 
@@ -856,7 +868,7 @@ category: research
       <div class="ndb-prose">
         <p>
           The gain is concentrated early. Both runs descend the same convex objective, so the warm start changes the shape of the first few tens of
-          iterations rather than the converged bound, and by iteration 500 the two agree to within a few percent. Those early iterations are what a
+          iterations rather than the converged bound, and by iteration 500 the median paired gap ratio is within 7% on every model. Those early iterations are what a
           branch-and-bound node expansion spends, and a forward pass costs a fraction of one JGLP iteration, so the prediction is recovered whenever it
           saves one.
         </p>
@@ -1060,8 +1072,8 @@ category: research
               <tr class="ndb-grp"><td colspan="6">Bayesian networks</td></tr>
               <tr><td>BN_9</td><td>0.026 &plusmn; 0.055</td><td>0.009 &plusmn; 0.019</td><td>5.3&times;10<sup>&minus;4</sup> &plusmn; 0.003</td><td class="ndb-yes">0.002 &plusmn; 0.008</td><td>&minus;0.04 [&minus;0.25, &minus;0.01]</td></tr>
               <tr><td>BN_12</td><td>0.107 &plusmn; 0.052</td><td>0.087 &plusmn; 0.047</td><td>0.019 &plusmn; 0.026</td><td class="ndb-yes">0.029 &plusmn; 0.034</td><td>&minus;0.10 [&minus;0.30, +0.01]</td></tr>
-              <tr><td>BN_13</td><td>0.055 &plusmn; 0.107</td><td>0.025 &plusmn; 0.028</td><td>0.007 &plusmn; 0.015</td><td class="ndb-yes">0.007 &plusmn; 0.015</td><td>&minus;0.04 [&minus;0.11, +0.00]</td></tr>
-              <tr><td>BN_14</td><td>0.020 &plusmn; 0.076</td><td>0.007 &plusmn; 0.014</td><td>0.002 &plusmn; 0.009</td><td class="ndb-yes">0.002 &plusmn; 0.008</td><td>+0.00 [&minus;0.01, +0.09]</td></tr>
+              <tr><td>BN_13</td><td>0.055 &plusmn; 0.107</td><td>0.025 &plusmn; 0.028</td><td>0.007 &plusmn; 0.015</td><td class="ndb-yes">0.007 &plusmn; 0.015</td><td>&minus;0.04 [&minus;0.11, &minus;0.00]</td></tr>
+              <tr><td>BN_14</td><td>0.020 &plusmn; 0.076</td><td>0.007 &plusmn; 0.014</td><td>0.002 &plusmn; 0.009</td><td class="ndb-yes">0.002 &plusmn; 0.008</td><td>&minus;0.00 [&minus;0.01, +0.09]</td></tr>
               <tr class="ndb-grp"><td colspan="6">Image segmentation</td></tr>
               <tr><td>Seg_12</td><td>0.022 &plusmn; 0.076</td><td>0.055 &plusmn; 0.160</td><td>0.124 &plusmn; 0.226</td><td class="ndb-yes">0.006 &plusmn; 0.038</td><td>+4.61* [+4.09, +5.13]</td></tr>
               <tr><td>Seg_14</td><td>0.003 &plusmn; 0.018</td><td>0.002 &plusmn; 0.015</td><td>0.030 &plusmn; 0.084</td><td class="ndb-yes">8.5&times;10<sup>&minus;4</sup> &plusmn; 0.009</td><td>+2.23* [+1.91, +2.41]</td></tr>
@@ -1084,7 +1096,7 @@ category: research
           </table>
         </div>
       </details>
-      <p class="ndb-fig-src">Source: Tables 2 and 3. The chart shows the 14 distinct models; the table also lists the duplicate row and the frozen network.</p>
+      <p class="ndb-fig-src">Source: Tables 2, 3 and 33. The chart shows the 14 distinct models; the table also lists the duplicate row and the frozen network.</p>
     </figure>
 
     <div class="ndb-cols">
@@ -1096,10 +1108,10 @@ category: research
           where the trajectory has actually been.
         </p>
         <p>
-          Paired per seed, NN+TTA beats the strongest non-learned baseline on every grid and segmentation model, by a median of 1.4 to 3.7 orders of
+          Paired per seed, NN+TTA beats JGLP+WS on every grid and segmentation model, by a median of 1.4 to 3.7 orders of
           magnitude at 10 inner iterations with two constraints and 1.8 to 4.4 with one. On Bayesian networks, where successive multiplier steps have
           nearby optima, carrying the previous solution forward is comparable with two constraints and better by three to four orders of magnitude with
-          one. Against plain zero-initialized JGLP, the adapted network is tighter on every non-degenerate model, by roughly an order of magnitude at
+          one at 10 inner iterations. Against plain zero-initialized JGLP, the adapted network is tighter on every non-degenerate model, by roughly an order of magnitude at
           50 inner iterations on the Bayesian-network and segmentation models.
         </p>
       </div>
@@ -1149,7 +1161,7 @@ category: research
         <h3>Wall-clock dominance is not the claim</h3>
         <p>
           Counting the one-off training, a frozen network pays for itself at a practical query count only on the four Bayesian networks, after 3,215 to
-          26,968 queries at a \(10^{-2}\) target. Test-time adaptation costs 63 to 276 ms per step and repays that only on a large model at a loose
+          26,968 queries at a \(10^{-2}\) target with one constraint. Test-time adaptation costs 63 to 276 ms per step on the two models timed and repays that only on a large model at a loose
           target. The claim is bound quality at a fixed iteration budget.
         </p>
         <span class="ndb-ref">Appendix B.6, Tables 14 and 15</span>
@@ -1186,7 +1198,7 @@ category: research
         <li><b>Not monotone in the evidence.</b> The network predicts messages, not bound values, and its bound does not move monotonically as variables are observed (B.9).</li>
         <li><b>Evidence encoding.</b> One scalar per variable. One-hot encoding is the principled extension for categorical variables (B.14).</li>
         <li><b>An adversarial image pilot.</b> Constrained MAP on a FashionMNIST classifier ran cleanly but was degenerate, so it shows applicability, not a speedup (B.12).</li>
-        <li><b>Full benchmark suite.</b> Forty rows, 36 distinct models, including Promedas and protein-folding networks, with per-row settings (B.2, B.10).</li>
+        <li><b>Full benchmark suite.</b> Forty rows, 36 distinct models, including ten Promedas networks and one protein-folding network, with per-row settings (B.2, B.10).</li>
       </ul>
     </div>
 

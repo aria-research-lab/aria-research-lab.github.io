@@ -48,7 +48,7 @@
       return (f < 10 ? f.toFixed(1) : f < 100 ? String(Math.round(f)) : sig2(f)) + TIMES + dir;
     }
     function signed(v, dp) {
-      return (v < 0 ? MINUS : "+") + Math.abs(v).toFixed(dp);
+      return (v < 0 || Object.is(v, -0) ? MINUS : "+") + Math.abs(v).toFixed(dp);
     }
     var FAM = {
       bn: "Bayesian networks",
@@ -493,7 +493,7 @@
         var lo = Math.max(cfg.dom[0], d[1]);
         var hi = Math.min(cfg.dom[1], d[2]);
         var sigf = d[3] === 1;
-        var cls = !sigf ? "ndb-dot-ctx" : med > 0 ? "ndb-dot-ours" : "ndb-dot-ctx-fill";
+        var cls = !sigf || med === 0 ? "ndb-dot-ctx" : med > 0 ? "ndb-dot-ours" : "ndb-dot-ctx-fill";
         var stroke = sigf && med > 0 ? "ndb-ours" : "ndb-ctx";
         rowOpen(o, it, W);
         o.push('<text class="ndb-lab' + lay.halo + '" x="' + lay.labelX + '" y="' + r1(ty) + '">' + esc(r.name) + "</text>");
@@ -1142,9 +1142,9 @@
         el(
           "div",
           "ndb-tn",
-          "Paired per seed, NN+TTA is " +
-            V.factor(p[0]) +
-            " than JGLP+WS at the median" +
+          "Paired per seed, NN+TTA " +
+            (V.factor(p[0]) === "no difference" ? "shows no difference from" : "is " + V.factor(p[0]) + " than") +
+            " JGLP+WS at the median" +
             (p[3] ? ", significant after Holm correction." : ", not significant.")
         )
       );
