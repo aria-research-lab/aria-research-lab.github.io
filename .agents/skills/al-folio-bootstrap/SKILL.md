@@ -21,7 +21,7 @@ description: Create, configure, or personalize a new al-folio v1.x website while
 npm ci
 npm run lint:prettier
 bundle exec al-folio upgrade audit --no-fail
-bundle exec jekyll build --baseurl /al-folio
+bundle exec jekyll build   # uses the baseurl in _config.yml
 ```
 
 ## Routing

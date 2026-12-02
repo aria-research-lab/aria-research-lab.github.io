@@ -1,5 +1,7 @@
 # al-folio Documentation
 
+> This site was created from the al-folio template. [Project catalog](PROJECT-CATALOG.md) is written for this site; the other guides are the template's and describe its demo site, so some files they link to do not exist here. For this site's base URL, checks, and local overrides, see [`AGENTS.md`](../AGENTS.md).
+
 These guides cover the `al-folio` v1.x starter and its pluginized runtime.
 
 ## User Guides

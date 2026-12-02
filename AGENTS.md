@@ -1,27 +1,25 @@
-# Agent Guidelines for al-folio (v1.x)
+# Agent Guidelines for the ARIA Lab website
 
 **This file is the authoritative entry point for coding agents working in this repo.** Read it before making any change. It is intentionally short and tool-neutral; it links to the one place each longer-form fact lives.
 
-`al-folio` v1.x is a **thin Jekyll starter, not a theme**. This repo owns starter wiring, example content, docs, and cross-plugin tests. All runtime — layouts, includes, Sass, Liquid tags, filters, feature JS — lives in versioned gems published under [`al-org-dev`](https://github.com/al-org-dev).
+This repo is the ARIA Research Lab website, built from the `al-folio` v1.x template, which is a **thin Jekyll starter, not a theme**. This repo owns site wiring, content, and a few local overrides. All other runtime — layouts, includes, Sass, Liquid tags, filters, feature JS — lives in versioned gems published under [`al-org-dev`](https://github.com/al-org-dev).
 
 ## Route your change
 
 Find your change on the left; edit only what is on the right.
 
-| Your change                                                                                                              | Goes in                                                                                                       |
-| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| Dependency pin, plugin activation, feature flag                                                                          | this repo: `Gemfile` **and** `_config.yml` (both — see below)                                                 |
-| Example/demo content, bibliography, data files                                                                           | this repo: `_pages`, `_posts`, `_projects`, `_news`, `_teachings`, `_books`, `_data`                          |
-| Documentation                                                                                                            | this repo: `docs/` (long-form) or this file (agent rules)                                                     |
-| Cross-plugin integration test, visual parity test                                                                        | this repo: `test/integration_*.sh`, `test/visual/`                                                            |
-| Plugin catalog metadata                                                                                                  | this repo: `_data/featured_plugins.yml`                                                                       |
-| A layout, include, or Sass partial                                                                                       | the owning gem — start with `al_folio_core`                                                                   |
-| A Liquid tag or filter, or what a tag renders                                                                            | the gem that registers it — see the [delegation table](docs/ARCHITECTURE.md#wrapper-to-tag-to-gem-delegation) |
-| Feature behavior (search, math, charts, comments, cookies, icons, CV, distill, analytics, images, newsletter, citations) | that feature's gem — see [`docs/BOUNDARIES.md`](docs/BOUNDARIES.md)                                           |
-| Component/unit test for gem-owned behavior                                                                               | the owning gem, not here                                                                                      |
-| A feature with no existing owner                                                                                         | open a plugin proposal issue first, then a standalone plugin repo                                             |
-| Open-source repository, software library, dataset card                                                                   | this repo: `_projects/<name>.md` and `_data/repositories.yml`                                                 |
-| Additional workspace-specific guidelines                                                                                 | See `../../docs/submodules/lab-site.md` if available                                                          |
+| Your change                                                                                                              | Goes in                                                                                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dependency pin, plugin activation, feature flag                                                                          | this repo: `Gemfile` **and** `_config.yml` (both — see below)                                                                                                          |
+| Pages, projects, hand-written data                                                                                       | this repo: `_pages`, `_projects`, `_data` (files with a "Generated by" header, `_bibliography`, and `_news` come from the hub sync; edit `arya-academic-data` instead) |
+| Documentation                                                                                                            | this repo: `docs/` (long-form) or this file (agent rules)                                                                                                              |
+| A layout, include, or Sass partial                                                                                       | an existing local override or site-owned component (see the stop sign); otherwise the owning gem, starting with `al_folio_core`                                        |
+| A Liquid tag or filter, or what a tag renders                                                                            | the gem that registers it — see the [delegation table](docs/ARCHITECTURE.md#wrapper-to-tag-to-gem-delegation)                                                          |
+| Feature behavior (search, math, charts, comments, cookies, icons, CV, distill, analytics, images, newsletter, citations) | that feature's gem — see [`docs/BOUNDARIES.md`](docs/BOUNDARIES.md)                                                                                                    |
+| Component/unit test for gem-owned behavior                                                                               | the owning gem, not here                                                                                                                                               |
+| A feature with no existing owner                                                                                         | open a plugin proposal issue first, then a standalone plugin repo                                                                                                      |
+| Software, research algorithm, or dataset entry on `/projects/`                                                           | this repo: `_projects/<name>.md` and `_data/repositories.yml`; see [`docs/PROJECT-CATALOG.md`](docs/PROJECT-CATALOG.md)                                                |
+| Additional workspace-specific guidelines                                                                                 | See `../../docs/submodules/lab-site.md` if available                                                                                                                   |
 
 [`docs/BOUNDARIES.md`](docs/BOUNDARIES.md) is the authoritative area-to-gem table. [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) explains how the pieces connect.
 
@@ -33,9 +31,9 @@ Find your change on the left; edit only what is on the right.
 _layouts/   _includes/   _sass/   _scripts/   assets/tailwind/   tailwind.config.js   assets/webfonts/
 ```
 
-`npm run lint:style-contract` fails CI when any of them exists here, and it also rejects `build:css` / `build:tailwind` npm scripts. Do not add a starter-local Tailwind or CSS build pipeline.
+Existing exceptions are the overrides tracked in `.al-folio-overrides.yml` and the site-owned includes and layouts listed in `../../docs/submodules/lab-site.md`. Because of them, `npm run lint:style-contract` always reports `_includes` and `_layouts`; treat any other failure as real. No workflow runs it. It also rejects `build:css` / `build:tailwind` npm scripts and checks the required plugins, SRI pins, and `al_math` version pin. Do not add a local Tailwind or CSS build pipeline.
 
-This restriction applies to **this repo only**. A user's own site created from this template _may_ legally shadow gem-owned files — see [local overrides: your site vs. this repo](docs/ARCHITECTURE.md#local-overrides-your-site-vs-this-repo).
+Prefer a gem fix or an existing override to a new one. See [local overrides](docs/ARCHITECTURE.md#local-overrides-your-site-vs-this-repo).
 
 ## Three failures that produce no error message
 
@@ -43,7 +41,7 @@ Read [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md#failure-modes-that-produce-no
 
 1. **Features fail silently.** A feature renders only when its gem is loaded _and_ its flag is on _and_ the page opts in. Otherwise the Liquid tag emits an empty string — no warning, no error.
 2. **`Gemfile` and `_config.yml` are two lists that must agree.** A plugin in only one of them is inert. Adding or removing a plugin means editing both. Repo dirs use hyphens (`al-folio-core`); gem/plugin ids use underscores (`al_folio_core`).
-3. **This repo's effective baseurl is `/al-folio`.** `_config.yml` already sets it, so a plain `bundle exec jekyll build` is correct — that is what `deploy.yml`, `broken-links-site.yml` and `axe.yml` run. Passing `--baseurl /al-folio` is redundant but harmless; blanking the baseurl out is what renders the site unstyled with broken links. Dev server is at `http://localhost:4000/al-folio/`.
+3. **This site's baseurl is empty.** `_config.yml` sets `url: https://aria-research-lab.github.io` and a blank `baseurl`, so the site is served at `/`. Do not pass `--baseurl /al-folio`; the upstream guides in `docs/` use it for the template's demo site.
 
 ## Validated local command set
 
@@ -53,31 +51,41 @@ Run from the repo root, in this order:
 bundle install
 npm ci
 npm run lint:prettier
-npm run lint:style-contract
-bundle exec jekyll build --baseurl /al-folio
-bash test/integration_comments.sh
-bash test/integration_plugin_toggles.sh
-bash test/integration_distill.sh
-bash test/integration_bootstrap_compat.sh
-bash test/integration_upgrade_cli.sh
-bash test/integration_css_minify.sh
-bash test/integration_new_plugins.sh
-npx playwright install chromium webkit
-npm run test:visual
+npm run lint:projects         # catalog metadata in _projects/
+npm run test:projects         # browser tests of /projects/ on a finished _site build; see docs/PROJECT-CATALOG.md#checks
+npm run lint:style-contract   # always reports _includes and _layouts
+bundle exec jekyll build
 bundle exec al-folio upgrade audit
 bundle exec al-folio upgrade overrides audit
-bundle exec al-folio upgrade report
 docker compose up -d
-curl -fsS http://127.0.0.1:8080/al-folio/ >/dev/null
+curl -fsS http://127.0.0.1:8080/ >/dev/null
 docker compose logs --tail=80
 docker compose down
 ```
 
-All seven `test/integration_*.sh` scripts are gated by `unit-tests.yml`; run the ones your change touches. Docker note: v1 uses `/srv/jekyll/bin/entry_point.sh` and serves from container-local `/tmp/_site` to avoid host bind-mount write deadlocks.
+- `bundle exec jekyll serve` serves at `http://localhost:4000/`.
+- `bundle exec al-folio upgrade overrides diff <path>`, then `overrides accept <path>`, acknowledges a changed override.
+- Except for `test/projects/`, the tests in `test/` come from the template and are not run by CI. `integration_comments.sh`, `integration_distill.sh`, `integration_new_plugins.sh`, and several `test/visual/` specs need al-folio demo posts and pages that this site removed, so they cannot pass here.
+- Docker runs `bin/entry_point.sh`, which serves from container-local `/tmp/_site` (writing `_site` across the bind mount caused deadlocks) and restarts Jekyll when `_config.yml` changes. `docker-compose-slim.yml` pulls the prebuilt `:slim` image.
+
+## CI
+
+- `deploy.yml` builds on pushes and PRs to `main` and deploys on push; `broken-links-site.yml` checks internal links after it. `axe.yml` is manual.
+- `prettier.yml` checks formatting, `upgrade-check.yml` runs `al-folio upgrade audit`, and `codeql.yml` scans the code.
+- `project-catalog.yml` checks `/projects/` metadata, built pages, and browser behavior when catalog files change. It does not block deployment.
+- `update-tocs.yml` regenerates `<!--ts-->…<!--te-->` blocks in changed root and `docs/` Markdown files and may commit to `main`.
+
+## Optional toolchains
+
+- **Jupyter posts:** `bin/setup-python-deps` installs only `jupyter` and `nbconvert`. A missing `jupyter-nbconvert` only skips notebook rendering.
+- **Other Python tools:** `python3 -m pip install -r requirements.txt` (`rendercv[full]`, `scholarly`, `nbconvert`, `pyyaml`).
+- **Responsive images:** `imagemagick.enabled: true` needs ImageMagick `convert` on `PATH`.
+- **Manual deploy:** `bin/deploy` builds, purges CSS, and force-pushes `gh-pages`; it needs `npm install -g purgecss`. CI normally deploys.
+- **Gem pins:** `Gemfile` pins every `al-*` gem to a released version. To test a gem fix, repoint it at a checkout as in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md#working-on-a-gem-alongside-the-starter), and revert before committing.
 
 ## Before you open a PR
 
-- Keep starter work here; route runtime behavior to the owning plugin repo.
+- Keep site work here; route runtime behavior to the owning plugin repo.
 - Run `npm run lint:prettier` (Prettier with `@shopify/prettier-plugin-liquid`, `printWidth: 150`). `npx prettier . --write` fixes formatting.
 - Keep docs aligned with v1 ownership, and keep each fact in one place — link rather than restate.
 - If you create or keep local overrides of plugin-owned files, run `bundle exec al-folio upgrade overrides audit` and commit `.al-folio-overrides.yml` after review.
@@ -93,7 +101,7 @@ If parent workspace documentation is available, refer to:
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — how the starter and gems fit together, silent failure modes, the v1 config contract, local overrides.
 - [`docs/BOUNDARIES.md`](docs/BOUNDARIES.md) — authoritative area-to-gem ownership table and PR triage playbook.
 - [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) — contributor workflow and agent tooling.
-- [`docs/README.md`](docs/README.md) — index of all user and maintainer guides.
+- [`docs/README.md`](docs/README.md) — index of all guides. All except `PROJECT-CATALOG.md` are al-folio's own and describe the template repo; where they differ from this file, this file wins.
 - `.agents/skills/al-folio-bootstrap/SKILL.md` — new-site setup workflow.
 - `.agents/skills/al-folio-v1-migration/SKILL.md` — customized-fork migration and override drift auditing.
 - `.codex/skills` and `.claude/skills` are symlinks to `.agents/skills` for agent-specific discovery.
