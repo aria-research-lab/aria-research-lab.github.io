@@ -5,7 +5,7 @@ How the [Software & Research Artifacts page](https://aria-research-lab.github.io
 | File                                                                    | Role                                                                                  |
 | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | `_projects/<name>.md`                                                   | One project: front matter for the card and facts, Markdown body for the detail page   |
-| `_data/project_taxonomy.yml`                                            | Artifact types, tasks, and link kinds (labels, icons, search aliases)                 |
+| `_data/project_taxonomy.yml`                                            | Types, resources, tasks, relation kinds, link kinds, example searches                 |
 | `_data/publication_tags.yml` (synced, do not edit)                      | Research areas (`research_pillar`)                                                    |
 | `_bibliography/papers.bib` (synced, do not edit)                        | Titles, venues, years, honors, PDFs, and BibTeX, looked up by key                     |
 | `_layouts/project.liquid`                                               | Detail page: header, links, facts, publications, citation, related projects           |
@@ -16,7 +16,12 @@ How the [Software & Research Artifacts page](https://aria-research-lab.github.io
 
 ## What belongs in the catalog
 
-An entry needs at least one public resource beyond a paper: code, data, documentation, or an interactive demo. Papers alone stay on the Publications page. List only links you have opened, and never private or unreleased work.
+Two separate questions describe an entry:
+
+- **What it is** (`artifact_types`): a library, research algorithm, dataset, benchmark, utility, or interactive demo. Choose by scientific contribution, not by which links exist. An algorithm with a demo is an algorithm.
+- **What is available** (`links`): the "Available" filter and the buttons come from the link kinds. Never set this by hand.
+
+A library needs a code link, a dataset needs a dataset link, and a demo needs a demo link. A research algorithm may have only its paper; its card then shows "No public code". Do not add an entry just to list a paper that is not an algorithm. List only links you have opened, and never private or unreleased work.
 
 ## Add a project
 
@@ -45,13 +50,18 @@ frameworks: [PyTorch] # optional
 search_terms: [other names, keywords] # optional; searched, never shown
 license: MIT # optional; same as the software repository's license
 requirements: Python 3.10 # optional
-links: # the first one is the main button
+links: # optional for a research algorithm
   - { kind: code, url: "https://github.com/org/repo" }
   - { kind: demo, url: "/research/#my-demo", label: Walkthrough }
-implemented_in: { id: neupi, note: MyClass } # optional
-related: [{ id: l2c, note: why it is related }] # optional
+relations: # optional; kinds are in project_taxonomy.yml
+  - { kind: implemented_in, id: neupi, note: MyClass }
+  - { kind: extends, id: l2c, note: what changed }
 ---
 ```
+
+Link to the most specific page that exists: the API entry or walkthrough of this method, not a documentation home page.
+
+State a relation only when a paper, the code, or the documentation supports it, never because two projects share keywords. The other project's page shows the inverse ("Implements", "Extended by") automatically.
 
 Less common fields:
 
@@ -62,7 +72,7 @@ Less common fields:
 
 ## Entries without a detail page
 
-Add `redirect: /projects/#<project_id>` and `sitemap: false`, and leave the body empty. The card title then opens the first link, and `/projects/<name>/` forwards to the card. Use this until there is enough verified content for a page.
+Add `redirect: /projects/#<project_id>` and `sitemap: false`, and leave the body empty. The card then says "Publication details" instead of "Project details", and its title opens the paper's entry on the Publications page. `/projects/<name>/` forwards to the card. Use this until there is enough verified content for a page.
 
 ## Pages with their own design
 
@@ -74,16 +84,26 @@ Add `redirect: /projects/#<project_id>` and `sitemap: false`, and leave the body
 - **Reorder**: change `importance`.
 - **Categorize**: edit `research_areas`, `artifact_types`, or `tasks`. A project can have several of each and still appears once. Research areas should match the `tags` of its publications.
 - **Add a type, task, or link kind**: add it to `_data/project_taxonomy.yml`. Types with no projects stay hidden.
-- **Derived types**: "Interactive demos" and "Experiment guides" are not listed in `artifact_types`. A `demo` or `reproduce` link puts a project there.
-- **Remove**: delete the file, then remove its id from `related` and `implemented_in` elsewhere (the validator lists them) and its URL from the Research and About pages, both websites, and `publications.bib`.
+- **Buttons**: each type has `primary` link kinds in the taxonomy. A project shows those first and emphasized when it has them; the rest follow in the order listed. "Paper" becomes "Papers" when a project has several, and opens the list on its page.
+- **Figures**: cards show a thumbnail, and large figures for featured projects on screens of 1200px and wider. Clicking one enlarges it. The same image is used for social sharing unless `og_image` is set.
+- **Remove**: delete the file, then remove its id from `relations` elsewhere (the validator lists them) and its URL from the Research and About pages, both websites, and `publications.bib`.
 
 ## Shareable URLs
 
-`/projects/?type=dataset&area=<area-slug>&task=<slug>&q=<text>&sort=recent|name&view=list` combines freely, and `/projects/#<project_id>` opens one card. Unknown values are ignored. Back and forward work.
+`/projects/?type=algorithm&has=code,demo&area=<area-slug>&task=<slug>&q=<text>&sort=recent|name&view=list` combines freely, and `/projects/#<project_id>` opens one card. Values in `has` must all be present. Unknown values are ignored. Back and forward work.
+
+The number on a type or resource is how many projects choosing it would show, with the search and the other filters as they are. Task tags and example searches replace the current filters; links after "Research:" leave the page.
 
 ## Search
 
-Every word must match somewhere in the name, description, paper titles, venues, areas, tasks, frameworks, or `search_terms`. Words of up to three letters match whole words when possible, so `map` does not match `mapping`. A year after a venue must match that venue's paper, as in `NeurIPS 2026`. Misspellings do not match.
+Every word must match somewhere in the name, paper titles, tasks and their `aliases`, `search_terms`, description, areas, available resources, frameworks, or venues. An exact project name comes first; then matches in the subtitle, paper titles, and tasks.
+
+- Words of up to five letters match whole words when possible, so `map` does not match `mapping`.
+- Hyphens and spaces do not matter (`warmstart`, `captain cook`).
+- A year after a venue must match that venue's paper, as in `NeurIPS 2026`.
+- A word of five letters or more that matches nothing is replaced by the closest known word, and the result count shows it.
+
+Add a synonym to a task's `aliases` only if it is correct for every project with that task. Otherwise use the project's `search_terms`.
 
 ## Without JavaScript
 

@@ -34,6 +34,8 @@ links:
   - { kind: docs, url: "https://neupi.readthedocs.io/en/latest/" }
   - { kind: code, url: "https://github.com/Shivvrat/NeuPI" }
   - { kind: quickstart, url: "/projects/neupi/#quick-start" }
+  - { kind: docs, url: "https://neupi.readthedocs.io/en/latest/api_reference.html", label: API reference, detail_only: true }
+  - { kind: docs, url: "https://neupi.readthedocs.io/en/latest/examples.html", label: Example notebooks, detail_only: true }
   - { kind: package, url: "https://pypi.org/project/neupi/" }
   - { kind: archive, url: "https://zenodo.org/doi/10.5281/zenodo.15873631", label: Zenodo archive, detail_only: true }
 citation_bibtex: |
@@ -47,8 +49,6 @@ citation_bibtex: |
     doi = {10.5281/ZENODO.15873631},
   }
 citation_note: Please also cite the papers for the methods you use.
-related:
-  - { id: ss-cmpe, note: standalone code for the constrained MPE paper }
 ---
 
 NeuPI is a PyTorch-based library for solving inference tasks in Probabilistic Models (PMs) using neural network solvers.

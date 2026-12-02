@@ -65,6 +65,9 @@
   <meta property="og:description" content="{{ page_description | strip | escape }}">
   {% if page.og_image or site.og_image %}
     {% assign og_image_source = page.og_image | default: site.og_image %}
+    {% if page.project_id and page.img and page.og_image == null %}
+      {% assign og_image_source = page.img | prepend: '/' | uri_escape %}
+    {% endif %}
     {% if og_image_source contains '://' %}
       {% assign og_image_url = og_image_source %}
     {% else %}

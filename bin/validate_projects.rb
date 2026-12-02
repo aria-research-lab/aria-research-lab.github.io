@@ -16,7 +16,7 @@ require "yaml"
 Encoding.default_external = Encoding::UTF_8
 
 ROOT = File.expand_path("..", __dir__)
-REQUIRED = %w[project_id title description img_alt importance research_areas publications links].freeze
+REQUIRED = %w[project_id title description img_alt importance research_areas artifact_types publications].freeze
 # Sites that answer automated requests with a challenge page; check these by hand.
 BLOCKED = [401, 403, 429].freeze
 
@@ -31,11 +31,11 @@ end
 taxonomy = load_yaml("_data/project_taxonomy.yml")
 tags = load_yaml("_data/publication_tags.yml")
 pillars = tags.values.map { |tag| tag["research_pillar"] }.compact.uniq
-types = taxonomy["artifact_types"]
-declared_types = types.reject { |type| type["from_link"] }.map { |type| type["slug"] }
-derived_kinds = types.map { |type| type["from_link"] }.compact
+types = taxonomy["artifact_types"].map { |type| type["slug"] }
+relation_kinds = taxonomy["relation_kinds"].keys
 tasks = taxonomy["tasks"].map { |task| task["slug"] }
 kinds = taxonomy["link_kinds"].keys
+used_kinds = taxonomy["resources"].map { |resource| resource["kind"] } + taxonomy["artifact_types"].flat_map { |type| type["primary"] }
 
 bibliography = File.read(File.join(ROOT, "_bibliography/papers.bib"))
 bib_tags = bibliography.split(/^@/).drop(1).to_h do |entry|
@@ -43,7 +43,7 @@ bib_tags = bibliography.split(/^@/).drop(1).to_h do |entry|
   [key, entry[/^\s*tags\s*=\s*[{"](.*?)[}"],?\s*$/, 1].to_s.split(",").map(&:strip)]
 end
 
-errors = []
+errors = (used_kinds - kinds).uniq.map { |kind| "project_taxonomy.yml: unknown link kind: #{kind}" }
 warnings = []
 projects = Dir[File.join(ROOT, "_projects/*.md")].sort.map do |path|
   front_matter = File.read(path)[/\A---\n(.*?)\n---/m, 1]
@@ -71,7 +71,7 @@ projects.each do |file, data|
   warnings << "#{file}: animated or very large image used as a thumbnail" if data["img"].to_s.end_with?(".gif")
 
   (strings(data["research_areas"]) - pillars).each { |area| fail_with.call("unknown research area: #{area}") }
-  (strings(data["artifact_types"]) - declared_types).each { |type| fail_with.call("unknown artifact type: #{type}") }
+  (strings(data["artifact_types"]) - types).each { |type| fail_with.call("unknown artifact type: #{type}") }
   (strings(data["tasks"]) - tasks).each { |task| fail_with.call("unknown task: #{task}") }
 
   links = data["links"] || []
@@ -79,11 +79,11 @@ projects.each do |file, data|
     fail_with.call("unknown link kind: #{link['kind']}") unless kinds.include?(link["kind"])
     fail_with.call("link needs an absolute https URL or a /site/path: #{link['url']}") unless link["url"].to_s.match?(%r{\A(https://|/)})
   end
-  if links.any? && links.all? { |link| %w[paper website].include?(link["kind"]) }
-    fail_with.call("only paper or website links; a catalog entry needs code, data, documentation, or a demo")
-  end
-  if strings(data["artifact_types"]).empty? && (links.map { |link| link["kind"] } & derived_kinds).empty?
-    fail_with.call("no artifact type: set artifact_types or add a demo or reproduce link")
+  # What "software", "dataset", and "demo" promise; a research algorithm may be listed with only its paper.
+  { "library" => "code", "dataset" => "dataset", "demo" => "demo" }.each do |type, kind|
+    next unless strings(data["artifact_types"]).include?(type)
+
+    fail_with.call("type #{type} needs a #{kind} link") if links.none? { |link| link["kind"] == kind }
   end
 
   publications = strings(data["publications"])
@@ -92,8 +92,11 @@ projects.each do |file, data|
   extra = strings(data["research_areas"]) - publication_pillars
   warnings << "#{file}: research areas not backed by publication tags: #{extra.join(', ')}" if publication_pillars.any? && extra.any?
 
-  relations = [data["implemented_in"], *data["related"]].compact
-  relations.each { |relation| fail_with.call("unknown related project: #{relation['id']}") unless ids.include?(relation["id"]) }
+  fail_with.call("use relations instead of implemented_in and related") if data["implemented_in"] || data["related"]
+  (data["relations"] || []).each do |relation|
+    fail_with.call("unknown related project: #{relation['id']}") unless ids.include?(relation["id"])
+    fail_with.call("unknown relation kind: #{relation['kind']}") unless relation_kinds.include?(relation["kind"])
+  end
 
   next unless data["redirect"]
 

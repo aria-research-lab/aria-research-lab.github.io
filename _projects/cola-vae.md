@@ -15,6 +15,7 @@ publications: [Chen2026.03.28.715052.CCC]
 frameworks: [PyTorch, Scanpy, AnnData]
 search_terms:
   [
+    Python,
     variational autoencoder,
     VAE,
     scRNA-seq,

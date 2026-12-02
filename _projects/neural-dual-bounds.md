@@ -9,14 +9,14 @@ img_alt: Neural Dual Bounds pipeline in which a learned network maps evidence an
 importance: 3
 featured: 3
 research_areas: [Neuro-Symbolic Reasoning and Probabilistic Inference]
+artifact_types: [algorithm]
 tasks: [inference-bounds, mpe, constrained-mpe]
 publications: [vyas2026neural]
-search_terms: [NDB, JGLP, upper bounds, MAP inference, constrained MAP, warm start, graphical models]
+search_terms: [NDB, JGLP, join graph linear programming, dual bounds, certificate, MAP inference, constrained MAP, warm start, graphical models]
 links:
   - { kind: demo, url: "/projects/neural-dual-bounds/#ndb-example" }
-  - { kind: website, url: "/projects/neural-dual-bounds/", label: Project page }
-related:
-  - { id: ss-cmpe, note: a neural approach to the same constrained task }
+relations:
+  - { kind: related, id: ss-cmpe, note: neural solver for the same constrained task }
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/neural-dual-bounds.css' | relative_url | bust_file_cache }}">

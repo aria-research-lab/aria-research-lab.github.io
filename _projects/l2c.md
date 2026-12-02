@@ -13,7 +13,7 @@ artifact_types: [algorithm]
 tasks: [mpe]
 publications: [malhotra2025learning]
 frameworks: [PyTorch, PySCIPOpt]
-search_terms: [Learning to Condition, branch and bound, SCIP, DAOOPT, conditioning, beam search, neural heuristic, UAI]
+search_terms: [Python, Learning to Condition, branch and bound, SCIP, DAOOPT, conditioning, beam search, neural heuristic, UAI]
 license: MIT
 requirements: Python 3.8, PyTorch 2.4, PySCIPOpt 5.2 (versions used by the authors)
 links:

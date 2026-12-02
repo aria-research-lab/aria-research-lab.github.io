@@ -1,22 +1,32 @@
 {%- comment -%}
   include projects/types.liquid project=<doc>
-  Assigns `project_types`, a |-delimited list of every artifact type the project belongs to: the ones it
-  declares, then the ones derived from its links (see `from_link` in _data/project_taxonomy.yml).
+  Assigns, from _data/project_taxonomy.yml:
+    project_types      |-delimited artifact types, in taxonomy order (what the project is)
+    project_resources  |-delimited link kinds it offers, such as |code|demo| (what is available)
+    type_labels        visible label, such as "Dataset · Benchmark"
+    type_icon          icon of the first type
+    type_primary       link kinds to emphasize
 {%- endcomment -%}
 {%- assign project_types = '|' -%}
+{%- assign project_resources = '|' -%}
+{%- assign type_labels = '' -%}
+{%- assign type_icon = '' -%}
+{%- assign type_primary = '' | split: '' -%}
 {%- for type in site.data.project_taxonomy.artifact_types -%}
-  {%- assign is_member = false -%}
-  {%- if type.from_link -%}
-    {%- for link in include.project.links -%}
-      {%- if link.kind == type.from_link -%}
-        {%- assign is_member = true -%}
-        {%- break -%}
-      {%- endif -%}
-    {%- endfor -%}
-  {%- elsif include.project.artifact_types contains type.slug -%}
-    {%- assign is_member = true -%}
-  {%- endif -%}
-  {%- if is_member -%}
+  {%- if include.project.artifact_types contains type.slug -%}
+    {%- if type_labels == '' -%}
+      {%- assign type_icon = type.icon -%}
+      {%- assign type_primary = type.primary -%}
+    {%- else -%}
+      {%- assign type_labels = type_labels | append: ' · ' -%}
+    {%- endif -%}
+    {%- assign type_labels = type_labels | append: type.singular -%}
     {%- capture project_types -%}{{ project_types }}{{ type.slug }}|{%- endcapture -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- for resource in site.data.project_taxonomy.resources -%}
+  {%- assign offered = include.project.links | where: 'kind', resource.kind -%}
+  {%- if offered.size > 0 -%}
+    {%- capture project_resources -%}{{ project_resources }}{{ resource.kind }}|{%- endcapture -%}
   {%- endif -%}
 {%- endfor -%}

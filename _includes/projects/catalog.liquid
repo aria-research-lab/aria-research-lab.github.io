@@ -8,13 +8,15 @@
 {%- assign featured_projects = all_projects | where_exp: 'p', 'p.featured' | sort: 'featured' -%}
 {%- assign other_projects = all_projects | where_exp: 'p', 'p.featured == nil' -%}
 
-{%- comment -%} Types and areas that at least one project uses. {%- endcomment -%}
+{%- comment -%} Types, resources, areas, and tasks that at least one project uses. {%- endcomment -%}
 {%- assign all_types = '' -%}
+{%- assign all_resources = '' -%}
 {%- assign all_areas = '' | split: '' -%}
 {%- assign all_tasks = '' | split: '' -%}
 {%- for project in all_projects -%}
   {%- include projects/types.liquid project=project -%}
   {%- assign all_types = all_types | append: project_types -%}
+  {%- assign all_resources = all_resources | append: project_resources -%}
   {%- assign all_areas = all_areas | concat: project.research_areas -%}
   {%- if project.tasks -%}{%- assign all_tasks = all_tasks | concat: project.tasks -%}{%- endif -%}
 {%- endfor -%}
@@ -45,8 +47,7 @@
   <header class="post-header pc-header">
     <h1 class="post-title">{{ page.title | escape }}</h1>
     <p class="pc-lede">
-      Software libraries, algorithm implementations, datasets, benchmarks, and interactive demos from the lab, with direct links to the code, data,
-      documentation, and papers.
+      Software, research algorithms, datasets, and demos from the lab, with direct links to code, data, documentation, and papers.
     </p>
     <p class="pc-header-links">
       <a href="https://github.com/aria-research-lab"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub organization</a>
@@ -55,7 +56,7 @@
     </p>
   </header>
 
-  <nav class="pc-types" aria-label="Browse by resource type">
+  <nav class="pc-types" aria-label="Browse by type">
     <a class="pc-type-link" href="{{ '/projects/' | relative_url }}" data-pc-type="" aria-current="true">
       <span>All</span> <span class="pc-count">{{ all_projects.size }}</span>
     </a>
@@ -75,8 +76,11 @@
     <label class="pc-search">
       <span class="sr-only">Search projects</span>
       <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-      <input type="search" name="q" placeholder="Search name, paper, task, or venue" autocomplete="off" spellcheck="false">
+      <input type="search" name="q" placeholder="Search projects" autocomplete="off" spellcheck="false">
     </label>
+    <button type="button" class="pc-more" data-pc-more aria-expanded="false" aria-controls="pc-resources">
+      <i class="fa-solid fa-sliders" aria-hidden="true"></i> Filters
+    </button>
     <label class="pc-select">
       <span class="sr-only">Research area</span>
       <select name="area">
@@ -100,7 +104,7 @@
     <label class="pc-select">
       <span class="sr-only">Sort by</span>
       <select name="sort">
-        <option value="">Recommended</option>
+        <option value="" data-pc-default-sort>Recommended</option>
         <option value="recent">Most recent paper</option>
         <option value="name">Name (A–Z)</option>
       </select>
@@ -113,12 +117,32 @@
         <i class="fa-solid fa-list" aria-hidden="true"></i><span class="sr-only">List view</span>
       </button>
     </div>
+    <div class="pc-resources" id="pc-resources" role="group" aria-label="Only show projects with">
+      <span aria-hidden="true">Available:</span>
+      {% for resource in taxonomy.resources %}
+        {%- capture resource_token -%}|{{ resource.kind }}|{%- endcapture -%}
+        {%- assign resource_parts = all_resources | replace: '||', '|#|' | prepend: '#' | append: '#' | split: resource_token -%}
+        {%- assign resource_count = resource_parts.size | minus: 1 -%}
+        {% if resource_count > 0 %}
+          <button type="button" data-pc-has="{{ resource.kind }}" aria-pressed="false">
+            <i class="{{ taxonomy.link_kinds[resource.kind].icon }}" aria-hidden="true"></i> <span>{{ resource.label }}</span>
+            <span class="pc-count">{{ resource_count }}</span>
+          </button>
+        {% endif %}
+      {% endfor %}
+    </div>
   </form>
 
   <div class="pc-status">
-    <p data-pc-count role="status">{{ all_projects.size }} projects</p>
+    <p data-pc-count role="status" tabindex="-1">{{ all_projects.size }} projects</p>
     <div class="pc-active" data-pc-active></div>
     <button type="button" class="pc-clear" data-pc-clear hidden>Clear all</button>
+    <p class="pc-examples" data-pc-examples>
+      Try:
+      {% for example in taxonomy.example_searches %}
+        <a href="{{ '/projects/' | relative_url }}?q={{ example | url_encode }}" data-pc-example="{{ example | escape }}">{{ example }}</a>
+      {% endfor %}
+    </p>
   </div>
 
   <section data-pc-featured aria-labelledby="pc-featured-title">
@@ -139,14 +163,19 @@
     </div>
     <div class="pc-empty" data-pc-empty hidden>
       <p><strong>No projects match these filters.</strong></p>
-      <p>
-        Try a shorter search or remove a filter. Papers without public code, data, or a demo are on the
-        <a href="{{ '/publications/' | relative_url }}">Publications page</a>.
-      </p>
+      <p>Try a shorter search or remove a filter. Every paper is on the <a href="{{ '/publications/' | relative_url }}">Publications page</a>.</p>
       <button type="button" class="pc-clear" data-pc-clear>Clear all filters</button>
     </div>
   </section>
 </div>
+
+<dialog class="pc-zoom" data-pc-zoom-dialog aria-label="Enlarged figure">
+  <form method="dialog">
+    <button aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  </form>
+  <img alt="">
+  <p></p>
+</dialog>
 
 <script
   src="{{ '/assets/js/project-catalog.js' | relative_url | bust_file_cache }}"

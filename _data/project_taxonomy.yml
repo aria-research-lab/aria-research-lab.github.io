@@ -4,39 +4,60 @@
 # Research areas are NOT defined here: they are the research pillars in the synced
 # _data/publication_tags.yml, so the catalog always matches the Research page.
 
-# Entry points and type filter, in display order. A project lists slugs in `artifact_types`.
-# `from_link` types are derived: any project with a link of that kind belongs to them automatically.
+# What a project is, in display order. A project lists slugs in `artifact_types`; the first one picks the
+# `primary` link kinds, which are shown first and emphasized when the project has them.
+# What a project offers (code, docs, a demo) is separate: see `resources`.
 artifact_types:
   - slug: library
     label: Libraries & frameworks
     singular: Software library
     icon: fa-solid fa-cubes
+    primary: [docs, code]
   - slug: algorithm
-    label: Algorithm implementations
-    singular: Algorithm implementation
-    icon: fa-solid fa-code-branch
+    label: Research algorithms
+    singular: Research algorithm
+    icon: fa-solid fa-diagram-project
+    primary: [code, paper]
   - slug: dataset
     label: Datasets
     singular: Dataset
     icon: fa-solid fa-database
+    primary: [dataset, paper]
   - slug: benchmark
     label: Benchmarks & evaluation
     singular: Benchmark
     icon: fa-solid fa-chart-simple
+    primary: [benchmark, reproduce]
   - slug: utility
     label: Research utilities
     singular: Research utility
     icon: fa-solid fa-screwdriver-wrench
+    primary: [code, docs]
   - slug: demo
     label: Interactive demos
     singular: Interactive demo
     icon: fa-solid fa-hand-pointer
-    from_link: demo
-  - slug: reproduce
-    label: Experiment guides
-    singular: Experiment guide
-    icon: fa-solid fa-flask
-    from_link: reproduce
+    primary: [demo, paper]
+
+# "Available" filter. A project has a resource when one of its `links` has that kind, so this never needs to be
+# set by hand. Resources that no project has stay hidden.
+resources:
+  - { kind: code, label: Public code }
+  - { kind: docs, label: Docs }
+  - { kind: quickstart, label: Quick start }
+  - { kind: reproduce, label: Experiment guide }
+  - { kind: demo, label: Demo }
+  - { kind: models, label: Trained models }
+
+# Clickable searches under the search box. Each must find something.
+example_searches: [marginal MAP, egocentric video, influence maximization, PyTorch, NeurIPS 2026]
+
+# Relationships between projects (`relations`). `inverse` is the label on the other project's page.
+relation_kinds:
+  implemented_in: { label: Implemented in, inverse: Implements }
+  extends: { label: Extends, inverse: Extended by }
+  evaluated_on: { label: Evaluated on, inverse: Used to evaluate }
+  related: { label: Related, inverse: Related }
 
 # Tasks and problems. `aliases` are search-only synonyms; never shown on the page.
 tasks:
@@ -51,13 +72,16 @@ tasks:
     aliases: CMPE constrained most probable explanation constrained inference probabilistic inference
   - slug: inference-bounds
     label: Upper bounds for MAP
-    aliases: dual bounds upper bound certificate JGLP join graph linear programming mini-bucket warm start
+    aliases: upper bound MAP upper bounds MPE upper bounds branch and bound
   - slug: multi-label-classification
     label: Multi-label classification
     aliases: structured prediction label dependencies image video classification
   - slug: influence-maximization
     label: Influence maximization
     aliases: network optimization graph optimization social networks combinatorial optimization edge activation diffusion
+  - slug: fixation-maximization
+    label: Fixation maximization
+    aliases: network optimization graph optimization social networks combinatorial optimization node selection Moran process evolutionary dynamics
   - slug: procedural-error-recognition
     label: Procedural error recognition
     aliases: procedural activity understanding mistake detection procedure learning egocentric video
@@ -71,8 +95,7 @@ tasks:
     label: Single-cell representation & denoising
     aliases: scRNA-seq single-cell RNA sequencing spatial transcriptomics cell-cell communication imputation computational biology
 
-# Link kinds a project may use in `links`. Cards show one link per kind, in the order the project lists them;
-# the first link is emphasized.
+# Link kinds a project may use in `links`. Cards show one link per kind.
 link_kinds:
   code: { label: Code, icon: fa-brands fa-github }
   docs: { label: Docs, icon: fa-solid fa-book }

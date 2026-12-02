@@ -16,6 +16,7 @@ publications: [pmlr-v238-arya24a]
 frameworks: [PyTorch]
 search_terms:
   [
+    Python,
     Deep Dependency Networks,
     dependency networks,
     ILP,

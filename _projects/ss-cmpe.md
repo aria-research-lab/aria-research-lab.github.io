@@ -13,16 +13,25 @@ artifact_types: [algorithm]
 tasks: [constrained-mpe]
 publications: [arya_2024_solveconstraineda]
 search_terms:
-  [NeuPI, CMPE, self-supervised, constrained optimization, adversarial examples, Markov networks, tractable probabilistic circuits, Lagrangian]
+  [
+    Python,
+    NeuPI,
+    CMPE,
+    self-supervised,
+    constrained optimization,
+    adversarial examples,
+    Markov networks,
+    tractable probabilistic circuits,
+    Lagrangian,
+  ]
 license: MIT
 links:
   - { kind: code, url: "https://github.com/Shivvrat/SS-CMPE" }
   - { kind: library, url: "https://neupi.readthedocs.io/en/latest/" }
   - { kind: reproduce, url: "https://github.com/Shivvrat/SS-CMPE/blob/main/ssl_pgm/pgm_Readme.md", label: Markov network and circuit experiments }
   - { kind: reproduce, url: "https://github.com/Shivvrat/SS-CMPE/blob/main/ssl_adv/adv_Readme.md", label: Adversarial example experiments }
-related:
-  - { id: neural-dual-bounds, note: upper bounds for constrained MAP }
-  - { id: neupi, note: library with the shared solver components }
+relations:
+  - { kind: related, id: neupi, note: library with the shared solver components }
 ---
 
 SS-CMPE is a self-supervised learning framework for solving the **Constrained Most Probable Explanation (CMPE)** task in probabilistic graphical models (PGMs).

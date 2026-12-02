@@ -16,6 +16,7 @@ tasks: [procedural-error-recognition, step-localization]
 publications: [2024captaincookdnips, peddi2023detectivehat]
 search_terms:
   [
+    Python,
     egocentric video,
     first-person,
     cooking,

@@ -12,15 +12,15 @@ artifact_types: [algorithm]
 tasks: [marginal-map]
 publications: [arya_2024_networkapproximatorsa]
 frameworks: [PyTorch]
-search_terms: [self-supervised, sum-product networks, SPN, MMAP, tractable models, amortized inference]
+search_terms: [Python, self-supervised, sum-product networks, SPN, MMAP, tractable models, amortized inference]
 license: MIT
 links:
   - { kind: code, url: "https://github.com/Shivvrat/NeuPI/blob/main/neupi/training/trainers/ssl_trainer.py" }
+  - { kind: docs, url: "https://neupi.readthedocs.io/en/latest/api_reference.html#neupi.SelfSupervisedTrainer", label: SelfSupervisedTrainer API }
   - { kind: library, url: "https://neupi.readthedocs.io/en/latest/" }
   - { kind: demo, url: "/research/#neural-inference-details" }
-implemented_in: { id: neupi, note: SelfSupervisedTrainer with SumProductNetwork }
-related:
-  - { id: itself, note: extension to arbitrary MPE queries and more model types }
+relations:
+  - { kind: implemented_in, id: neupi, note: SelfSupervisedTrainer with SumProductNetwork }
 ---
 
 SSMP is a **self-supervised neural solver for marginal MAP (MMAP) queries in probabilistic circuits (PCs)**, such as sum-product networks.

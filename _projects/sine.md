@@ -14,16 +14,19 @@ tasks: [mpe]
 publications: [pmlr-v258-arya25a]
 frameworks: [PyTorch, Lightning]
 license: MIT
-search_terms: [hypergraph neural network, discretization, k-nearest binary vectors, OAUAI, oracle, self-supervised, UAI]
+search_terms: [Python, hypergraph neural network, discretization, k-nearest binary vectors, OAUAI, oracle, self-supervised, UAI]
 links:
   - { kind: code, url: "https://github.com/Shivvrat/SINE-Advanced-Embedding-And-Discretization-For-MPE-in-PGMs" }
+  - { kind: docs, url: "https://neupi.readthedocs.io/en/latest/examples/discretization.html", label: Discretization walkthrough }
   - { kind: library, url: "https://neupi.readthedocs.io/en/latest/" }
   - {
       kind: reproduce,
       url: "https://github.com/Shivvrat/SINE-Advanced-Embedding-And-Discretization-For-MPE-in-PGMs#usage",
       label: Running experiments,
     }
-implemented_in: { id: neupi, note: the two discretization methods }
+relations:
+  - { kind: implemented_in, id: neupi, note: the two discretization methods }
+  - { kind: related, id: itself, note: the SINE methods are compatible with its test-time refinement }
 ---
 
 SINE is a neural approach for **Most Probable Explanation (MPE)** inference in discrete probabilistic graphical models (PGMs).

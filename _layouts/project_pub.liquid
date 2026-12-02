@@ -6,4 +6,11 @@
 {%- endcomment -%}
 @@PUB@@{{ entry.key }}@@F@@{{ entry.title }}@@F@@{{ entry.abbr }}@@F@@{{ entry.year }}@@F@@{{ entry.url | default: entry.html }}@@F@@
 {{- entry.pdf -}}
-@@F@@{{ entry.tags }}@@F@@{{ entry.annotation }}@@F@@{{ entry.doi }}@@F@@{{ entry.bibtex | hideCustomBibtex }}@@END@@
+@@F@@{{ entry.tags }}@@F@@{{ entry.annotation }}@@F@@{{ entry.doi }}@@F@@{{ entry.bibtex | hideCustomBibtex }}@@F@@
+{%- for author in entry.author_array -%}
+  {{ author.first | remove: '*' }}
+  {% if author.prefix %}{{ author.prefix }} {% endif -%}
+  {{- author.last | remove: '*' }}
+  {%- unless forloop.last %}, {% endunless -%}
+{%- endfor -%}
+@@END@@

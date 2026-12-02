@@ -1,6 +1,7 @@
 {%- comment -%}
   include projects/figure.liquid project=<doc> [eager=true]
   Thumbnail in a fixed-ratio frame, served as responsive WebP. Projects without `img` get an icon panel.
+  Requires projects/types.liquid.
 {%- endcomment -%}
 {%- if include.project.img -%}
   {%- assign img_ext = include.project.img | split: '.' | last -%}
@@ -10,7 +11,7 @@
       <source
         type="image/webp"
         srcset="{{ img_base | relative_url }}-480.webp 480w, {{ img_base | relative_url }}-800.webp 800w"
-        sizes="(max-width: 600px) 90vw, 290px"
+        sizes="(max-width: 600px) 90vw, 420px"
       >
     {%- endif -%}
     <img
@@ -25,12 +26,5 @@
     >
   </picture>
 {%- else -%}
-  {%- assign fallback_icon = 'fa-solid fa-diagram-project' -%}
-  {%- for type in site.data.project_taxonomy.artifact_types -%}
-    {%- if include.project.artifact_types contains type.slug -%}
-      {%- assign fallback_icon = type.icon -%}
-      {%- break -%}
-    {%- endif -%}
-  {%- endfor -%}
-  <span class="pc-figure-fallback" aria-hidden="true"><i class="{{ fallback_icon }}"></i></span>
+  <span class="pc-figure-fallback" aria-hidden="true"><i class="{{ type_icon }}"></i></span>
 {%- endif -%}

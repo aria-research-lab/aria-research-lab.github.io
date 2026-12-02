@@ -1,69 +1,75 @@
 {%- comment -%}
   include projects/links.liquid project=<doc> [all=true]
-  Resource links for one project. Cards show the first link of each kind; `all=true` (detail page) shows
-  every link with its own label. "Paper" comes from papers.bib unless the project lists its own paper link.
-  Requires `pub_index`.
+  Resource links for one project: the kinds its type emphasizes (`primary`) first, then the rest in the order
+  listed. Cards show the first link of each kind; `all=true` (detail page) shows every link with its own label.
+  "Paper" comes from papers.bib unless the project lists its own paper link. With several papers it becomes
+  "Papers" and opens the list on the detail page. Requires `pub_index` and projects/types.liquid.
 {%- endcomment -%}
 {%- assign kinds = site.data.project_taxonomy.link_kinds -%}
+{%- assign links = include.project.links -%}
+{%- assign ordered = '' | split: '' -%}
+{%- for kind_slug in type_primary -%}
+  {%- assign first_link = links | where: 'kind', kind_slug | first -%}
+  {%- if first_link -%}
+    {%- assign ordered = ordered | push: first_link -%}
+  {%- elsif kind_slug == 'paper' -%}
+    {%- assign ordered = ordered | push: 'paper' -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign primary_count = ordered.size -%}
+{%- for link in links -%}
+  {%- unless ordered contains link -%}{%- assign ordered = ordered | push: link -%}{%- endunless -%}
+{%- endfor -%}
+{%- assign own_paper = links | where: 'kind', 'paper' | first -%}
+{%- unless own_paper or ordered contains 'paper' -%}{%- assign ordered = ordered | push: 'paper' -%}{%- endunless -%}
+
+{%- assign primary_pub = include.project.publications | first -%}
 {%- assign seen_kinds = '|' -%}
-{%- assign link_count = 0 -%}
 <ul class="pc-links" aria-label="Resources for {{ include.project.title | escape }}">
-  {%- for link in include.project.links -%}
-    {%- if link.detail_only -%}
-      {%- unless include.all -%}{%- continue -%}{%- endunless -%}
-    {%- endif -%}
-    {%- capture kind_token -%}|{{ link.kind }}|{%- endcapture -%}
-    {%- if include.all or seen_kinds contains kind_token -%}
-      {%- unless include.all -%}{%- continue -%}{%- endunless -%}
-    {%- endif -%}
-    {%- capture seen_kinds -%}{{ seen_kinds }}{{ link.kind }}|{%- endcapture -%}
-    {%- assign kind = kinds[link.kind] -%}
-    {%- assign link_count = link_count | plus: 1 -%}
-    {%- assign href = link.url -%}
-    {%- unless href contains '://' -%}{%- assign href = href | relative_url -%}{%- endunless -%}
+  {%- for link in ordered -%}
+    {%- assign is_primary = false -%}
+    {%- if forloop.index <= primary_count -%}{%- assign is_primary = true -%}{%- endif -%}
+    {%- assign link_kind = link.kind | default: 'paper' -%}
+    {%- assign kind = kinds[link_kind] -%}
     {%- assign link_label = kind.label -%}
-    {%- if include.all and link.label -%}{%- assign link_label = link.label -%}{%- endif -%}
+    {%- if link == 'paper' -%}
+      {%- include projects/pub_lookup.liquid key=primary_pub -%}
+      {%- if pub_found == false -%}{%- continue -%}{%- endif -%}
+      {%- assign href = pub_pdf | default: pub_href -%}
+      {%- if include.project.publications.size > 1 -%}
+        {%- assign link_label = 'Papers' -%}
+        {%- capture href -%}{{ include.project.url | relative_url }}#pd-publications{%- endcapture -%}
+      {%- endif -%}
+    {%- else -%}
+      {%- capture kind_token -%}|{{ link.kind }}|{%- endcapture -%}
+      {%- unless include.all -%}
+        {%- if link.detail_only or seen_kinds contains kind_token -%}{%- continue -%}{%- endif -%}
+      {%- endunless -%}
+      {%- capture seen_kinds -%}{{ seen_kinds }}{{ link.kind }}|{%- endcapture -%}
+      {%- assign href = link.url -%}
+      {%- unless href contains '://' -%}{%- assign href = href | relative_url -%}{%- endunless -%}
+      {%- if include.all and link.label -%}{%- assign link_label = link.label -%}{%- endif -%}
+    {%- endif -%}
     <li>
-      <a
-        class="pc-link{% if link_count == 1 %} pc-link-primary{% endif %}"
-        href="{{ href }}"
-        {% if link.note %}
-          title="{{ link.note | escape }}"
-        {% endif %}
+      <a class="pc-link{% if is_primary %} pc-link-primary{% endif %}" href="{{ href }}"
         ><i class="{{ kind.icon }}" aria-hidden="true"></i>{{ link_label -}}
         <span class="sr-only"> for {{ include.project.title | escape }}</span></a
       >
     </li>
   {%- endfor -%}
-  {%- assign primary_pub = include.project.publications | first -%}
-  {%- unless seen_kinds contains '|paper|' -%}
-    {%- include projects/pub_lookup.liquid key=primary_pub -%}
-    {%- if pub_found -%}
-      {%- assign paper_href = pub_url -%}
-      {%- if pub_pdf != '' -%}{%- assign paper_href = pub_pdf -%}{%- endif -%}
-      {%- if paper_href != '' -%}
-        <li>
-          <a class="pc-link" href="{{ paper_href }}"
-            ><i class="{{ kinds.paper.icon }}" aria-hidden="true"></i>{{ kinds.paper.label -}}
-            <span class="sr-only"> for {{ include.project.title | escape }}</span></a
-          >
-        </li>
-      {%- endif -%}
-    {%- endif -%}
-  {%- endunless -%}
   {%- if primary_pub or include.project.citation_bibtex -%}
     {%- include projects/pub_lookup.liquid key=primary_pub -%}
     {%- assign cite_bibtex = include.project.citation_bibtex | default: pub_bibtex -%}
     {%- capture cite_href -%}{%- if primary_pub -%}{{ '/publications/' | relative_url }}#{{ primary_pub }}{%- else -%}#{{ include.project.project_id }}{%- endif -%}{%- endcapture -%}
     <li>
-      <a
-        class="pc-link"
-        href="{{ cite_href }}"
-        data-pc-copy="{{ cite_bibtex | strip | escape }}"
-        data-pc-done="BibTeX copied"
+      <a class="pc-link" href="{{ cite_href }}" data-pc-copy="{{ cite_bibtex | strip | escape }}" data-pc-done="BibTeX copied"
         ><i class="fa-solid fa-quote-right" aria-hidden="true"></i><span data-pc-label>Cite</span>
         <span class="sr-only"> {{ include.project.title | escape }} (copies BibTeX)</span></a
       >
     </li>
+  {%- endif -%}
+  {%- if include.project.artifact_types contains 'algorithm' and project_resources contains '|code|' -%}
+  {%- elsif include.project.artifact_types contains 'algorithm' -%}
+    <li class="pc-no-code">No public code</li>
   {%- endif -%}
 </ul>

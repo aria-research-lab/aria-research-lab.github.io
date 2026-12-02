@@ -108,7 +108,8 @@ layout: default
             {% include projects/pub_lookup.liquid key=key %}
             {% if pub_found %}
               <li>
-                <a href="{{ '/publications/' | relative_url }}#{{ key }}">{{ pub_title }}</a>
+                <a href="{{ '/publications/' | relative_url }}#{{ key }}">{{ pub_title }}</a>.
+                <span class="pd-authors">{{ pub_authors }}.</span>
                 <span class="pub-venue-badge venue-cat-{{ pub_category }}">
                   {{- pub_venue }}
                   {{ pub_year -}}
@@ -143,31 +144,32 @@ layout: default
       </section>
     {% endif %}
 
-    {% assign children = site.projects | where_exp: 'p', 'p.implemented_in.id == page.project_id' | sort: 'importance' %}
-    {% if page.implemented_in or page.related or children.size > 0 %}
+    {% capture related %}
+      {% for relation in page.relations %}
+        {% assign other = site.projects | where: 'project_id', relation.id | first %}
+        <li>
+          {{ taxonomy.relation_kinds[relation.kind].label }}:
+          <a href="{{ other.redirect | default: other.url | relative_url }}">{{ other.title }}</a>{% if relation.note %} ({{ relation.note }}){% endif %}
+        </li>
+      {% endfor %}
+      {% for other in site.projects %}
+        {% for relation in other.relations %}
+          {% if relation.id == page.project_id %}
+            <li>
+              {{ taxonomy.relation_kinds[relation.kind].inverse }}:
+              <a href="{{ other.redirect | default: other.url | relative_url }}">{{ other.title }}</a>
+              {%- if relation.kind != 'related' and relation.note %} ({{ relation.note }}){% endif %}
+            </li>
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+    {% endcapture %}
+    {% assign related = related | strip %}
+    {% if related != '' %}
       <section class="pd-section" aria-labelledby="pd-related">
         <h2 id="pd-related">Related projects</h2>
         <ul class="pd-related">
-          {% if page.implemented_in %}
-            {% assign parent = site.projects | where: 'project_id', page.implemented_in.id | first %}
-            <li>
-              Implemented in <a href="{{ parent.url | relative_url }}">{{ parent.title }}</a>
-              {%- if page.implemented_in.note %}: {{ page.implemented_in.note }}{% endif %}
-            </li>
-          {% endif %}
-          {% for child in children %}
-            <li>
-              Implements <a href="{{ child.redirect | default: child.url | relative_url }}">{{ child.title }}</a>
-              {%- if child.implemented_in.note %}: {{ child.implemented_in.note }}{% endif %}
-            </li>
-          {% endfor %}
-          {% for item in page.related %}
-            {% assign other = site.projects | where: 'project_id', item.id | first %}
-            <li>
-              <a href="{{ other.redirect | default: other.url | relative_url }}">{{ other.title }}</a>
-              {%- if item.note %}: {{ item.note }}{% endif %}
-            </li>
-          {% endfor %}
+          {{ related }}
         </ul>
       </section>
     {% endif %}

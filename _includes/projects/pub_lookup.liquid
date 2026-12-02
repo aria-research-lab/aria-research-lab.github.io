@@ -16,6 +16,7 @@
     {%- assign pub_tags = f[6] -%}
     {%- assign pub_annotation = f[7] -%}
     {%- assign pub_bibtex = f[9] -%}
+    {%- assign pub_authors = f[10] -%}
     {%- if pub_url == '' and f[8] != '' -%}
       {%- assign pub_url = 'https://doi.org/' | append: f[8] -%}
     {%- endif -%}
@@ -24,6 +25,10 @@
         {%- assign pub_pdf = '/assets/pdf/' | append: pub_pdf | relative_url -%}
       {%- endunless -%}
     {%- endif -%}
+    {%- comment -%} Best link that always exists: publisher page, then PDF, then the entry on our Publications page. {%- endcomment -%}
+    {%- capture pub_entry -%}{{ '/publications/' | relative_url }}#{{ include.key }}{%- endcapture -%}
+    {%- assign pub_href = pub_url -%}
+    {%- if pub_href == '' -%}{%- assign pub_href = pub_pdf | default: pub_entry -%}{%- endif -%}
     {%- assign pub_award = '' -%}
     {%- if pub_annotation contains 'Spotlight' -%}
       {%- assign pub_award = 'Spotlight' -%}

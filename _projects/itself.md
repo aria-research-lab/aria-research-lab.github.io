@@ -14,6 +14,7 @@ publications: [arya2024_nn_mpe_nips]
 frameworks: [PyTorch]
 search_terms:
   [
+    Python,
     Inference Time Optimization using SELF-Supervised Loss,
     GUided Iterative Dual LEarning with Self-supervised Teacher,
     teacher-student,
@@ -25,12 +26,15 @@ search_terms:
 license: MIT
 links:
   - { kind: code, url: "https://github.com/Shivvrat/NeuPI/blob/main/neupi/inference/itself.py" }
+  - { kind: docs, url: "https://neupi.readthedocs.io/en/latest/api_reference.html#neupi.ITSELF_Engine", label: ITSELF_Engine API }
+  - { kind: docs, url: "https://neupi.readthedocs.io/en/latest/api_reference.html#neupi.GUIDETrainer", label: GUIDETrainer API }
   - { kind: library, url: "https://neupi.readthedocs.io/en/latest/" }
-  - { kind: quickstart, url: "https://github.com/Shivvrat/NeuPI#tuning-hyperparameters" }
+  - { kind: quickstart, url: "https://neupi.readthedocs.io/en/latest/examples/inference.html#Step-4:-ITSELF-Inference", label: ITSELF walkthrough }
+  - { kind: docs, url: "https://github.com/Shivvrat/NeuPI#tuning-hyperparameters", label: Tuning hyperparameters }
   - { kind: demo, url: "/research/#neural-inference-details" }
-implemented_in: { id: neupi, note: ITSELF_Engine and GUIDETrainer }
-related:
-  - { id: ssmp, note: earlier method for circuits with a fixed query set }
+relations:
+  - { kind: implemented_in, id: neupi, note: ITSELF_Engine and GUIDETrainer }
+  - { kind: extends, id: ssmp, note: from a fixed query set in circuits to arbitrary MPE queries }
 ---
 
 This project trains a neural network to answer **any Most Probable Explanation (MPE) query** over a given probabilistic model.
