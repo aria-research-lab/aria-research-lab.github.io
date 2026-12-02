@@ -223,3 +223,5 @@ Our work in computational biology develops structured representation-learning me
 
 - **CoLa-VAE: Cell-Cell Communication-aware Variational Autoencoder with Dynamic Graph Laplacian Constraints** ([bioRxiv 2026](https://doi.org/10.64898/2026.03.28.715052); [Code](https://github.com/Yeqing95/CoLa-VAE))
   - Integrates cell-cell communication structure into a variational autoencoder through dynamic graph Laplacian regularization derived from ligand-receptor interactions, improving learned representations of single-cell transcriptomic data.
+
+<script src="{{ '/assets/js/gif-replay.js' | relative_url }}" defer></script>

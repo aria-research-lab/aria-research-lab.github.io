@@ -3,8 +3,9 @@
 layout: post
 title: Dr. Arya joins NJIT
 date: 2025-09-01
+kind: milestone
 inline: true
 related_posts: false
 ---
 
-Dr. Arya has joined NJIT as an Assistant Professor in the Department of Computer Science at the Ying Wu College of Computing.
+<span class="news-kind-pill news-kind-milestone">Milestone</span> Dr. Arya has joined NJIT as an Assistant Professor in the Department of Computer Science at the Ying Wu College of Computing.

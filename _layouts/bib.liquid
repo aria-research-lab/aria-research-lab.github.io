@@ -433,6 +433,12 @@
     <div class="periodical">
       {{ entry.note | strip }}
     </div>
+    {% if entry.tldr and entry.tldr != '' %}
+      <p class="pub-tldr"><span class="pub-tldr-label">TL;DR:</span> {{ entry.tldr }}</p>
+    {% endif %}
+    {% if entry.preliminary and entry.preliminary != '' %}
+      <p class="pub-preliminary-note">{{ entry.preliminary }}</p>
+    {% endif %}
 
     <!-- Links/Buttons -->
     <div class="links">

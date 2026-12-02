@@ -17,6 +17,15 @@ layout: default
       {% endif %}
     </h1>
     <p class="desc">{{ page.subtitle }}</p>
+    {% if site.data.recruiting.phd_recruiting %}
+      <div class="hero-cta-row">
+        <a href="{{ '/hiring/' | relative_url }}" class="hero-hiring-cta">
+          <i class="fa-solid fa-bullhorn" aria-hidden="true"></i>
+          <span>We&#39;re hiring &mdash; {{ site.data.recruiting.start_terms_and }}</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    {% endif %}
   </header>
 
   <article>
@@ -76,6 +85,174 @@ layout: default
         <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
       </h2>
       {% include selected_papers.liquid %}
+    {% endif %}
+
+    <!-- Recent talks -->
+    {% if site.data.talks and site.data.talks.size > 0 %}
+      <section class="home-section-block">
+        <div class="section-heading-row">
+          <h2>
+            <a href="{{ '/talks/' | relative_url }}" style="color: inherit">recent talks</a>
+          </h2>
+          <a href="{{ '/talks/' | relative_url }}" class="home-news-all-link">
+            All talks <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="talk-cards-grid">
+          {% for talk in site.data.talks limit: 4 %}
+            {% assign thumb_src = talk.thumbnail | default: '' %}
+            {% if thumb_src == '' and talk.youtube_id and talk.youtube_id != '' %}
+              {% assign thumb_src = 'https://img.youtube.com/vi/' | append: talk.youtube_id | append: '/hqdefault.jpg' %}
+            {% endif %}
+            <div class="talk-card{% if talk.award and talk.award != '' %} talk-card--award{% endif %}">
+              <div class="talk-card-body">
+                <p class="talk-card-meta">
+                  <span class="talk-card-type">{{ talk.type_label | default: talk.type }}</span>
+                  <span class="talk-card-sep">&mdash;</span>
+                  <span class="talk-card-date">{{ talk.date_display | default: talk.date }}</span>
+                </p>
+                <h3 class="talk-card-title">{{ talk.title }}</h3>
+                <p class="talk-card-venue">
+                  {% if talk.venue_url and talk.venue_url != '' %}
+                    <a href="{{ talk.venue_url }}" target="_blank" rel="noopener noreferrer">{{ talk.venue }}</a>
+                  {% else %}
+                    {{ talk.venue }}
+                  {% endif %}
+                  {% if talk.location and talk.location != '' %} &middot; {{ talk.location }}{% endif %}
+                </p>
+                {% if talk.award and talk.award != '' %}
+                  <p class="talk-card-award">
+                    <span class="award-badge"><i class="fa-solid fa-award award-icon" aria-hidden="true"></i> {{ talk.award }}</span>
+                  </p>
+                {% endif %}
+                {% assign has_talk_links = false %}
+                {% if talk.slides and talk.slides != '' %}{% assign has_talk_links = true %}{% endif %}
+                {% if talk.video and talk.video != '' %}{% assign has_talk_links = true %}{% endif %}
+                {% if talk.paper and talk.paper != '' %}{% assign has_talk_links = true %}{% endif %}
+                {% if talk.code and talk.code != '' %}{% assign has_talk_links = true %}{% endif %}
+                {% if has_talk_links %}
+                  <div class="talk-card-links project-resource-links">
+                    {% if talk.slides and talk.slides != '' %}
+                      <a href="{{ talk.slides }}" target="_blank" rel="noopener noreferrer" class="project-resource-btn">
+                        <i class="fa-solid fa-chalkboard" aria-hidden="true"></i> Slides
+                      </a>
+                    {% endif %}
+                    {% if talk.video and talk.video != '' %}
+                      <a href="{{ talk.video }}" target="_blank" rel="noopener noreferrer" class="project-resource-btn">
+                        <i class="fa-solid fa-video" aria-hidden="true"></i> Video
+                      </a>
+                    {% endif %}
+                    {% if talk.paper and talk.paper != '' %}
+                      <a href="{{ talk.paper }}" target="_blank" rel="noopener noreferrer" class="project-resource-btn">
+                        <i class="fa-solid fa-file-lines" aria-hidden="true"></i> Paper
+                      </a>
+                    {% endif %}
+                    {% if talk.code and talk.code != '' %}
+                      <a href="{{ talk.code }}" target="_blank" rel="noopener noreferrer" class="project-resource-btn">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i> Code
+                      </a>
+                    {% endif %}
+                  </div>
+                {% endif %}
+              </div>
+              {% if thumb_src != '' %}
+                <img src="{{ thumb_src }}" alt="{{ talk.title | escape }}" class="talk-card-thumb" loading="lazy">
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    <!-- Research Support & Sponsors -->
+    {% if site.data.sponsors %}
+      <section class="home-section-block sponsor-section">
+        <h2>research support &amp; sponsors</h2>
+        {% if site.data.sponsors.current and site.data.sponsors.current.size > 0 %}
+          <h3 class="sponsor-group-title">Institutional Home &amp; Current Support</h3>
+          <div class="sponsors-grid">
+            {% for item in site.data.sponsors.current %}
+              <div class="sponsor-card">
+                {% if item.url and item.url != '' %}
+                  <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="sponsor-logo-link" title="{{ item.full_name | escape }}">
+                    {% if item.logo and item.logo != '' %}
+                      <img
+                        src="{{ '/assets/img/sponsors/' | append: item.logo | relative_url }}"
+                        alt="{{ item.name | escape }}"
+                        class="sponsor-logo-img{% if item.logo_invert_light %} sponsor-logo-invert-light{% endif %}"
+                        loading="lazy"
+                      >
+                    {% else %}
+                      <span class="sponsor-wordmark">{{ item.name }}</span>
+                    {% endif %}
+                  </a>
+                {% else %}
+                  <div class="sponsor-logo-link">
+                    {% if item.logo and item.logo != '' %}
+                      <img
+                        src="{{ '/assets/img/sponsors/' | append: item.logo | relative_url }}"
+                        alt="{{ item.name | escape }}"
+                        class="sponsor-logo-img{% if item.logo_invert_light %} sponsor-logo-invert-light{% endif %}"
+                        loading="lazy"
+                      >
+                    {% else %}
+                      <span class="sponsor-wordmark">{{ item.name }}</span>
+                    {% endif %}
+                  </div>
+                {% endif %}
+                <div class="sponsor-meta">
+                  {% if item.programs and item.programs != '' %}
+                    <p class="sponsor-programs">{{ item.programs }}</p>
+                  {% endif %}
+                  <p class="sponsor-role">{{ item.role_label }}</p>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+        {% if site.data.sponsors.prior and site.data.sponsors.prior.size > 0 %}
+          <h3 class="sponsor-group-title sponsor-group-title--prior">Prior PI Research Support (UT Dallas)</h3>
+          <div class="sponsors-grid">
+            {% for item in site.data.sponsors.prior %}
+              <div class="sponsor-card sponsor-card--prior">
+                {% if item.url and item.url != '' %}
+                  <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="sponsor-logo-link" title="{{ item.full_name | escape }}">
+                    {% if item.logo and item.logo != '' %}
+                      <img
+                        src="{{ '/assets/img/sponsors/' | append: item.logo | relative_url }}"
+                        alt="{{ item.name | escape }}"
+                        class="sponsor-logo-img{% if item.logo_invert_light %} sponsor-logo-invert-light{% endif %}"
+                        loading="lazy"
+                      >
+                    {% else %}
+                      <span class="sponsor-wordmark">{{ item.name }}</span>
+                    {% endif %}
+                  </a>
+                {% else %}
+                  <div class="sponsor-logo-link">
+                    {% if item.logo and item.logo != '' %}
+                      <img
+                        src="{{ '/assets/img/sponsors/' | append: item.logo | relative_url }}"
+                        alt="{{ item.name | escape }}"
+                        class="sponsor-logo-img{% if item.logo_invert_light %} sponsor-logo-invert-light{% endif %}"
+                        loading="lazy"
+                      >
+                    {% else %}
+                      <span class="sponsor-wordmark">{{ item.name }}</span>
+                    {% endif %}
+                  </div>
+                {% endif %}
+                <div class="sponsor-meta">
+                  {% if item.programs and item.programs != '' %}
+                    <p class="sponsor-programs">{{ item.programs }}</p>
+                  {% endif %}
+                  <p class="sponsor-role">{{ item.role_label }}</p>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </section>
     {% endif %}
 
     <!-- Social -->

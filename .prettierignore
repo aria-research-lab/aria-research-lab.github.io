@@ -10,5 +10,8 @@ _data/citations.yml
 _data/recruiting.yml
 _data/venues.yml
 _data/publication_tags.yml
+_data/talks.yml
+_data/sponsors.yml
+_data/lab_members.yml
 # Google Search Console verification file: must stay byte-for-byte as issued
 google*.html

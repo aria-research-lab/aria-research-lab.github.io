@@ -235,7 +235,7 @@ exclude:
   - lighthouse_results/
   - package.json
   - package-lock.json
-  - init_local_server.sh
+  - init_local_server-lab.sh
   - purgecss.config.js
   - README.md
   - readme_preview/
@@ -409,6 +409,7 @@ filtered_bibtex_keywords:
     pdf,
     pmid,
     poster,
+    preliminary,
     preview,
     role,
     selected,
@@ -417,6 +418,7 @@ filtered_bibtex_keywords:
     slides,
     supp,
     tags,
+    tldr,
     type,
     video,
     website,
