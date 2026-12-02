@@ -4,7 +4,7 @@ project_id: l2c
 title: "L2C"
 subtitle: "Learning to Condition: A Neural Heuristic for Scalable MPE Inference"
 seo: { title: "Learning to Condition (L2C)" }
-description: Neural heuristic that scores which variables to fix, and to what values, to speed up search for the most probable explanation in graphical models.
+description: Neural heuristic that scores variable-value assignments by their utility for conditioning, before exact MPE inference or within branch-and-bound search.
 img: assets/img/publication_preview/L2C.png
 img_alt: L2C network with variable and evidence embeddings, multi-head attention, residual blocks, and separate optimality and simplification heads
 importance: 5

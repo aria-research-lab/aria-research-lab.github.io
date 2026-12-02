@@ -358,8 +358,8 @@ The task graphs for the 24 recipes are in the [annotations repository](https://g
 </div>
 
 - Our dataset is licensed under the Apache License 2.0: [License](https://www.apache.org/licenses/LICENSE-2.0).
-- Our data collection protocol was approved by the Institutional Review Board (IRB) at the University of Florida: [IRB Approval](https://utdallas.box.com/s/mplxyvsowyay1lr048bur9habarjgkt9).
-- All participants provided written consent for the data collection: [Consent](https://utdallas.box.com/s/2qkvsgrn8gfs66o8ha8hnee011t03yl2).
+- Our data collection protocol was approved by the Institutional Review Board (IRB) at the University of Florida (Section 3.1 of the paper).
+- All participants provided written consent for the data collection.
 
 ---
 

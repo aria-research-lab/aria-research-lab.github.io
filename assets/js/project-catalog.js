@@ -518,7 +518,8 @@
 
   /* A deep link such as /projects/#neupi must never land on a filtered-out card. */
   function revealHash() {
-    var target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    // Ids are plain ASCII, so the hash needs no decoding (a malformed one would throw).
+    var target = location.hash && document.getElementById(location.hash.slice(1));
     if (!target || !target.matches("[data-pc-card]")) return;
     if (target.hidden) {
       Object.assign(state, NO_FILTERS);

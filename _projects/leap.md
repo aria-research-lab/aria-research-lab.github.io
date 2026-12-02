@@ -5,7 +5,7 @@ sitemap: false
 project_id: leap
 title: "LEAP"
 subtitle: Learning Evolutionary Advantage Policies for Fixation Maximization
-description: Deep reinforcement learning for choosing which network nodes get a fitness advantage, so that a new trait or behavior is most likely to take over the whole population.
+description: Deep reinforcement learning for selecting the network nodes where mutants get a fitness advantage, to maximize their fixation probability under the positional Moran process.
 img: assets/img/publication_preview/LEAP.png
 img_alt: Two steps of a positional Moran process on a network, with two active nodes ringed in yellow and arrows showing reproduction by mutants and residents
 importance: 12

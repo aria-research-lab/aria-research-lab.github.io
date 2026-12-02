@@ -4,9 +4,9 @@ project_id: sine
 title: "SINE"
 subtitle: Scalable MPE Inference for Probabilistic Graphical Models using Advanced Neural Embeddings
 seo: { title: "SINE: Scalable MPE Inference for Probabilistic Graphical Models using Advanced Neural Embeddings" }
-description: Neural MPE solver that embeds the graphical model's structure and parameters, with improved methods for turning continuous outputs into discrete solutions.
-img: assets/img/projects/neupi/nn_pipeline.png
-img_alt: Neural inference pipeline with model and query embedding, a neural network, self-supervised training, and a discretization module
+description: Neural MPE solver that embeds the graphical model's structure and parameters, with two methods for discretizing the network's continuous outputs.
+img: assets/img/projects/sine/hypergraph.png
+img_alt: The same nine-variable graphical model drawn as a graph with pairwise edges and as a hypergraph whose colored regions are the cliques
 importance: 6
 research_areas: [Neuro-Symbolic Reasoning and Probabilistic Inference]
 artifact_types: [algorithm]
@@ -18,14 +18,14 @@ search_terms: [Python, hypergraph neural network, discretization, k-nearest bina
 links:
   - { kind: code, url: "https://github.com/Shivvrat/SINE-Advanced-Embedding-And-Discretization-For-MPE-in-PGMs" }
   - { kind: docs, url: "https://neupi.readthedocs.io/en/latest/examples/discretization.html", label: Discretization walkthrough }
-  - { kind: library, url: "https://neupi.readthedocs.io/en/latest/" }
+  - { kind: library, url: "https://neupi.readthedocs.io/en/latest/", label: NeuPI library (discretization) }
   - {
       kind: reproduce,
       url: "https://github.com/Shivvrat/SINE-Advanced-Embedding-And-Discretization-For-MPE-in-PGMs#usage",
       label: Running experiments,
     }
 relations:
-  - { kind: implemented_in, id: neupi, note: the two discretization methods }
+  - { kind: partly_in, id: neupi, note: "the two discretization methods, not the hypergraph embedding" }
   - { kind: related, id: itself, note: the SINE methods are compatible with its test-time refinement }
 ---
 
@@ -70,15 +70,16 @@ The `--threshold_type` flag controls how continuous network outputs are turned i
   - Standard fixed-threshold binarization (default 0.5).
   - Fast but can be suboptimal due to the non-convex loss landscape.
 - **`knearest_binary_vectors`**
-  - Searches a set of nearby binary vectors around the continuous output.
+  - The paper's k-Nearest method: searches a set of nearby binary vectors around the continuous output.
   - Picks high-scoring candidates under the PGM, improving MPE quality.
 - **`branch_and_bound`**
-  - Oracle-based branch-and-bound style refinement.
-  - Adds evidence on confidently predicted variables and infers the rest via the PGM.
+  - The paper's Oracle-Assisted Uncertainty-Aware Inference (OAUAI).
+  - Adds the confidently predicted variables to the evidence and asks an MPE oracle for the rest. The experiments use AND/OR branch and bound (AOBB) as the oracle.
 - **`knearest_binary_vectors,branch_and_bound`**
   - Runs both methods and keeps the better solution for each query.
 
 These correspond to the different discretization strategies evaluated in the SINE paper.
+NeuPI also has the two methods, as `KNearestDiscretizer` and `OAUAI`. It does not have the hypergraph embedding, so use this repository for the full method.
 
 ## Usage
 

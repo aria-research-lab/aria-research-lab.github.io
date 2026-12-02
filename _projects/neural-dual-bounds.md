@@ -4,8 +4,8 @@ project_id: neural-dual-bounds
 title: "Neural Dual Bounds"
 subtitle: Valid-by-Construction JGLP Warm-Starts for MAP and Constrained MAP
 description: A neural network predicts dual messages that give a valid upper bound for MAP inference in one forward pass, and a warm start for join-graph linear programming (JGLP).
-img: assets/img/publication_preview/Neural-Dual–Bounds.png
-img_alt: Neural Dual Bounds pipeline in which a learned network maps evidence and factors to edge messages, and a computed dual objective gives an upper bound on MAP
+img: assets/img/projects/neural-dual-bounds/convergence.png
+img_alt: Dual bound against JGLP iterations on three graphical models. Starting from the neural bound is below starting from zero, and both approach the same optimum
 importance: 3
 featured: 3
 research_areas: [Neuro-Symbolic Reasoning and Probabilistic Inference]
@@ -55,7 +55,7 @@ relations:
           <li><a href="https://akshay25vyas.github.io/">Akshay Vyas</a><sup>1</sup></li>
           <li><a href="https://shivvrat.github.io/">Shivvrat Arya</a><sup>2</sup></li>
           <li>Brij Malhotra<sup>1</sup></li>
-          <li><a href="https://personal.utdallas.edu/~tahrima.rahman/">Tahrima Rahman</a><sup>1</sup></li>
+          <li>Tahrima Rahman<sup>1</sup></li>
           <li><a href="https://personal.utdallas.edu/~vibhav.gogate/">Vibhav Gogate</a><sup>1</sup></li>
           <li><a href="https://personal.utdallas.edu/~nicholas.ruozzi/">Nicholas Ruozzi</a><sup>1</sup></li>
         </ul>
@@ -627,8 +627,9 @@ relations:
         </p>
         <p>
           Two design choices made a large difference. Predicting edge messages instead of cluster tables keeps the output in the
-          valid subspace: with edge messages the network&rsquo;s bound beat the mini-bucket bound on 94% of test instances, and with direct
-          cluster-table prediction on none. Training on the bound also beat regressing onto JGLP&rsquo;s messages, 94% against 72% on BN_12.
+          valid subspace: in the paper&rsquo;s comparison of the two, the network&rsquo;s bound beat the mini-bucket bound on 94% of test instances
+          with edge messages, and on none with direct cluster-table prediction. Training on the bound also beat regressing onto JGLP&rsquo;s messages,
+          94% against 72% on BN_12 with the least evidence (10&ndash;30%).
         </p>
         <p>
           For constrained MAP we report two training routes. One supervises the network with LP-optimal messages for each Lagrangian. The other uses
@@ -1110,8 +1111,8 @@ relations:
         <p>
           Paired per seed, NN+TTA beats JGLP+WS on every grid and segmentation model, by a median of 1.4 to 3.7 orders of
           magnitude at 10 inner iterations with two constraints and 1.8 to 4.4 with one. On Bayesian networks, where successive multiplier steps have
-          nearby optima, carrying the previous solution forward is comparable with two constraints and better by three to four orders of magnitude with
-          one at 10 inner iterations. Against plain zero-initialized JGLP, the adapted network is tighter on every non-degenerate model, by roughly an order of magnitude at
+          nearby optima, carrying the previous solution forward is comparable with two constraints (the only significant paired difference is on BN_14
+          at 10 inner iterations, in favor of NN+TTA) and better by three to four orders of magnitude with one at 10 inner iterations. Against plain zero-initialized JGLP, the adapted network is tighter on every non-degenerate model, by roughly an order of magnitude at
           50 inner iterations on the Bayesian-network and segmentation models.
         </p>
       </div>

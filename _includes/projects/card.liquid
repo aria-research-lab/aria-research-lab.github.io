@@ -74,7 +74,7 @@
   data-search-subtitle="{{ project.subtitle | escape }}"
   data-search-titles="{{ search_titles | strip_html | escape }}"
   data-search-tasks="{{ task_text | escape }} {{ project.search_terms | join: ' ' | escape }} {{ project.frameworks | join: ' ' | escape }}"
-  data-search="{{ project.description | escape }} {{ project.research_areas | join: ' ' | escape }} {{ type_labels | escape }} {{ resource_text }} {{ search_pubs | strip_html | escape }}{% for relation in project.relations %}{% if relation.kind == 'implemented_in' %} {{ relation.id }}{% endif %}{% endfor %}"
+  data-search="{{ project.description | escape }} {{ project.research_areas | join: ' ' | escape }} {{ type_labels | escape }} {{ resource_text }} {{ search_pubs | strip_html | escape }}{% for relation in project.relations %}{% if taxonomy.relation_kinds[relation.kind].library %} {{ relation.id }}{% endif %}{% endfor %}"
 >
   {% if project.img %}
     <a class="pc-figure" href="{{ project.img | relative_url }}" data-pc-zoom aria-label="Enlarge figure for {{ project.title | escape }}">
@@ -111,10 +111,12 @@
       {%- endfor %}
     </p>
     {% for relation in project.relations %}
-      {% if relation.kind == 'implemented_in' or relation.kind == 'extends' %}
+      {% assign relation_kind = taxonomy.relation_kinds[relation.kind] %}
+      {% if relation_kind.card %}
         {% assign other = site.projects | where: 'project_id', relation.id | first %}
         <p class="pc-relation">
-          <span>{{ taxonomy.relation_kinds[relation.kind].label }}</span> <a href="#{{ relation.id }}">{{ other.title }}</a>
+          <span>{{ relation_kind.label }}</span> <a href="#{{ relation.id }}">{{ other.title }}</a>
+          {%- if relation_kind.card == 'note' %} ({{ relation.note }}){% endif %}
         </p>
       {% endif %}
     {% endfor %}

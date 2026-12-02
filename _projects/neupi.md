@@ -64,6 +64,7 @@ NeuPI trains neural solvers to answer queries such as Most Probable Explanation 
 - **Discretization**: Offers `ThresholdDiscretizer`, `KNearestDiscretizer`, and `OAUAI` for turning continuous outputs into high-scoring discrete assignments.
 - **Probabilistic models**: Markov and Bayesian networks in UAI format, sum-product networks, and MADE. All variables must be binary. Marginal MAP is supported for probabilistic circuits only.
 - **Constrained MPE**: Release 1.5.0 does not include the constrained losses; they are in the [SS-CMPE repository](https://github.com/Shivvrat/SS-CMPE).
+- **SINE**: both discretization methods of the SINE paper are included. Its hypergraph embedding is in the [SINE repository](https://github.com/Shivvrat/SINE-Advanced-Embedding-And-Discretization-For-MPE-in-PGMs).
 - **Extensible design**: Register custom components through the built-in factory system.
 
 ## Quick Start

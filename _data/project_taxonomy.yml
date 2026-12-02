@@ -53,9 +53,15 @@ resources:
 example_searches: [marginal MAP, egocentric video, influence maximization, PyTorch, NeurIPS 2026]
 
 # Relationships between projects (`relations`). `inverse` is the label on the other project's page.
+# `card: true` also shows the relation on the card, `card: note` with its note. `library` makes the project
+# searchable by the library's name. Use `implemented_in` only when the library has the whole method, `partly_in`
+# when it has some of the paper's methods, and `components_in` when it has the surrounding parts but not the
+# paper's contribution.
 relation_kinds:
-  implemented_in: { label: Implemented in, inverse: Implements }
-  extends: { label: Extends, inverse: Extended by }
+  implemented_in: { label: Implemented in, inverse: Implements, card: true, library: true }
+  partly_in: { label: Partly implemented in, inverse: Implements part of, card: note, library: true }
+  components_in: { label: Shared components in, inverse: Shares components with, card: note, library: true }
+  extends: { label: Extends, inverse: Extended by, card: true }
   evaluated_on: { label: Evaluated on, inverse: Used to evaluate }
   related: { label: Related, inverse: Related }
 

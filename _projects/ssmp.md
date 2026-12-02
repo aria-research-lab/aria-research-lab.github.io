@@ -3,7 +3,8 @@ layout: project
 project_id: ssmp
 title: "SSMP"
 subtitle: Neural Network Approximators for Marginal MAP in Probabilistic Circuits
-description: Self-supervised neural solver for marginal MAP queries over probabilistic circuits.
+seo: { title: "SSMP: Neural Network Approximators for Marginal MAP in Probabilistic Circuits" }
+description: Self-supervised neural solver for marginal MAP queries over probabilistic circuits. The trained network answers a query in one forward pass.
 img: assets/img/publication_preview/SSMP.png
 img_alt: A probabilistic circuit beside the query-specific circuit used to evaluate a marginal MAP assignment
 importance: 8

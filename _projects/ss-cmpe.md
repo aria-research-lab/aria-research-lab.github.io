@@ -27,11 +27,11 @@ search_terms:
 license: MIT
 links:
   - { kind: code, url: "https://github.com/Shivvrat/SS-CMPE" }
-  - { kind: library, url: "https://neupi.readthedocs.io/en/latest/" }
+  - { kind: library, url: "https://neupi.readthedocs.io/en/latest/", label: NeuPI library (shared components) }
   - { kind: reproduce, url: "https://github.com/Shivvrat/SS-CMPE/blob/main/ssl_pgm/pgm_Readme.md", label: Markov network and circuit experiments }
   - { kind: reproduce, url: "https://github.com/Shivvrat/SS-CMPE/blob/main/ssl_adv/adv_Readme.md", label: Adversarial example experiments }
 relations:
-  - { kind: related, id: neupi, note: library with the shared solver components }
+  - { kind: components_in, id: neupi, note: "solver, trainer, and inference, not the constrained losses" }
 ---
 
 SS-CMPE is a self-supervised learning framework for solving the **Constrained Most Probable Explanation (CMPE)** task in probabilistic graphical models (PGMs).

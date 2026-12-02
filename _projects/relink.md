@@ -5,7 +5,7 @@ sitemap: false
 project_id: relink
 title: "RELINK"
 subtitle: Edge Activation for Closed Network Influence Maximization
-description: Deep reinforcement learning for choosing which connections to activate under a budget so that information spreads further in closed social networks.
+description: Deep reinforcement learning for selecting edges to activate under a budget, to maximize influence spread in closed social networks.
 img: assets/img/publication_preview/RELINK.png
 img_alt: RELINK steps from a network instance, through embedding aggregation and Q-value computation, to edge selection
 importance: 11

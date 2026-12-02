@@ -3,7 +3,7 @@ layout: project
 project_id: itself
 title: "ITSELF and GUIDE"
 subtitle: Neural MPE inference with test-time refinement and teacher-student training
-description: Answers arbitrary MPE queries with a neural network trained without solved examples. ITSELF refines answers at test time; GUIDE trains a student from a teacher network.
+description: Neural solvers for arbitrary MPE queries, trained without precomputed solutions. ITSELF refines answers at test time; GUIDE adds teacher-student training.
 img: assets/img/publication_preview/ITSELF.png
 img_alt: ITSELF loop in which a network's answer to a test query is scored by a self-supervised loss and refined until convergence
 importance: 7
@@ -92,7 +92,7 @@ MAX, ML, and Seq are the polynomial-time max-product, max-marginal, and sequenti
 
 - **Without ITSELF**, MAX beats a single forward pass on circuits: 71 to 49 against GUIDE and 81 to 39 against SSMP.
 - **Speed**: single-pass inference is the fastest option for every model type. ITSELF takes longer, and GUIDE-trained networks generally need fewer ITSELF iterations than SSMP-trained ones. For circuits, MAX is faster than ITSELF on most datasets (Figure 80).
-- **Gap to exact solutions**: on four smaller networks at four query ratios, Table 2 lists GUIDE + ITSELF as the best neural method in 12 of 16 cases (one is a tie at the printed precision) and GUIDE alone in the other four. The largest gaps are on Segmentation-15 at query ratio 0.9: 0.255 for GUIDE and 0.305 for GUIDE + ITSELF.
+- **Gap to exact solutions**: on four smaller networks at four query ratios, Table 2 lists GUIDE + ITSELF as the best neural method in 12 of 16 cases (one is a tie at the printed precision) and GUIDE alone in the other four. These two methods have their largest gaps on Segmentation-15 at query ratio 0.9: 0.255 for GUIDE and 0.305 for GUIDE + ITSELF.
 
 ## Scope
 

@@ -5,7 +5,7 @@ sitemap: false
 project_id: beacon
 title: "BEACON"
 subtitle: Learning to Guide Local Search for MPE Inference in Probabilistic Graphical Models
-description: Attention-based network that scores local search moves by how much closer they bring the assignment to a near-optimal solution, for repeated MPE queries on one model.
+description: Attention-based network that scores local search moves by predicted reduction in Hamming distance to a near-optimal solution, for repeated MPE queries on one model.
 img: assets/img/publication_preview/BEACON.png
 img_alt: BEACON network with embeddings of the current state and its neighbors, multi-head attention, residual blocks, and a classification head
 importance: 14
