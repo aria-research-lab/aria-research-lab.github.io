@@ -1,0 +1,299 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <link rel="stylesheet" href="/assets/css/local-overrides.css?v=f13a44e8397e95be5a613b7be1e0883c"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> SSMP | ARIA Research Lab at NJIT </title> <meta name="author" content="ARIA Research Lab"> <meta name="description" content="Self-supervised neural solver for marginal MAP queries over probabilistic circuits."> <meta name="keywords" content="ARIA Research Lab, ARIA Lab, Dr. Shivvrat Arya, Shivvrat Arya, NJIT, New Jersey Institute of Technology, Ying Wu College of Computing, NJIT Computer Science, artificial intelligence research lab, machine learning research lab, neurosymbolic AI, probabilistic reasoning, neural combinatorial optimization, graph optimization, trustworthy AI, explainable AI, human-AI interaction, PhD positions AI, AI research opportunities NJIT "> <meta property="og:site_name" content="ARIA Research Lab at NJIT"> <meta property="og:type" content="website"> <meta property="og:title" content="SSMP | ARIA Research Lab at NJIT"> <meta property="og:url" content="https://aria-research-lab.github.io/projects/ssmp/"> <meta property="og:description" content="Self-supervised neural solver for marginal MAP queries over probabilistic circuits."> <meta property="og:image" content="https://aria-research-lab.github.io/assets/img/aria-symbol-og.png"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="SSMP"> <meta name="twitter:description" content="Self-supervised neural solver for marginal MAP queries over probabilistic circuits."> <meta name="twitter:image" content="https://aria-research-lab.github.io/assets/img/aria-symbol-og.png"> <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollegeOrUniversity",
+          "@id": "https://www.njit.edu/#organization",
+          "name": "New Jersey Institute of Technology",
+          "alternateName": "NJIT",
+          "url": "https://www.njit.edu/"
+        },
+        {
+          "@type": "ResearchOrganization",
+          "@id": "https://aria-research-lab.github.io/#organization",
+          "name": "ARIA Research Lab",
+          "alternateName": "Algorithms and Architectures for Reasoning and Intelligent Automation Lab",
+          "url": "https://aria-research-lab.github.io/",
+          "description": "ARIA Research Lab at the New Jersey Institute of Technology (NJIT), directed by Dr. Shivvrat Arya, studies trustworthy, structured, and efficient artificial intelligence, including neurosymbolic AI, probabilistic reasoning, neural combinatorial optimization, computer vision, video understanding, and human-AI interaction.",
+          
+            "sameAs": ["https://github.com/aria-research-lab"],
+          
+          "parentOrganization": {
+            "@id": "https://www.njit.edu/#organization"
+          },
+          "department": "Department of Computer Science, Ying Wu College of Computing",
+          "founder": {
+            "@type": "Person",
+            "name": "Dr. Shivvrat Arya"
+          },
+          "keywords": "ARIA Research Lab, ARIA Lab, Dr. Shivvrat Arya, Shivvrat Arya, NJIT, New Jersey Institute of Technology, Ying Wu College of Computing, NJIT Computer Science, artificial intelligence research lab, machine learning research lab, neurosymbolic AI, probabilistic reasoning, neural combinatorial optimization, graph optimization, trustworthy AI, explainable AI, human-AI interaction, PhD positions AI, AI research opportunities NJIT"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://aria-research-lab.github.io/projects/ssmp/#webpage",
+          "url": "https://aria-research-lab.github.io/projects/ssmp/",
+          "name": "SSMP",
+          "headline": "SSMP",
+          "description": "Self-supervised neural solver for marginal MAP queries over probabilistic circuits.",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://aria-research-lab.github.io/#website",
+            "name": "ARIA Research Lab at NJIT",
+            "url": "https://aria-research-lab.github.io/",
+            "publisher": {
+              "@id": "https://aria-research-lab.github.io/#organization"
+            }
+          },
+          "author": {
+            "@id": "https://aria-research-lab.github.io/#organization"
+          }
+        }
+      ]
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link rel="stylesheet" href="/assets/css/bootstrap-compat.css?v=aa8aa1241f76708eaa8c8fad88fe7955"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/favicon.ico?v=5015ac1a61abb74011ef48dc05f74682"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://aria-research-lab.github.io/projects/ssmp/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> <link rel="stylesheet" href="/assets/al_email_protect/css/email-protect.css"> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <img src="/assets/img/aria-symbol.svg" alt="ARIA Research Lab" style="height: 1.6rem; width: auto; margin-right: 0.5rem; vertical-align: text-bottom;"> ARIA Research Lab at NJIT </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item nav-item-home "> <a class="nav-link" href="/" style="white-space: nowrap; min-width: max-content;">ARIA Lab </a> </li> <li class="nav-item "> <a class="nav-link" href="/research/">research </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">research opportunities </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/hiring/">Research Opportunities</a> <a class="dropdown-item " href="/hiring/undergraduate-ms-research">Undergraduate and M.S. Research</a> <a class="dropdown-item " href="/hiring/neurosymbolic-ai">Project: Neurosymbolic AI</a> <a class="dropdown-item " href="/hiring/neural-optimization">Project: Neural Combinatorial and Constrained Optimization</a> <a class="dropdown-item " href="/hiring/drl-graph-optimization">Project: Deep Reinforcement Learning for Combinatorial Optimization on Graphs</a> <a class="dropdown-item " href="/hiring/applications">Project: Research Applications of Neurosymbolic Methods</a> </div> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/">projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/talks/">talks </a> </li> <li class="nav-item "> <a class="nav-link" href="/people/">people </a> </li> <li class="nav-item "> <a class="nav-link" href="/news/">news </a> </li> <li class="nav-item"> <a class="nav-link" href="https://shivvrat.github.io/" target="_blank" rel="noopener noreferrer" style="white-space: nowrap;"> PI <i class="fa-solid fa-arrow-up-right-from-square fa-xs" aria-hidden="true"></i> </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <link rel="stylesheet" href="/assets/css/project-catalog.css?v=d8b140fc33928916b2e647cf843d0c92"> <div class="post pd-page"> <nav class="pd-breadcrumb" aria-label="Breadcrumb"> <a href="/projects/">Software &amp; Research Artifacts</a> <span aria-hidden="true">/</span> <span aria-current="page">SSMP</span> </nav> <header class="post-header pd-header"> <div class="pd-intro"> <p class="pc-type"><a href="/projects/?type=algorithm">Algorithm implementation</a> · <a href="/projects/?type=demo">Interactive demo</a></p> <h1 class="post-title">SSMP</h1> <p class="pd-subtitle">Neural Network Approximators for Marginal MAP in Probabilistic Circuits</p> <p class="pd-description">Self-supervised neural solver for marginal MAP queries over probabilistic circuits.</p> </div> <div class="pc-figure pd-figure"><picture><source type="image/webp" srcset="/assets/img/publication_preview/SSMP-480.webp 480w, /assets/img/publication_preview/SSMP-800.webp 800w" sizes="(max-width: 600px) 90vw, 290px"><img src="/assets/img/publication_preview/SSMP.png" alt="A probabilistic circuit beside the query-specific circuit used to evaluate a marginal MAP assignment" width="480" height="270" decoding="async"> </source></picture></div> </header> <section class="pd-resources" aria-label="Resources"> <ul class="pc-links" aria-label="Resources for SSMP"> <li> <a class="pc-link pc-link-primary" href="https://github.com/Shivvrat/NeuPI/blob/main/neupi/training/trainers/ssl_trainer.py" rel="external nofollow noopener" target="_blank"><i class="fa-brands fa-github" aria-hidden="true"></i>Code<span class="sr-only"> for SSMP</span></a> </li> <li> <a class="pc-link" href="https://neupi.readthedocs.io/en/latest/" rel="external nofollow noopener" target="_blank"><i class="fa-solid fa-cubes" aria-hidden="true"></i>NeuPI library<span class="sr-only"> for SSMP</span></a> </li> <li> <a class="pc-link" href="/research/#neural-inference-details"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i>Demo<span class="sr-only"> for SSMP</span></a> </li> <li> <a class="pc-link" href="/assets/pdf/arya_2024_networkapproximatorsa.pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>Paper<span class="sr-only"> for SSMP</span></a> </li> <li> <a class="pc-link" href="/publications/#arya_2024_networkapproximatorsa" data-pc-copy="@inproceedings{arya_2024_networkapproximatorsa, author={Arya, Shivvrat and Rahman, Tahrima and Gogate, Vibhav}, title={Neural {{Network Approximators}} for {{Marginal MAP}} in {{Probabilistic Circuits}}}, journal={Proceedings of the AAAI Conference on Artificial Intelligence (Oral)}, year={2024}, month=mar, doi={10.1609/aaai.v38i10.28966}, url={https://ojs.aaai.org/index.php/AAAI/article/view/28966}, code={https://github.com/Shivvrat/NeuPI}, volume={38}, number={10}, pages={10918--10926}, issn={2374-3468}, urldate={2024-03-27}, copyright={Copyright (c) 2024 Association for the Advancement of Artificial Intelligence}, langid={english}, library={https://neupi.readthedocs.io/en/latest/}, }" data-pc-done="BibTeX copied"><i class="fa-solid fa-quote-right" aria-hidden="true"></i><span data-pc-label>Cite</span> <span class="sr-only"> SSMP (copies BibTeX)</span></a> </li> </ul> </section> <dl class="pd-facts"> <div> <dt>Research area</dt> <dd><a href="/research/#neuro-symbolic-reasoning-and-probabilistic-inference">Neuro-Symbolic Reasoning and Probabilistic Inference</a></dd> </div> <div> <dt>Tasks</dt> <dd><a href="/projects/?task=marginal-map">Marginal MAP</a></dd> </div> <div> <dt>Built with</dt> <dd>PyTorch</dd> </div> <div> <dt>License</dt> <dd>MIT</dd> </div> </dl> <article> <p>SSMP is a <strong>self-supervised neural solver for marginal MAP (MMAP) queries in probabilistic circuits (PCs)</strong>, such as sum-product networks. It trains a network from the circuit alone, without solved queries. The trained network then answers a query in one forward pass.</p> <h2 id="the-task">The task</h2> <p>The variables are split into evidence \(\mathbf{E}\), query \(\mathbf{Q}\), and hidden variables \(\mathbf{H}\). MMAP asks for the query assignment with the highest probability after the hidden variables are summed out:</p> \[\mathrm{MMAP}(\mathbf{Q}, \mathbf{e}) = \arg\max_{\mathbf{q}} \sum_{\mathbf{h} \in \{0,1\}^{|\mathbf{H}|}} p_{\mathcal{M}}(\mathbf{e}, \mathbf{q}, \mathbf{h})\] <p>Without hidden variables this is the Most Probable Explanation (MPE) task. Both are NP-hard in smooth and decomposable PCs, although marginal inference in them takes linear time.</p> <h2 id="how-it-works">How it works</h2> <ol> <li> <strong>Network</strong>: takes the evidence assignment as input and outputs a value in [0, 1] for each query variable. The method does not depend on a particular architecture.</li> <li> <strong>Query-specific circuit (QPC)</strong>: the circuit’s leaves for the query variables become continuous and take the network’s outputs \(q_j^c\) and \(1 - q_j^c\).</li> <li> <strong>Loss</strong>: the negative logarithm of the QPC’s root value. It is the negative log of a multilinear function, and its gradient can be computed in time that scales linearly with the size of the circuit.</li> <li> <strong>Entropy penalty</strong>: a term with weight \(\alpha &gt; 0\) tightens the lower bound and favors outputs close to 0 or 1:</li> </ol> \[\ell(\mathbf{q}^c) = -\ln v'(r, (\mathbf{e}, \mathbf{q}^c)) - \alpha \sum_{j=1}^{M} \left[ q_j^c \log q_j^c + (1 - q_j^c) \log (1 - q_j^c) \right]\] <p>Training examples are evidence assignments, which can be sampled from the circuit, so no MMAP problem has to be solved. At test time, outputs above 0.5 become 1 and the others 0.</p> <h2 id="results-in-the-paper">Results in the paper</h2> <p>The table counts the test sets, out of 154 per task (22 circuits and 7 query ratios), on which each method had the higher average log-likelihood (Table 1 of the paper). Ties make up the rest.</p> <table> <thead> <tr> <th>Task</th> <th>Compared with</th> <th>SSMP higher</th> <th>Other method higher</th> </tr> </thead> <tbody> <tr> <td>MPE</td> <td>Max (max-product)</td> <td>88</td> <td>64</td> </tr> <tr> <td>MPE</td> <td>ML (max-marginal)</td> <td>96</td> <td>49</td> </tr> <tr> <td>MPE</td> <td>Seq (sequential)</td> <td>77</td> <td>63</td> </tr> <tr> <td>MMAP</td> <td>Max (max-product)</td> <td>97</td> <td>46</td> </tr> <tr> <td>MMAP</td> <td>ML (max-marginal)</td> <td>102</td> <td>34</td> </tr> <tr> <td>MMAP</td> <td>Seq (sequential)</td> <td>82</td> <td>53</td> </tr> </tbody> </table> <ul> <li> <strong>Query size</strong>: SSMP is competitive with Max for small query sets and generally better for large ones, with some exceptions (Figure 2).</li> <li> <strong>Local search</strong>: as the starting point for 100 iterations of stochastic hill climbing, SSMP had the higher score on 87 to 99 of 154 MPE test sets and 86 to 100 of 154 MMAP test sets, depending on the baseline.</li> <li> <strong>Image data (MPE)</strong>: with one circuit per class and 70% of the variables as query variables, SSMP beat each baseline on 9 of 10 circuits for CIFAR-10 and MNIST, and on 7 of 10 for EMNIST. It lost to all of them on one MNIST and one EMNIST circuit (Table 2). CIFAR-10 was first reduced to 512 bits with a variational autoencoder.</li> <li> <strong>Speed</strong>: about 7 to 10 microseconds for MMAP inference on an NVIDIA A40 GPU, compared with 7 milliseconds for Max and roughly 400 to 600 milliseconds for Seq and ML. SSMP’s inference time depends on the size of the network, not of the circuit.</li> </ul> <h2 id="scope">Scope</h2> <ul> <li>The evidence and query sets are fixed before training and stay the same at test time. <a href="/projects/itself/">ITSELF and GUIDE</a> remove this restriction for MPE queries.</li> <li>The experiments train a separate network for each circuit and query ratio.</li> <li>The method is described for binary variables. The paper notes that it is easy to extend to multi-valued ones.</li> </ul> <h2 id="use-it-in-neupi">Use it in NeuPI</h2> <p>Follow the <a href="/projects/neupi/#quick-start">NeuPI quick start</a> with these changes:</p> <ul> <li> <strong>Model</strong>: <code class="language-plaintext highlighter-rouge">neupi.SumProductNetwork</code> reads sum-product networks from <a href="https://github.com/deeprob-org/deeprob-kit" rel="external nofollow noopener" target="_blank">DeeProb-kit</a> JSON files. The repository has three in <code class="language-plaintext highlighter-rouge">examples/networks/spn/</code> (<code class="language-plaintext highlighter-rouge">ad</code>, <code class="language-plaintext highlighter-rouge">nltcs</code>, and <code class="language-plaintext highlighter-rouge">plants</code>).</li> <li> <strong>Hidden variables</strong>: pass <code class="language-plaintext highlighter-rouge">unobs_ratio</code> or <code class="language-plaintext highlighter-rouge">unobs_vars</code> to <code class="language-plaintext highlighter-rouge">QueryDataset.from_split</code>. The trainer, ITSELF, and the discretizers then sum these variables out. NeuPI supports this for <code class="language-plaintext highlighter-rouge">SumProductNetwork</code> only. Use the same query and hidden variables for the test queries, and ignore the returned values of the hidden variables.</li> <li> <strong>Training</strong>: <code class="language-plaintext highlighter-rouge">neupi.SelfSupervisedTrainer</code> with <code class="language-plaintext highlighter-rouge">neupi.mpe_log_likelihood_loss</code>. Its <code class="language-plaintext highlighter-rouge">entropy_weight</code> is the paper’s \(\alpha\). The default is 0 (no penalty), so set a positive value.</li> <li> <strong>Data and network</strong>: replace the quick start’s random evidence values with samples from the circuit or its dataset, and its small network with the paper’s four hidden layers (128, 256, 512, 1024).</li> <li> <strong>Answers</strong>: <code class="language-plaintext highlighter-rouge">neupi.SinglePassInferenceEngine</code> with <code class="language-plaintext highlighter-rouge">neupi.ThresholdDiscretizer()</code> is the paper’s single forward pass with a 0.5 threshold.</li> </ul> <p><code class="language-plaintext highlighter-rouge">neupi.default_hparams("ssmp", "pc")</code> is an alternative, but not the paper’s settings. In NeuPI 1.5.0 it gives three hidden layers (128, 256, 512) and a negative <code class="language-plaintext highlighter-rouge">entropy_weight</code>, which rewards soft outputs.</p> </article> <section class="pd-section" aria-labelledby="pd-publications"> <h2 id="pd-publications">Publications</h2> <ul class="pd-publications"> <li> <a href="/publications/#arya_2024_networkapproximatorsa">Neural Network Approximators for Marginal MAP in Probabilistic Circuits</a> <span class="pub-venue-badge venue-cat-conference">AAAI 2024</span> <span class="pd-annotation">Oral presentation (top 3% of papers)</span> <a class="pc-link" href="/assets/pdf/arya_2024_networkapproximatorsa.pdf">PDF<span class="sr-only"> of Neural Network Approximators for Marginal MAP in Probabilistic Circuits</span></a> </li> </ul> </section> <section class="pd-section" aria-labelledby="cite"> <h2 id="cite">Cite</h2> <div class="language-bibtex highlighter-rouge"> <div class="highlight"> <pre class="highlight"><code>@inproceedings{arya_2024_networkapproximatorsa,
+  author = {Arya, Shivvrat and Rahman, Tahrima and Gogate, Vibhav},
+  title = {Neural {{Network Approximators}} for {{Marginal MAP}} in {{Probabilistic Circuits}}},
+  journal = {Proceedings of the AAAI Conference on Artificial Intelligence (Oral)},
+  year = {2024},
+  month = mar,
+  doi = {10.1609/aaai.v38i10.28966},
+  url = {https://ojs.aaai.org/index.php/AAAI/article/view/28966},
+  code = {https://github.com/Shivvrat/NeuPI},
+  volume = {38},
+  number = {10},
+  pages = {10918--10926},
+  issn = {2374-3468},
+  urldate = {2024-03-27},
+  copyright = {Copyright (c) 2024 Association for the Advancement of Artificial Intelligence},
+  langid = {english},
+  library = {https://neupi.readthedocs.io/en/latest/},
+}</code></pre> </div> </div> </section> <section class="pd-section" aria-labelledby="pd-related"> <h2 id="pd-related">Related projects</h2> <ul class="pd-related"> <li> Implemented in <a href="/projects/neupi/">NeuPI</a>: SelfSupervisedTrainer with SumProductNetwork </li> <li> <a href="/projects/itself/">ITSELF and GUIDE</a>: extension to arbitrary MPE queries and more model types </li> </ul> </section> </div> <script src="/assets/js/project-catalog.js?v=684beda270ddda4aab3ce0b4d3b5b5f8" defer></script> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 The Algorithms and Architectures for Reasoning and Intelligent Automation Lab (ARIA) . Last updated: December 02, 2026. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: true
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script src="/assets/js/bootstrap-compat.js?v=b5579a3408e7c44d505c6a9755578409"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-2PF9JGR2XE"></script> <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-2PF9JGR2XE");
+</script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-aria-lab",
+    title: "ARIA Lab",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-research",
+          title: "research",
+          description: "Core research directions of the ARIA Research Lab at NJIT, including neurosymbolic AI, probabilistic reasoning, neural combinatorial optimization, graph optimization, human-AI interaction, vision-language AI, and AI applications.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/research/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "Research publications from the ARIA Research Lab at NJIT spanning artificial intelligence, machine learning, probabilistic reasoning, combinatorial optimization, and computer vision. For a complete and up-to-date list of publications and preprints, visit Dr. Arya&#39;s Google Scholar profile. For Dr. Arya&#39;s prior publications, including work from his doctoral research, visit Dr. Arya&#39;s publications page.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "dropdown-research-opportunities",
+              title: "Research Opportunities",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/";
+              },
+            },{id: "dropdown-undergraduate-and-m-s-research",
+              title: "Undergraduate and M.S. Research",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/undergraduate-ms-research";
+              },
+            },{id: "dropdown-project-neurosymbolic-ai",
+              title: "Project: Neurosymbolic AI",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/neurosymbolic-ai";
+              },
+            },{id: "dropdown-project-neural-combinatorial-and-constrained-optimization",
+              title: "Project: Neural Combinatorial and Constrained Optimization",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/neural-optimization";
+              },
+            },{id: "dropdown-project-deep-reinforcement-learning-for-combinatorial-optimization-on-graphs",
+              title: "Project: Deep Reinforcement Learning for Combinatorial Optimization on Graphs",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/drl-graph-optimization";
+              },
+            },{id: "dropdown-project-research-applications-of-neurosymbolic-methods",
+              title: "Project: Research Applications of Neurosymbolic Methods",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/applications";
+              },
+            },{id: "nav-software-amp-research-artifacts",
+          title: "Software &amp; Research Artifacts",
+          description: "Software, datasets, benchmarks, and reusable research artifacts from the ARIA Research Lab at NJIT, including Neural Dual Bounds, NeuPI, CaptainCook4D, Learning to Condition, CoLa-VAE, and neural optimization.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-talks",
+          title: "talks",
+          description: "Invited talks, tutorials, and conference presentations from the ARIA Research Lab at NJIT.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/talks/";
+          },
+        },{id: "nav-people",
+          title: "people",
+          description: "Members of the ARIA Research Lab at NJIT, directed by Dr. Shivvrat Arya.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/people/";
+          },
+        },{id: "nav-news",
+          title: "news",
+          description: "News and announcements from the ARIA Research Lab at NJIT, directed by Dr. Shivvrat Arya.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/news/";
+          },
+        },{id: "news-milestone-dr-arya-has-joined-njit-as-an-assistant-professor-in-the-department-of-computer-science-at-the-ying-wu-college-of-computing",
+          title: 'Milestone Dr. Arya has joined NJIT as an Assistant Professor in the Department...',
+          description: "",
+          section: "News",},{id: "news-paper-award-our-paper-relink-edge-activation-for-closed-network-influence-maximization-via-deep-reinforcement-learning-has-been-accepted-for-publication-in-the-proceedings-of-the-34th-acm-international-conference-on-information-and-knowledge-management-cikm-2025-as-an-oral-presentation-cikm-2025-oral-presentation",
+          title: 'Paper Award Our paper, “RELINK: Edge Activation for Closed Network Influence Maximization via...',
+          description: "",
+          section: "News",},{id: "news-paper-our-paper-learning-to-condition-a-neural-heuristic-for-scalable-mpe-inference-has-been-accepted-for-publication-in-the-thirty-ninth-annual-conference-on-neural-information-processing-systems-neurips-2025-as-a-poster-presentation-code",
+          title: 'Paper Our paper, “Learning to Condition: A Neural Heuristic for Scalable MPE Inference...',
+          description: "",
+          section: "News",},{id: "news-paper-award-our-paper-neural-dual-bounds-valid-by-construction-jglp-warm-starts-for-map-and-constrained-map-has-been-accepted-for-publication-in-advances-in-neural-information-processing-systems-neurips-2026-as-a-spotlight-presentation-top-1-of-papers-neurips-2026-spotlight-top-1",
+          title: 'Paper Award Our paper, “Neural Dual Bounds: Valid-by-Construction JGLP Warm-Starts for MAP and...',
+          description: "",
+          section: "News",},{id: "news-paper-our-paper-leap-learning-evolutionary-advantage-policies-for-fixation-maximization-via-deep-reinforcement-learning-has-been-published-in-the-proceedings-of-the-35th-acm-international-conference-on-information-and-knowledge-management-cikm-2026",
+          title: 'Paper Our paper, “LEAP: Learning Evolutionary Advantage Policies for Fixation Maximization via Deep...',
+          description: "",
+          section: "News",},{id: "news-paper-our-paper-learning-to-bound-monotonic-calibrated-neural-upper-bounds-for-mpe-inference-has-been-accepted-for-publication-in-the-41st-annual-aaai-conference-on-artificial-intelligence-aaai-2027-main-technical-track-13-2-acceptance-rate",
+          title: 'Paper Our paper, “Learning to Bound: Monotonic, Calibrated Neural Upper Bounds for MPE...',
+          description: "",
+          section: "News",},{id: "projects-captaincook4d",
+          title: 'CaptainCook4D',
+          description: "Egocentric 4D dataset of people following recipes correctly and with errors. 384 recordings (94.5 hours) with step annotations, fine-grained action annotations for 20% of the data, and baseline code.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/CaptainCook4D/";
+            },},{id: "projects-cola-vae",
+          title: 'CoLa-VAE',
+          description: "Variational autoencoder that uses ligand-receptor communication structure to learn latent representations and denoise single-cell and spatial transcriptomic data.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/cola-vae/";
+            },},{id: "projects-ddn",
+          title: 'DDN',
+          description: "Deep dependency networks for multi-label image and video classification, with local search and integer linear programming inference.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ddn/";
+            },},{id: "projects-itself-and-guide",
+          title: 'ITSELF and GUIDE',
+          description: "Answers arbitrary MPE queries with a neural network trained without solved examples. ITSELF refines answers at test time; GUIDE trains a student from a teacher network.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/itself/";
+            },},{id: "projects-l2c",
+          title: 'L2C',
+          description: "Neural heuristic that scores which variables to fix, and to what values, to speed up search for the most probable explanation in graphical models.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/l2c/";
+            },},{id: "projects-neupi",
+          title: 'NeuPI',
+          description: "PyTorch library for training neural solvers for MPE, constrained MPE, and marginal MAP queries, using the probabilistic model itself as the supervisory signal.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/neupi/";
+            },},{id: "projects-neural-dual-bounds",
+          title: 'Neural Dual Bounds',
+          description: "A neural network predicts dual messages that give a valid upper bound for MAP inference in one forward pass, and a warm start for join-graph linear programming (JGLP).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/neural-dual-bounds/";
+            },},{id: "projects-relink",
+          title: 'RELINK',
+          description: "Deep reinforcement learning for choosing which connections to activate under a budget so that information spreads further in closed social networks.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/relink/";
+            },},{id: "projects-sine",
+          title: 'SINE',
+          description: "Neural MPE solver that embeds the graphical model&#39;s structure and parameters, with improved methods for turning continuous outputs into discrete solutions.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/sine/";
+            },},{id: "projects-ss-cmpe",
+          title: 'SS-CMPE',
+          description: "Self-supervised training of neural networks that solve constrained MPE queries in probabilistic graphical models, without precomputed solutions.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ss-cmpe/";
+            },},{id: "projects-ssmp",
+          title: 'SSMP',
+          description: "Self-supervised neural solver for marginal MAP queries over probabilistic circuits.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ssmp/";
+            },},{id: "projects-human-in-the-loop-feedback-for-vlms",
+          title: 'Human-in-the-Loop Feedback for VLMs',
+          description: "Interactive results for a user study that compares four ways people can review and correct model predictions on videos, weighing human effort against model improvement.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/vlm-feedback/";
+            },},{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/aria-research-lab", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> <script defer src="/assets/al_email_protect/js/email-protect.js"></script> </body> </html>

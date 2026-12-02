@@ -250,8 +250,7 @@ html .post h2 > a:hover {
 
 html .post-header .desc,
 html .post-description,
-html .publications ol.bibliography li .periodical,
-html .card .card-text {
+html .publications ol.bibliography li .periodical {
   color: var(--global-text-color-light);
 }
 
@@ -475,16 +474,8 @@ html .card {
   border: 1px solid var(--global-divider-color);
 }
 
-html .card .card-title {
-  color: var(--aria-heading-color);
-}
-
 html .projects a:hover .card {
   border-color: var(--aria-accent-border);
-}
-
-html .projects a:hover .card-title {
-  color: var(--global-theme-color);
 }
 
 /* General & markdown tables (news feed table retains its borderless layout below) */
