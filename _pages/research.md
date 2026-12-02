@@ -81,6 +81,11 @@ Neural approximation treats probabilistic inference itself as a learnable mappin
 
 Neural augmentation preserves the structure of classical inference algorithms while introducing learned components that improve their computational behavior. Neural models can provide warm starts, conditioning decisions, branching and node-selection heuristics, or guidance for local search. This approach uses learning to reduce search and accelerate convergence while retaining the structure, guarantees, or certificates provided by the underlying solver when applicable.
 
+- **Learning to Bound: Monotonic, Calibrated Neural Upper Bounds for MPE Inference** ([AAAI 2027](https://arxiv.org/abs/2610.39305))
+  - Introduces **L2B**, a data-driven framework that amortizes the computation of admissible upper bounds for branch-and-bound MPE search by training a neural predictor.
+  - Guarantees progressive tightening as evidence accumulates via architectural monotonicity constraints, and enforces statistical admissibility through conformal calibration techniques.
+  - Delivers bounds 5–10&times; tighter than Mini-Bucket Elimination (MBE) computed in milliseconds, yielding measurable improvements when integrated into branch-and-bound on high-treewidth graphical models.
+
 - **Neural Dual Bounds: Valid-by-Construction JGLP Warm-Starts for MAP and Constrained MAP** ([NeurIPS 2026](https://openreview.net/forum?id=fdwZvjybdN)) <span class="award-badge"><i class="fa-solid fa-star award-icon" aria-hidden="true"></i> Spotlight (Top 1%)</span>
   - Predicts valid-by-construction dual bounds to warm-start Join Graph Linear Programming (JGLP) for MAP and constrained MAP inference in graphical models, guaranteeing bound validity architecturally while accelerating solver convergence and providing rigorous bounding certificates.
 
@@ -90,11 +95,6 @@ Neural augmentation preserves the structure of classical inference algorithms wh
   - Learns a neural conditioning policy from solver search traces that serves both as a variable-conditioning strategy before exact inference and as a branching and node-selection heuristic within branch-and-bound, substantially reducing search spaces while maintaining solution quality.
 
 {% include research-interactive-demos/l2c_conditioning_walkthrough.html %}
-
-- **Learning to Bound: Monotonic, Calibrated Neural Upper Bounds for MPE Inference** ([ArXiv](https://arxiv.org/abs/2610.39305))
-  - Introduces **L2B**, a data-driven framework that amortizes the computation of admissible upper bounds for branch-and-bound MPE search by training a neural predictor.
-  - Guarantees progressive tightening as evidence accumulates via architectural monotonicity constraints, and enforces statistical admissibility through conformal calibration techniques.
-  - Delivers bounds 5–10&times; tighter than Mini-Bucket Elimination (MBE) computed in milliseconds, yielding measurable improvements when integrated into branch-and-bound on high-treewidth graphical models.
 
 - **BEACON: Learning to Guide Local Search for MPE Inference in Probabilistic Graphical Models** ([ArXiv](https://arxiv.org/abs/2602.01475))
   - Amortizes repeated MPE inference in fixed-structure graphical models using an attention-based architecture that scores local-search moves according to estimated Hamming-distance reduction, guiding neighbor selection to improve convergence and solution quality in high-treewidth models.
