@@ -1,8 +1,15 @@
 #!/usr/bin/env bash
 
 # Usage: ./init_local_server-lab.sh [port] [livereload_port]
+# Usage (from hub repo root): ./submodules/aria-research-lab.github.io/init_local_server-lab.sh [port] [livereload_port]
 # Defaults: port=8080 (LOCAL_PORT), livereload_port=35730 (LIVERELOAD_PORT).
 # Choose any unused host port from 1 through 65535, for example: ./init_local_server-lab.sh 8082 35732.
+#
+# Stop the container (Ctrl+C in the foreground terminal, or from another terminal):
+#   From hub repo root:
+#     docker compose -f submodules/aria-research-lab.github.io/docker-compose.yml down
+#   From this submodule root:
+#     docker compose down
 
 set -euo pipefail
 
