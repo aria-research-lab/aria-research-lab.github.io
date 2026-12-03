@@ -106,4 +106,5 @@ If parent workspace documentation is available, refer to:
 - [`docs/README.md`](docs/README.md) — index of all guides. All except `PROJECT-CATALOG.md` and `RESEARCH-PAGES.md` are al-folio's own and describe the template repo; where they differ from this file, this file wins.
 - `.agents/skills/al-folio-bootstrap/SKILL.md` — new-site setup workflow.
 - `.agents/skills/al-folio-v1-migration/SKILL.md` — customized-fork migration and override drift auditing.
+- `.agents/skills/audit-lab-website/SKILL.md` — read-only audit of the whole site.
 - `.codex/skills` and `.claude/skills` are symlinks to `.agents/skills` for agent-specific discovery.

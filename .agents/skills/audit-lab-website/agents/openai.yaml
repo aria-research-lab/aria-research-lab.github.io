@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audit Lab Website"
+  short_description: "Audit the lab website without editing it"
+  default_prompt: "Use $audit-lab-website to perform a read-only audit of the ARIA Lab website."
