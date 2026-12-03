@@ -211,7 +211,7 @@ layout: default
           </div>
         {% endif %}
         {% if site.data.sponsors.prior and site.data.sponsors.prior.size > 0 %}
-          <h3 class="sponsor-group-title sponsor-group-title--prior">Prior PI Research Support (UT Dallas)</h3>
+          <h3 class="sponsor-group-title sponsor-group-title--prior">{{ site.data.sponsors.prior.first.role_label }}</h3>
           <div class="sponsors-grid">
             {% for item in site.data.sponsors.prior %}
               <div class="sponsor-card sponsor-card--prior">

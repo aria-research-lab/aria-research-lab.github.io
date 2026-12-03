@@ -4,14 +4,14 @@ project_id: neupi
 title: NeuPI
 subtitle: A Library for Neural Probabilistic Inference
 seo: { title: "NeuPI: A Library for Neural Probabilistic Inference" }
-description: PyTorch library for training neural solvers for MPE, constrained MPE, and marginal MAP queries, using the probabilistic model itself as the supervisory signal.
+description: PyTorch library for training neural solvers for MPE and marginal MAP queries, using the probabilistic model itself as the supervisory signal.
 img: assets/img/projects/neupi/nn_pipeline.png
 img_alt: NeuPI pipeline from a probabilistic model and query, through embedding, a neural network, and self-supervised training, to inference and discretization
 importance: 1
 featured: 1
 research_areas: [Neuro-Symbolic Reasoning and Probabilistic Inference]
 artifact_types: [library]
-tasks: [mpe, marginal-map, constrained-mpe]
+tasks: [mpe, marginal-map]
 publications: [arya2024_nn_mpe_nips, arya_2024_networkapproximatorsa, pmlr-v258-arya25a, arya_2024_solveconstraineda]
 frameworks: [PyTorch, Python]
 search_terms:
@@ -54,7 +54,7 @@ citation_note: Please also cite the papers for the methods you use.
 NeuPI is a PyTorch-based library for solving inference tasks in Probabilistic Models (PMs) using neural network solvers.
 It provides a modular, self-supervised framework where the probabilistic model itself supplies the supervisory signal, eliminating the need for labeled training data.
 
-NeuPI trains neural solvers to answer queries such as Most Probable Explanation (MPE), Constrained MPE, and Marginal MAP by directly maximizing the log-likelihood of the solutions they propose.
+NeuPI trains neural solvers to answer queries such as Most Probable Explanation (MPE) and Marginal MAP by directly maximizing the log-likelihood of the solutions they propose.
 
 ## Key Features
 
