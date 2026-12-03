@@ -1,0 +1,763 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <link rel="stylesheet" href="/assets/css/local-overrides.css?v=df881ac63986054689e1bd392090e74b"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Deep dependency network inference | ARIA Research Lab at NJIT </title> <meta name="author" content="ARIA Research Lab"> <meta name="description" content="Interactive demo from the ARIA Research Lab: Shows how joint inference recovers a label that the classifier missed, with the paper's results."> <meta name="keywords" content="ARIA Research Lab, ARIA Lab, Dr. Shivvrat Arya, Shivvrat Arya, NJIT, New Jersey Institute of Technology, Ying Wu College of Computing, NJIT Computer Science, artificial intelligence research lab, machine learning research lab, neurosymbolic AI, probabilistic reasoning, neural combinatorial optimization, graph optimization, trustworthy AI, explainable AI, human-AI interaction, PhD positions AI, AI research opportunities NJIT "> <meta property="og:site_name" content="ARIA Research Lab at NJIT"> <meta property="og:type" content="website"> <meta property="og:title" content="Deep dependency network inference | ARIA Research Lab at NJIT"> <meta property="og:url" content="https://aria-research-lab.github.io/research/demos/ddn/"> <meta property="og:description" content="Interactive demo from the ARIA Research Lab: Shows how joint inference recovers a label that the classifier missed, with the paper's results."> <meta property="og:image" content="https://aria-research-lab.github.io/assets/img/aria-symbol-og.png"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Deep dependency network inference"> <meta name="twitter:description" content="Interactive demo from the ARIA Research Lab: Shows how joint inference recovers a label that the classifier missed, with the paper's results."> <meta name="twitter:image" content="https://aria-research-lab.github.io/assets/img/aria-symbol-og.png"> <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollegeOrUniversity",
+          "@id": "https://www.njit.edu/#organization",
+          "name": "New Jersey Institute of Technology",
+          "alternateName": "NJIT",
+          "url": "https://www.njit.edu/"
+        },
+        {
+          "@type": "ResearchOrganization",
+          "@id": "https://aria-research-lab.github.io/#organization",
+          "name": "ARIA Research Lab",
+          "alternateName": "Algorithms and Architectures for Reasoning and Intelligent Automation Lab",
+          "url": "https://aria-research-lab.github.io/",
+          "description": "ARIA Research Lab at the New Jersey Institute of Technology (NJIT), directed by Dr. Shivvrat Arya, studies trustworthy, structured, and efficient artificial intelligence, including neurosymbolic AI, probabilistic reasoning, neural combinatorial optimization, computer vision, video understanding, and human-AI interaction.",
+          
+            "sameAs": ["https://github.com/aria-research-lab"],
+          
+          "parentOrganization": {
+            "@id": "https://www.njit.edu/#organization"
+          },
+          "department": "Department of Computer Science, Ying Wu College of Computing",
+          "founder": {
+            "@type": "Person",
+            "name": "Dr. Shivvrat Arya"
+          },
+          "keywords": "ARIA Research Lab, ARIA Lab, Dr. Shivvrat Arya, Shivvrat Arya, NJIT, New Jersey Institute of Technology, Ying Wu College of Computing, NJIT Computer Science, artificial intelligence research lab, machine learning research lab, neurosymbolic AI, probabilistic reasoning, neural combinatorial optimization, graph optimization, trustworthy AI, explainable AI, human-AI interaction, PhD positions AI, AI research opportunities NJIT"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://aria-research-lab.github.io/research/demos/ddn/#webpage",
+          "url": "https://aria-research-lab.github.io/research/demos/ddn/",
+          "name": "Deep dependency network inference",
+          "headline": "Deep dependency network inference",
+          "description": "Interactive demo from the ARIA Research Lab: Shows how joint inference recovers a label that the classifier missed, with the paper's results.",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://aria-research-lab.github.io/#website",
+            "name": "ARIA Research Lab at NJIT",
+            "url": "https://aria-research-lab.github.io/",
+            "publisher": {
+              "@id": "https://aria-research-lab.github.io/#organization"
+            }
+          },
+          "author": {
+            "@id": "https://aria-research-lab.github.io/#organization"
+          }
+        }
+      ]
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link rel="stylesheet" href="/assets/css/bootstrap-compat.css?v=aa8aa1241f76708eaa8c8fad88fe7955"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/favicon.ico?v=5015ac1a61abb74011ef48dc05f74682"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://aria-research-lab.github.io/research/demos/ddn/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> <link rel="stylesheet" href="/assets/al_email_protect/css/email-protect.css"> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <img src="/assets/img/aria-symbol.svg" alt="ARIA Research Lab" style="height: 1.6rem; width: auto; margin-right: 0.5rem; vertical-align: text-bottom;"> ARIA Research Lab at NJIT </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item nav-item-home "> <a class="nav-link" href="/" style="white-space: nowrap; min-width: max-content;">ARIA Lab </a> </li> <li class="nav-item active"> <a class="nav-link" href="/research/">research <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">research opportunities </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/hiring/">Research Opportunities</a> <a class="dropdown-item " href="/hiring/undergraduate-ms-research">Undergraduate and M.S. Research</a> <a class="dropdown-item " href="/hiring/neurosymbolic-ai">Project: Neurosymbolic AI</a> <a class="dropdown-item " href="/hiring/neural-optimization">Project: Neural Combinatorial and Constrained Optimization</a> <a class="dropdown-item " href="/hiring/drl-graph-optimization">Project: Deep Reinforcement Learning for Combinatorial Optimization on Graphs</a> <a class="dropdown-item " href="/hiring/applications">Project: Research Applications of Neurosymbolic Methods</a> </div> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/talks/">talks </a> </li> <li class="nav-item "> <a class="nav-link" href="/people/">people </a> </li> <li class="nav-item "> <a class="nav-link" href="/news/">news </a> </li> <li class="nav-item"> <a class="nav-link" href="https://shivvrat.github.io/" target="_blank" rel="noopener noreferrer" style="white-space: nowrap;"> PI <i class="fa-solid fa-arrow-up-right-from-square fa-xs" aria-hidden="true"></i> </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <link rel="stylesheet" href="/assets/css/research.css?v=669aa53ac4a9b3b919b85da1d2a99b2f"> <div class="post rs-page rs-demo-page"> <nav class="rs-breadcrumb" aria-label="Breadcrumb"> <a href="/research/">Research</a> <span aria-hidden="true">/</span> <a href="/research/neurosymbolic-inference/#ddn-details-wrapper">Neuro-symbolic inference</a> <span aria-hidden="true">/</span> <span aria-current="page">Interactive demo</span> </nav> <h1 class="post-title">Deep dependency network inference</h1> <p class="rs-lede">Shows how joint inference recovers a label that the classifier missed, with the paper's results.</p> <p class="rs-demo-evidence"> Paper example and published results (AISTATS 2024, Tables 1 and 2). Papers: <a href="https://proceedings.mlr.press/v238/arya24a.html" rel="external nofollow noopener" target="_blank">DDN</a>. </p> <div class="rs-demo-host" data-demo> <details class="interactive-demo-wrapper" id="ddn-details-wrapper" markdown="0"> <summary class="interactive-demo-summary"> <span class="interactive-demo-summary-title"> <span class="interactive-demo-summary-badge">Interactive Demo</span> <span>Structured MPE Inference vs. Neural Baselines (DDN-ILP)</span> </span> <span class="interactive-demo-summary-chevron">▸</span> </summary> <div class="interactive-demo-card" id="demo-ddn-card"> <div class="demo-card-header"> <div class="demo-title-group"> <h4>Deep Dependency Networks &amp; Structured MPE Inference (DDN-ILP)</h4> <p> Interactive demonstration showing how structured dependency reasoning recovers missed labels, followed by empirical benchmark results from AISTATS 2024 (Tables 1 &amp; 2). </p> </div> <div class="demo-badges"> <span class="demo-badge demo-badge-venue">AISTATS 2024</span> <span class="demo-badge demo-badge-sim">Structured Inference</span> </div> </div> <div class="demo-workload-box" style="margin-top: 0.5rem; margin-bottom: 1.25rem"> <div class="workload-header" style="flex-wrap: wrap; gap: 0.6rem; align-items: center"> <div> <h5 style="margin-bottom: 0.2rem">Inference Mechanism: Neural vs. Neurosymbolic</h5> <span class="badge badge-info" style="font-size: 0.72rem; font-weight: normal"> Paper Figure 1 Example </span> </div> <div class="workload-controls" role="group" aria-label="Inference mode toggle"> <button type="button" class="workload-btn ddn-mech-btn active" id="btn-ddn-indep" data-mode="indep">Neural Network Only</button> <button type="button" class="workload-btn ddn-mech-btn" id="btn-ddn-struct" data-mode="struct"> Structured DDN-ILP (Neurosymbolic reasoning) </button> </div> </div> <p style="font-size: 0.83rem; color: var(--global-text-color-light, #6b7280); margin: 0.4rem 0 0.75rem; line-height: 1.45"> <strong>Visual Context (Figure 1):</strong> Pitcher throwing on the mound. The sports ball is small, fast-moving, or occluded. For the neural baseline, each label is selected independently using a threshold of τ = 0.50. </p> <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: stretch; margin-bottom: 0.85rem"> <div style=" flex: 0 0 170px; min-width: 150px; max-width: 200px; display: flex; flex-direction: column; background: var(--global-card-bg-color, #ffffff); border: 1px solid var(--global-divider-color, rgba(0, 0, 0, 0.1)); border-radius: 8px; padding: 0.65rem; text-align: center; "> <div style=" font-size: 0.74rem; font-weight: 700; color: var(--global-text-color-light, #6b7280); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.35rem; "> Input Image </div> <div style=" position: relative; border-radius: 6px; overflow: hidden; border: 1px solid var(--global-divider-color, rgba(0, 0, 0, 0.12)); margin-bottom: 0.4rem; flex: 1; display: flex; align-items: center; justify-content: center; background: #000; "> <img src="/assets/img/publication_preview/baseball_pitcher.jpg" alt="Input Image: Baseball pitcher throwing on the mound" style="width: 100%; height: 100%; max-height: 180px; object-fit: cover; display: block"> <span style=" position: absolute; bottom: 4px; right: 5px; background: rgba(0, 0, 0, 0.72); color: #ffffff; padding: 1px 5px; border-radius: 3px; font-size: 0.68rem; font-weight: 600; "> Figure 1 </span> </div> <div style="font-size: 0.74rem; color: var(--global-text-color-light, #6b7280); line-height: 1.35"> Concealed/fast-moving sports ball during pitch motion </div> </div> <div style=" flex: 1 1 340px; min-width: 280px; background: var(--global-card-bg-color, #ffffff); border: 1px solid var(--global-divider-color, rgba(0, 0, 0, 0.1)); border-radius: 8px; padding: 0.75rem 0.5rem; display: flex; align-items: center; justify-content: center; "> <svg viewbox="0 0 620 180" id="ddn-mech-svg" preserveaspectratio="xMidYMid meet" style="width: 100%; height: auto; max-height: 200px; display: block" aria-label="Label dependency and inference diagram"> <defs> <filter id="ddn-glow-green" x="-20%" y="-20%" width="140%" height="140%"> <fegaussianblur stddeviation="3" result="blur"></fegaussianblur> <fecomposite in="SourceGraphic" in2="blur" operator="over"></fecomposite> </filter> </defs> <g id="ddn-features-layer"> <line x1="120" y1="18" x2="120" y2="60" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="3 3"></line> <line x1="310" y1="18" x2="310" y2="60" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="3 3"></line> <line x1="500" y1="18" x2="500" y2="60" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="3 3"></line> <text x="120" y="14" text-anchor="middle" font-size="10.5" fill="#64748b" font-weight="600">Feature e₁</text> <text x="310" y="14" text-anchor="middle" font-size="10.5" fill="#64748b" font-weight="600">Feature e₂</text> <text x="500" y="14" text-anchor="middle" font-size="10.5" fill="#64748b" font-weight="600">Feature e₃</text> </g> <g id="ddn-edges-layer"> <path id="ddn-edge-p-g" d="M 160 85 L 270 85" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 3"></path> <path id="ddn-edge-g-b" d="M 350 85 L 460 85" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 3"></path> <path id="ddn-edge-p-b" d="M 120 115 Q 310 165 500 115" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 3"></path> <text id="ddn-edge-lbl-top" x="310" y="75" text-anchor="middle" font-size="9.5" fill="#94a3b8">No label dependencies modeled</text> <text id="ddn-edge-lbl-bot" x="310" y="156" text-anchor="middle" font-size="9" fill="#94a3b8">Independent neural decisions</text> </g> <g id="ddn-node-person" transform="translate(120, 85)"> <circle id="ddn-circle-person" r="30" fill="#ecfdf5" stroke="#10b981" stroke-width="2.4"></circle> <text text-anchor="middle" y="-4" font-size="11" font-weight="700" fill="#065f46">person</text> <text id="ddn-score-person" text-anchor="middle" y="12" font-size="9.5" font-weight="600" fill="#047857">0.99</text> <rect x="-35" y="36" width="70" height="18" rx="4" fill="#d1fae5" stroke="#10b981" stroke-width="0.8"></rect> <text id="ddn-badge-person" x="0" y="49" text-anchor="middle" font-size="9" font-weight="700" fill="#065f46">Predicted</text> </g> <g id="ddn-node-glove" transform="translate(310, 85)"> <circle id="ddn-circle-glove" r="30" fill="#ecfdf5" stroke="#10b981" stroke-width="2.4"></circle> <text text-anchor="middle" y="-8" font-size="10.5" font-weight="700" fill="#065f46">baseball</text> <text text-anchor="middle" y="4" font-size="10.5" font-weight="700" fill="#065f46">glove</text> <text id="ddn-score-glove" text-anchor="middle" y="18" font-size="9.5" font-weight="600" fill="#047857">0.99</text> <rect x="-35" y="36" width="70" height="18" rx="4" fill="#d1fae5" stroke="#10b981" stroke-width="0.8"></rect> <text id="ddn-badge-glove" x="0" y="49" text-anchor="middle" font-size="9" font-weight="700" fill="#065f46">Predicted</text> </g> <g id="ddn-node-ball" transform="translate(500, 85)"> <circle id="ddn-halo-ball" r="38" fill="none" stroke="transparent" stroke-width="3"></circle> <circle id="ddn-circle-ball" r="30" fill="#fef2f2" stroke="#ef4444" stroke-width="2.2"></circle> <text text-anchor="middle" y="-8" font-size="10.5" font-weight="700" id="ddn-txt1-ball" fill="#991b1b">sports</text> <text text-anchor="middle" y="4" font-size="10.5" font-weight="700" id="ddn-txt2-ball" fill="#991b1b">ball</text> <text id="ddn-score-ball" text-anchor="middle" y="18" font-size="9.5" font-weight="600" fill="#dc2626">0.24</text> <rect id="ddn-badgerect-ball" x="-44" y="36" width="88" height="18" rx="4" fill="#fee2e2" stroke="#ef4444" stroke-width="0.8"></rect> <text id="ddn-badge-ball" x="0" y="49" text-anchor="middle" font-size="9" font-weight="700" fill="#991b1b">Missed (&lt; 0.5)</text> </g> </svg> </div> </div> <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.65rem; margin-bottom: 0.75rem"> <div style=" background: var(--global-card-bg-color, #ffffff); border: 1px solid var(--global-divider-color, rgba(0, 0, 0, 0.1)); border-radius: 8px; padding: 0.6rem 0.75rem; "> <div style="font-size: 0.74rem; color: var(--global-text-color-light, #6b7280)">Label 1</div> <div style="font-size: 0.95rem; font-weight: 700; color: var(--global-text-color, #111827)">person</div> <div style="font-size: 0.8rem; margin: 0.2rem 0">Neural score: <strong>0.99</strong> (≥ 0.50)</div> <div id="card-status-person" style="font-size: 0.78rem; font-weight: 600; color: var(--aria-status-success)"> <i class="fa-solid fa-check"></i> Predicted (Active) </div> </div> <div style=" background: var(--global-card-bg-color, #ffffff); border: 1px solid var(--global-divider-color, rgba(0, 0, 0, 0.1)); border-radius: 8px; padding: 0.6rem 0.75rem; "> <div style="font-size: 0.74rem; color: var(--global-text-color-light, #6b7280)">Label 2</div> <div style="font-size: 0.95rem; font-weight: 700; color: var(--global-text-color, #111827)">baseball glove</div> <div style="font-size: 0.8rem; margin: 0.2rem 0">Neural score: <strong>0.99</strong> (≥ 0.50)</div> <div id="card-status-glove" style="font-size: 0.78rem; font-weight: 600; color: var(--aria-status-success)"> <i class="fa-solid fa-check"></i> Predicted (Active) </div> </div> <div id="card-ball-box" style=" background: var(--global-card-bg-color, #ffffff); border: 1px solid var(--global-divider-color, rgba(0, 0, 0, 0.1)); border-radius: 8px; padding: 0.6rem 0.75rem; transition: border-color 0.25s ease, background 0.25s ease; "> <div style="font-size: 0.74rem; color: var(--global-text-color-light, #6b7280)">Label 3 (Concealed/Small)</div> <div style="font-size: 0.95rem; font-weight: 700; color: var(--global-text-color, #111827)">sports ball</div> <div style="font-size: 0.8rem; margin: 0.2rem 0">Neural score: <strong>0.24</strong> (&lt; 0.50)</div> <div id="card-status-ball" style="font-size: 0.78rem; font-weight: 600; color: var(--aria-status-error)"> <i class="fa-solid fa-xmark"></i> Missed by baseline </div> </div> </div> <div id="ddn-mech-explanation" class="demo-video-caption" style=" margin: 0; padding: 0.75rem 0.9rem; border-radius: 6px; background: rgba(0, 0, 0, 0.03); border-left: 3px solid #94a3b8; font-size: 0.84rem; line-height: 1.5; "> <strong>Independent Neural Baseline:</strong> For the neural baseline, each label is selected independently using a threshold of τ = 0.50 on individual neural outputs. Because the sports ball is partially occluded in the pitching motion, its neural score (0.24) falls below the threshold. Independent baseline prediction cannot use learned dependencies among labels to recover it. </div> </div> <div class="demo-metrics-grid"> <div class="demo-metric-card highlight-green"> <div class="metric-name"> <span>Subset Accuracy (SA) Gains</span> <span class="badge badge-success" style="font-size: 0.72rem">Tables 1 &amp; 2</span> </div> <div class="metric-speedup speedup-ssmp" id="metric-ddn-gain">+23 percentage points SA</div> <div class="metric-stats"> <strong>Wetlab Actions:</strong> 0.35 → 0.65 (+30 percentage points)<br> <strong>TACoS Cooking:</strong> 0.40 → 0.63 (+23 percentage points)<br> <strong>PASCAL-VOC:</strong> 0.71 → 0.89 (+18 percentage points) </div> </div> <div class="demo-metric-card highlight-blue"> <div class="metric-name"> <span>DDN-ILP Formulation</span> <span class="badge badge-info" style="font-size: 0.72rem">Our Method</span> </div> <div class="metric-speedup speedup-itself" style="font-size: 1.15rem; font-weight: 700; margin: 0.35rem 0">Structured MPE via ILP</div> <div class="metric-stats"> <strong>Inference Task:</strong> Most Probable Explanation (MPE)<br> <strong>Solver:</strong> Integer Linear Programming (ILP)<br> <strong>Approximation:</strong> Piecewise-linear approximation of nonlinear DDN terms </div> </div> <div class="demo-metric-card highlight-gray"> <div class="metric-name"> <span>Jaccard Index &amp; Error</span> <span class="badge badge-secondary" style="font-size: 0.72rem">Hamming Loss</span> </div> <div class="metric-speedup speedup-baseline">Up to 0.95 JI</div> <div class="metric-stats"> <strong>PASCAL-VOC:</strong> 0.95 JI (0.006 Hamming loss)<br> <strong>TACoS Actions:</strong> 0.72 JI (0.040 Hamming loss)<br> <strong>MS-COCO:</strong> 0.83 JI (0.88 F1 score) </div> </div> </div> <div class="demo-workload-box"> <div class="workload-header"> <h5>Select Evaluated Benchmark Dataset (Tables 1 &amp; 2, AISTATS 2024):</h5> <div class="workload-controls"> <button type="button" class="workload-btn ddn-btn active" data-dataset="tacos">TACoS (Cooking Actions)</button> <button type="button" class="workload-btn ddn-btn" data-dataset="wetlab">Wetlab (Bio Protocols)</button> <button type="button" class="workload-btn ddn-btn" data-dataset="pascal">PASCAL-VOC (Images)</button> <button type="button" class="workload-btn ddn-btn" data-dataset="coco">MS-COCO (80 Classes)</button> <button type="button" class="workload-btn ddn-btn" data-dataset="charades">Charades (157 Actions)</button> </div> </div> <div class="demo-progress-group" id="ddn-progress-group"> <div class="demo-progress-row" id="ddn-row-1"> <div class="demo-progress-meta"> <span class="demo-progress-name" id="ddn-row1-label">DDN-ILP (Ours, Structured MPE via ILP)</span> <span class="demo-progress-val speedup-ssmp" id="ddn-row1-val">63.0% Subset Accuracy (0.72 JI, 0.040 HL)</span> </div> <div class="demo-progress-track"> <div class="demo-progress-fill fill-green" id="ddn-row1-bar" style="width: 63%"></div> </div> </div> <div class="demo-progress-row" id="ddn-row-2"> <div class="demo-progress-meta"> <span class="demo-progress-name" id="ddn-row2-label">DDN-Greedy (Ours, Greedy Local Search)</span> <span class="demo-progress-val speedup-itself" id="ddn-row2-val">56.0% Subset Accuracy (0.69 JI, 0.040 HL)</span> </div> <div class="demo-progress-track"> <div class="demo-progress-fill fill-blue" id="ddn-row2-bar" style="width: 56%"></div> </div> </div> <div class="demo-progress-row" id="ddn-row-3"> <div class="demo-progress-meta"> <span class="demo-progress-name" id="ddn-row3-label">DRF-ILP (Discriminative Random Field)</span> <span class="demo-progress-val speedup-baseline" id="ddn-row3-val">51.0% Subset Accuracy (0.65 JI, 0.030 HL)</span> </div> <div class="demo-progress-track"> <div class="demo-progress-fill fill-gray" id="ddn-row3-bar" style="width: 51%"></div> </div> </div> <div class="demo-progress-row" id="ddn-row-4"> <div class="demo-progress-meta"> <span class="demo-progress-name" id="ddn-row4-label">InceptionV3 Feature Extractor Baseline</span> <span class="demo-progress-val" style="color: var(--global-text-color-light, #6b7280)" id="ddn-row4-val">40.0% Subset Accuracy (0.61 JI, 0.082 HL)</span> </div> <div class="demo-progress-track"> <div class="demo-progress-fill" id="ddn-row4-bar" style="background: #9ca3af; width: 40%"></div> </div> </div> </div> <p class="demo-video-caption" id="ddn-takeaway" style="margin-top: 0.85rem; margin-bottom: 0"> <strong>Paper Finding (TACoS Cooking Actions, Table 1):</strong> DDN-ILP achieves a <strong>+23 percentage point increase in Subset Accuracy</strong> (from 0.40 to 0.63) over the InceptionV3 baseline and reduces Hamming error by more than half (0.082 → 0.040). Joint MPE inference reasons over learned dependencies among concurrent actions rather than making label decisions independently. </p> </div> </div> </details> <script>
+  (function () {
+    function initDdnDemo() {
+      /* ==========================================================================
+         1. Mechanism: Independent vs. Structured Predictions
+         ========================================================================== */
+      var btnIndep = document.getElementById("btn-ddn-indep");
+      var btnStruct = document.getElementById("btn-ddn-struct");
+      var edgeTop = document.getElementById("ddn-edge-p-g");
+      var edgeMid = document.getElementById("ddn-edge-g-b");
+      var edgeBot = document.getElementById("ddn-edge-p-b");
+      var edgeLblTop = document.getElementById("ddn-edge-lbl-top");
+      var edgeLblBot = document.getElementById("ddn-edge-lbl-bot");
+      var circleBall = document.getElementById("ddn-circle-ball");
+      var haloBall = document.getElementById("ddn-halo-ball");
+      var txt1Ball = document.getElementById("ddn-txt1-ball");
+      var txt2Ball = document.getElementById("ddn-txt2-ball");
+      var scoreBall = document.getElementById("ddn-score-ball");
+      var badgeRectBall = document.getElementById("ddn-badgerect-ball");
+      var badgeBall = document.getElementById("ddn-badge-ball");
+      var cardBallBox = document.getElementById("card-ball-box");
+      var cardStatusBall = document.getElementById("card-status-ball");
+      var explanationEl = document.getElementById("ddn-mech-explanation");
+      var detailsWrapper = document.getElementById("ddn-details-wrapper");
+
+      function setMechanismMode(mode) {
+        var isStruct = mode === "struct";
+
+        if (btnIndep) btnIndep.classList.toggle("active", !isStruct);
+        if (btnStruct) btnStruct.classList.toggle("active", isStruct);
+
+        if (isStruct) {
+          // Structured DDN-ILP active state
+          if (edgeTop) {
+            edgeTop.setAttribute("stroke", "#10b981");
+            edgeTop.setAttribute("stroke-width", "2.8");
+            edgeTop.removeAttribute("stroke-dasharray");
+          }
+          if (edgeMid) {
+            edgeMid.setAttribute("stroke", "#10b981");
+            edgeMid.setAttribute("stroke-width", "2.8");
+            edgeMid.removeAttribute("stroke-dasharray");
+          }
+          if (edgeBot) {
+            edgeBot.setAttribute("stroke", "#10b981");
+            edgeBot.setAttribute("stroke-width", "2.8");
+            edgeBot.removeAttribute("stroke-dasharray");
+          }
+          if (edgeLblTop) {
+            edgeLblTop.textContent = "Learned Label Dependencies Active (DDN)";
+            edgeLblTop.setAttribute("fill", "#059669");
+          }
+          if (edgeLblBot) {
+            edgeLblBot.textContent = "Joint MPE inference over the label configuration";
+            edgeLblBot.setAttribute("fill", "#059669");
+          }
+
+          // Sports ball recovered state
+          if (circleBall) {
+            circleBall.setAttribute("fill", "#ecfdf5");
+            circleBall.setAttribute("stroke", "#059669");
+            circleBall.setAttribute("stroke-width", "3");
+          }
+          if (haloBall) {
+            haloBall.setAttribute("stroke", "#10b981");
+            haloBall.setAttribute("stroke-dasharray", "4 3");
+            haloBall.setAttribute("filter", "url(#ddn-glow-green)");
+          }
+          if (txt1Ball) txt1Ball.setAttribute("fill", "#065f46");
+          if (txt2Ball) txt2Ball.setAttribute("fill", "#065f46");
+          if (scoreBall) {
+            scoreBall.textContent = "0.24";
+            scoreBall.setAttribute("fill", "#047857");
+          }
+          if (badgeRectBall) {
+            badgeRectBall.setAttribute("fill", "#d1fae5");
+            badgeRectBall.setAttribute("stroke", "#10b981");
+            badgeRectBall.setAttribute("x", "-52");
+            badgeRectBall.setAttribute("width", "104");
+          }
+          if (badgeBall) {
+            badgeBall.textContent = "Recovered by ILP";
+            badgeBall.setAttribute("fill", "#065f46");
+          }
+
+          if (cardBallBox) {
+            cardBallBox.style.borderColor = "#10b981";
+            cardBallBox.style.background = "rgba(16, 185, 129, 0.07)";
+          }
+          if (cardStatusBall) {
+            cardStatusBall.innerHTML = '<i class="fa-solid fa-check"></i> <strong>Recovered by DDN-ILP</strong>';
+            cardStatusBall.style.color = "var(--aria-status-success)";
+          }
+
+          if (explanationEl) {
+            explanationEl.style.borderLeftColor = "#10b981";
+            explanationEl.innerHTML =
+              "<strong>Structured MPE Inference via ILP:</strong> The Deep Dependency Network models learned dependencies among labels. " +
+              "DDN-ILP jointly searches over the label configuration using an ILP derived from a piecewise-linear approximation of the DDN MPE objective. " +
+              "In the Figure 1 example, the neural model assigns <em>sports ball</em> a low score of 0.24, while structured inference recovers the label by reasoning jointly over learned label dependencies.";
+          }
+        } else {
+          // Independent predictions baseline state
+          if (edgeTop) {
+            edgeTop.setAttribute("stroke", "#cbd5e1");
+            edgeTop.setAttribute("stroke-width", "2");
+            edgeTop.setAttribute("stroke-dasharray", "4 3");
+          }
+          if (edgeMid) {
+            edgeMid.setAttribute("stroke", "#cbd5e1");
+            edgeMid.setAttribute("stroke-width", "2");
+            edgeMid.setAttribute("stroke-dasharray", "4 3");
+          }
+          if (edgeBot) {
+            edgeBot.setAttribute("stroke", "#cbd5e1");
+            edgeBot.setAttribute("stroke-width", "2");
+            edgeBot.setAttribute("stroke-dasharray", "4 3");
+          }
+          if (edgeLblTop) {
+            edgeLblTop.textContent = "No label dependencies modeled";
+            edgeLblTop.setAttribute("fill", "#94a3b8");
+          }
+          if (edgeLblBot) {
+            edgeLblBot.textContent = "Independent neural decisions";
+            edgeLblBot.setAttribute("fill", "#94a3b8");
+          }
+
+          // Sports ball missed state
+          if (circleBall) {
+            circleBall.setAttribute("fill", "#fef2f2");
+            circleBall.setAttribute("stroke", "#ef4444");
+            circleBall.setAttribute("stroke-width", "2.2");
+          }
+          if (haloBall) {
+            haloBall.setAttribute("stroke", "transparent");
+            haloBall.removeAttribute("filter");
+          }
+          if (txt1Ball) txt1Ball.setAttribute("fill", "#991b1b");
+          if (txt2Ball) txt2Ball.setAttribute("fill", "#991b1b");
+          if (scoreBall) {
+            scoreBall.textContent = "0.24";
+            scoreBall.setAttribute("fill", "#dc2626");
+          }
+          if (badgeRectBall) {
+            badgeRectBall.setAttribute("fill", "#fee2e2");
+            badgeRectBall.setAttribute("stroke", "#ef4444");
+            badgeRectBall.setAttribute("x", "-44");
+            badgeRectBall.setAttribute("width", "88");
+          }
+          if (badgeBall) {
+            badgeBall.textContent = "Missed (< 0.5)";
+            badgeBall.setAttribute("fill", "#991b1b");
+          }
+
+          if (cardBallBox) {
+            cardBallBox.style.borderColor = "var(--global-divider-color, rgba(0,0,0,0.1))";
+            cardBallBox.style.background = "var(--global-card-bg-color, #ffffff)";
+          }
+          if (cardStatusBall) {
+            cardStatusBall.innerHTML = '<i class="fa-solid fa-xmark"></i> Missed by baseline (&lt; 0.50)';
+            cardStatusBall.style.color = "var(--aria-status-error)";
+          }
+
+          if (explanationEl) {
+            explanationEl.style.borderLeftColor = "#94a3b8";
+            explanationEl.innerHTML =
+              "<strong>Independent Neural Baseline:</strong> For the neural baseline, each label is selected independently using a threshold of &tau; = 0.50 on individual neural outputs. " +
+              "Because the sports ball is partially occluded in the pitching motion, its neural score (0.24) falls below the threshold. " +
+              "Independent baseline prediction cannot use learned dependencies among labels to recover it.";
+          }
+        }
+      }
+
+      if (btnIndep) {
+        btnIndep.addEventListener("click", function () {
+          setMechanismMode("indep");
+        });
+      }
+      if (btnStruct) {
+        btnStruct.addEventListener("click", function () {
+          setMechanismMode("struct");
+        });
+      }
+
+      // Explicitly initialize mechanism in default independent mode
+      setMechanismMode("indep");
+
+      // Reset mechanism to default independent mode on close/reopen
+      if (detailsWrapper) {
+        detailsWrapper.addEventListener("toggle", function () {
+          if (!detailsWrapper.open) {
+            setMechanismMode("indep");
+          }
+        });
+      }
+
+      /* ==========================================================================
+         2. Empirical Benchmark Explorer (Tables 1 & 2, AISTATS 2024)
+         ========================================================================== */
+      var buttons = document.querySelectorAll(".ddn-btn");
+      var row1 = document.getElementById("ddn-row-1");
+      var row2 = document.getElementById("ddn-row-2");
+      var row3 = document.getElementById("ddn-row-3");
+      var row4 = document.getElementById("ddn-row-4");
+      var row1Label = document.getElementById("ddn-row1-label");
+      var row1Val = document.getElementById("ddn-row1-val");
+      var row1Bar = document.getElementById("ddn-row1-bar");
+      var row2Label = document.getElementById("ddn-row2-label");
+      var row2Val = document.getElementById("ddn-row2-val");
+      var row2Bar = document.getElementById("ddn-row2-bar");
+      var row3Label = document.getElementById("ddn-row3-label");
+      var row3Val = document.getElementById("ddn-row3-val");
+      var row3Bar = document.getElementById("ddn-row3-bar");
+      var row4Label = document.getElementById("ddn-row4-label");
+      var row4Val = document.getElementById("ddn-row4-val");
+      var row4Bar = document.getElementById("ddn-row4-bar");
+      var metricGain = document.getElementById("metric-ddn-gain");
+      var takeaway = document.getElementById("ddn-takeaway");
+
+      if (!buttons.length || !row1 || !row2 || !row3 || !row4) return;
+
+      var datasetData = {
+        tacos: {
+          gain: "+23 percentage points SA",
+          takeaway:
+            "<strong>Paper Finding (TACoS Cooking Actions, Table 1):</strong> DDN-ILP achieves a <strong>+23 percentage point increase in Subset Accuracy</strong> (from 0.40 to 0.63) over the InceptionV3 baseline and reduces Hamming error by more than half (0.082 &rarr; 0.040). Joint MPE inference reasons over learned dependencies among concurrent actions rather than making label decisions independently.",
+          rows: [
+            {
+              show: true,
+              label: "DDN-ILP (Ours, Structured MPE via ILP)",
+              val: "63.0% Subset Accuracy (0.72 JI, 0.040 HL)",
+              pct: 63.0,
+              cls: "fill-green",
+              style: "",
+            },
+            {
+              show: true,
+              label: "DDN-Greedy (Ours, Greedy Local Search)",
+              val: "56.0% Subset Accuracy (0.69 JI, 0.040 HL)",
+              pct: 56.0,
+              cls: "fill-blue",
+              style: "",
+            },
+            {
+              show: true,
+              label: "DRF-ILP (Discriminative Random Field)",
+              val: "51.0% Subset Accuracy (0.65 JI, 0.030 HL)",
+              pct: 51.0,
+              cls: "fill-gray",
+              style: "",
+            },
+            {
+              show: true,
+              label: "InceptionV3 Feature Extractor Baseline",
+              val: "40.0% Subset Accuracy (0.61 JI, 0.082 HL)",
+              pct: 40.0,
+              cls: "",
+              style: "background: #9ca3af;",
+            },
+          ],
+        },
+        wetlab: {
+          gain: "+30 percentage points SA",
+          takeaway:
+            "<strong>Paper Finding (Wetlab Protocol Actions, Table 1):</strong> DDN-ILP delivers a <strong>+30 percentage point gain in Subset Accuracy</strong> (from 0.35 to 0.65) and improves Jaccard Index from 0.64 to 0.76. In multi-step biology experiments, joint MPE inference allows predictions to account for learned dependencies among actions in multi-step procedures.",
+          rows: [
+            {
+              show: true,
+              label: "DDN-ILP (Ours, Structured MPE via ILP)",
+              val: "65.0% Subset Accuracy (0.76 JI, 0.014 HL)",
+              pct: 65.0,
+              cls: "fill-green",
+              style: "",
+            },
+            {
+              show: true,
+              label: "DRF-ILP (Discriminative Random Field)",
+              val: "60.0% Subset Accuracy (0.73 JI, 0.014 HL)",
+              pct: 60.0,
+              cls: "fill-gray",
+              style: "",
+            },
+            {
+              show: true,
+              label: "DDN-Greedy (Ours, Greedy Local Search)",
+              val: "55.0% Subset Accuracy (0.68 JI, 0.014 HL)",
+              pct: 55.0,
+              cls: "fill-blue",
+              style: "",
+            },
+            {
+              show: true,
+              label: "InceptionV3 Feature Extractor Baseline",
+              val: "35.0% Subset Accuracy (0.64 JI, 0.017 HL)",
+              pct: 35.0,
+              cls: "",
+              style: "background: #9ca3af;",
+            },
+          ],
+        },
+        pascal: {
+          gain: "+18 percentage points SA",
+          takeaway:
+            "<strong>Paper Finding (PASCAL-VOC Image Classification, Table 2):</strong> DDN-ILP achieves an <strong>+18 percentage point improvement in Subset Accuracy</strong> (from 0.71 to 0.89), reaches <strong>0.95 Jaccard Index</strong>, and slashes Hamming loss from 0.015 down to 0.006 compared to the MSRN baseline.",
+          rows: [
+            {
+              show: true,
+              label: "DDN-ILP (Ours, Structured MPE via ILP)",
+              val: "89.0% Subset Accuracy (0.95 JI, 0.006 HL)",
+              pct: 89.0,
+              cls: "fill-green",
+              style: "",
+            },
+            {
+              show: true,
+              label: "DDN-Greedy (Ours, Greedy Local Search)",
+              val: "86.0% Subset Accuracy (0.91 JI, 0.007 HL)",
+              pct: 86.0,
+              cls: "fill-blue",
+              style: "",
+            },
+            {
+              show: true,
+              label: "DRF-ILP (Discriminative Random Field)",
+              val: "76.0% Subset Accuracy (0.88 JI, 0.019 HL)",
+              pct: 76.0,
+              cls: "fill-gray",
+              style: "",
+            },
+            {
+              show: true,
+              label: "MSRN Feature Extractor Baseline",
+              val: "71.0% Subset Accuracy (0.85 JI, 0.015 HL)",
+              pct: 71.0,
+              cls: "",
+              style: "background: #9ca3af;",
+            },
+          ],
+        },
+        coco: {
+          gain: "0.55 SA / 0.83 JI",
+          takeaway:
+            "<strong>Paper Finding (MS-COCO 80 Categories, Table 2):</strong> Over 80 complex object categories, DDN-ILP outperforms Query2Label (Q2L) transformer in Subset Accuracy (0.51 &rarr; 0.55) and Jaccard Index (0.80 &rarr; 0.83). As illustrated in Figure 3, DDN-ILP recovers missed contextual objects (e.g. dining table, sports ball) and suppresses false positive detections.",
+          rows: [
+            {
+              show: true,
+              label: "DDN-ILP (Ours, Structured MPE via ILP)",
+              val: "55.0% Subset Accuracy (0.83 JI, 0.88 F1)",
+              pct: 55.0,
+              cls: "fill-green",
+              style: "",
+            },
+            {
+              show: true,
+              label: "DDN-Greedy (Ours, Greedy Local Search)",
+              val: "55.0% Subset Accuracy (0.82 JI, 0.87 F1)",
+              pct: 55.0,
+              cls: "fill-blue",
+              style: "",
+            },
+            {
+              show: true,
+              label: "DRF-ILP (Discriminative Random Field)",
+              val: "54.0% Subset Accuracy (0.82 JI, 0.82 F1)",
+              pct: 54.0,
+              cls: "fill-gray",
+              style: "",
+            },
+            {
+              show: true,
+              label: "Q2L Transformer Baseline (Liu et al., 2021)",
+              val: "51.0% Subset Accuracy (0.80 JI, 0.88 F1)",
+              pct: 51.0,
+              cls: "",
+              style: "background: #9ca3af;",
+            },
+          ],
+        },
+        charades: {
+          gain: "0.33 JI / 0.36 Macro F1",
+          takeaway:
+            "<strong>Paper Finding (Charades 157 Action Classes, Table 1):</strong> Across 157 fine-grained video action classes, DDN-ILP improves Jaccard Index from 0.29 to 0.33 and Macro F1 from 0.32 to 0.36 over the SlowFast 3D-CNN backbone, demonstrating effective structured inference even under extreme label diversity.",
+          rows: [
+            {
+              show: true,
+              label: "DDN-ILP (Ours, Structured MPE via ILP)",
+              val: "33.0% Jaccard Index (0.36 Macro F1, 0.47 Micro F1)",
+              pct: 33.0,
+              cls: "fill-green",
+              style: "",
+            },
+            {
+              show: true,
+              label: "DDN-Greedy (Ours, Greedy Local Search)",
+              val: "31.0% Jaccard Index (0.33 Macro F1, 0.44 Micro F1)",
+              pct: 31.0,
+              cls: "fill-blue",
+              style: "",
+            },
+            {
+              show: true,
+              label: "DRF-ILP (Discriminative Random Field)",
+              val: "31.0% Jaccard Index (0.18 Macro F1, 0.21 Micro F1)",
+              pct: 31.0,
+              cls: "fill-gray",
+              style: "",
+            },
+            {
+              show: true,
+              label: "SlowFast 3D-CNN Baseline (Feichtenhofer et al.)",
+              val: "29.0% Jaccard Index (0.32 Macro F1, 0.45 Micro F1)",
+              pct: 29.0,
+              cls: "",
+              style: "background: #9ca3af;",
+            },
+          ],
+        },
+      };
+
+      var rowElements = [
+        { row: row1, label: row1Label, val: row1Val, bar: row1Bar },
+        { row: row2, label: row2Label, val: row2Val, bar: row2Bar },
+        { row: row3, label: row3Label, val: row3Val, bar: row3Bar },
+        { row: row4, label: row4Label, val: row4Val, bar: row4Bar },
+      ];
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          buttons.forEach(function (b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+          var ds = btn.getAttribute("data-dataset");
+          var d = datasetData[ds];
+          if (!d) return;
+
+          if (metricGain) metricGain.innerHTML = d.gain;
+          takeaway.innerHTML = d.takeaway;
+
+          d.rows.forEach(function (rData, idx) {
+            var el = rowElements[idx];
+            if (!rData.show) {
+              el.row.style.display = "none";
+            } else {
+              el.row.style.display = "";
+              el.label.innerHTML = rData.label;
+              el.val.innerHTML = rData.val;
+              el.bar.style.width = rData.pct + "%";
+              el.bar.className = "demo-progress-fill" + (rData.cls ? " " + rData.cls : "");
+              if (rData.style) {
+                el.bar.setAttribute("style", "width: " + rData.pct + "%; " + rData.style);
+              } else {
+                el.bar.setAttribute("style", "width: " + rData.pct + "%;");
+              }
+            }
+          });
+        });
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initDdnDemo);
+    } else {
+      initDdnDemo();
+    }
+  })();
+</script> </div> </div> <script src="/assets/js/research.js?v=e54d437271136b18c6b4a06cca7e2d58" defer></script> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 The Algorithms and Architectures for Reasoning and Intelligent Automation Lab (ARIA) . Last updated: December 03, 2026. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: true
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script src="/assets/js/bootstrap-compat.js?v=b5579a3408e7c44d505c6a9755578409"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-2PF9JGR2XE"></script> <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-2PF9JGR2XE");
+</script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-aria-lab",
+    title: "ARIA Lab",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-research",
+          title: "Research",
+          description: "Core research directions of the ARIA Research Lab at NJIT, including neuro-symbolic AI, probabilistic reasoning, neural combinatorial optimization, graph optimization, human-AI interaction, vision-language AI, and AI applications.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/research/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "Research publications from the ARIA Research Lab at NJIT spanning artificial intelligence, machine learning, probabilistic reasoning, combinatorial optimization, and computer vision. For a complete and up-to-date list of publications and preprints, visit Dr. Arya&#39;s Google Scholar profile. For Dr. Arya&#39;s prior publications, including work from his doctoral research, visit Dr. Arya&#39;s publications page.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "dropdown-research-opportunities",
+              title: "Research Opportunities",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/";
+              },
+            },{id: "dropdown-undergraduate-and-m-s-research",
+              title: "Undergraduate and M.S. Research",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/undergraduate-ms-research";
+              },
+            },{id: "dropdown-project-neurosymbolic-ai",
+              title: "Project: Neurosymbolic AI",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/neurosymbolic-ai";
+              },
+            },{id: "dropdown-project-neural-combinatorial-and-constrained-optimization",
+              title: "Project: Neural Combinatorial and Constrained Optimization",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/neural-optimization";
+              },
+            },{id: "dropdown-project-deep-reinforcement-learning-for-combinatorial-optimization-on-graphs",
+              title: "Project: Deep Reinforcement Learning for Combinatorial Optimization on Graphs",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/drl-graph-optimization";
+              },
+            },{id: "dropdown-project-research-applications-of-neurosymbolic-methods",
+              title: "Project: Research Applications of Neurosymbolic Methods",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/applications";
+              },
+            },{id: "nav-software-amp-research-artifacts",
+          title: "Software &amp; Research Artifacts",
+          description: "Software, datasets, benchmarks, and reusable research artifacts from the ARIA Research Lab at NJIT, including Neural Dual Bounds, NeuPI, CaptainCook4D, Learning to Condition, CoLa-VAE, and neural optimization.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-talks",
+          title: "talks",
+          description: "Invited talks, tutorials, and conference presentations from the ARIA Research Lab at NJIT.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/talks/";
+          },
+        },{id: "nav-people",
+          title: "people",
+          description: "Members of the ARIA Research Lab at NJIT, directed by Dr. Shivvrat Arya.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/people/";
+          },
+        },{id: "nav-news",
+          title: "news",
+          description: "News and announcements from the ARIA Research Lab at NJIT, directed by Dr. Shivvrat Arya.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/news/";
+          },
+        },{id: "news-milestone-dr-arya-has-joined-njit-as-an-assistant-professor-in-the-department-of-computer-science-at-the-ying-wu-college-of-computing",
+          title: 'Milestone Dr. Arya has joined NJIT as an Assistant Professor in the Department...',
+          description: "",
+          section: "News",},{id: "news-paper-award-our-paper-relink-edge-activation-for-closed-network-influence-maximization-via-deep-reinforcement-learning-has-been-accepted-for-publication-in-the-proceedings-of-the-34th-acm-international-conference-on-information-and-knowledge-management-cikm-2025-as-an-oral-presentation-cikm-2025-oral-presentation",
+          title: 'Paper Award Our paper, “RELINK: Edge Activation for Closed Network Influence Maximization via...',
+          description: "",
+          section: "News",},{id: "news-paper-our-paper-learning-to-condition-a-neural-heuristic-for-scalable-mpe-inference-has-been-accepted-for-publication-in-the-thirty-ninth-annual-conference-on-neural-information-processing-systems-neurips-2025-as-a-poster-presentation-code",
+          title: 'Paper Our paper, “Learning to Condition: A Neural Heuristic for Scalable MPE Inference...',
+          description: "",
+          section: "News",},{id: "news-paper-award-our-paper-neural-dual-bounds-valid-by-construction-jglp-warm-starts-for-map-and-constrained-map-has-been-accepted-for-publication-in-advances-in-neural-information-processing-systems-neurips-2026-as-a-spotlight-presentation-top-1-of-papers-neurips-2026-spotlight-top-1",
+          title: 'Paper Award Our paper, “Neural Dual Bounds: Valid-by-Construction JGLP Warm-Starts for MAP and...',
+          description: "",
+          section: "News",},{id: "news-paper-our-paper-leap-learning-evolutionary-advantage-policies-for-fixation-maximization-via-deep-reinforcement-learning-has-been-published-in-the-proceedings-of-the-35th-acm-international-conference-on-information-and-knowledge-management-cikm-2026",
+          title: 'Paper Our paper, “LEAP: Learning Evolutionary Advantage Policies for Fixation Maximization via Deep...',
+          description: "",
+          section: "News",},{id: "news-paper-our-paper-learning-to-bound-monotonic-calibrated-neural-upper-bounds-for-mpe-inference-has-been-accepted-for-publication-in-the-41st-annual-aaai-conference-on-artificial-intelligence-aaai-2027-main-technical-track-13-2-acceptance-rate",
+          title: 'Paper Our paper, “Learning to Bound: Monotonic, Calibrated Neural Upper Bounds for MPE...',
+          description: "",
+          section: "News",},{id: "projects-captaincook4d",
+          title: 'CaptainCook4D',
+          description: "Egocentric 4D dataset of people following recipes correctly and with errors. 384 recordings (94.5 hours) with step annotations, fine-grained action annotations for 20% of the data, and baseline code.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/CaptainCook4D/";
+            },},{id: "projects-beacon",
+          title: 'BEACON',
+          description: "Attention-based network that scores local search moves by predicted reduction in Hamming distance to a near-optimal solution, for repeated MPE queries on one model.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/beacon/";
+            },},{id: "projects-cola-vae",
+          title: 'CoLa-VAE',
+          description: "Variational autoencoder that uses ligand-receptor communication structure to learn latent representations and denoise single-cell and spatial transcriptomic data.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/cola-vae/";
+            },},{id: "projects-ddn",
+          title: 'DDN',
+          description: "Deep dependency networks for multi-label image and video classification, with local search and integer linear programming inference.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ddn/";
+            },},{id: "projects-itself-and-guide",
+          title: 'ITSELF and GUIDE',
+          description: "Neural solvers for arbitrary MPE queries, trained without precomputed solutions. ITSELF refines answers at test time; GUIDE adds teacher-student training.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/itself/";
+            },},{id: "projects-l2b",
+          title: 'L2B',
+          description: "Neural network that predicts upper bounds for branch-and-bound MPE search in milliseconds. Bounds are monotone in the evidence by construction, and calibration makes them valid with high probability.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/l2b/";
+            },},{id: "projects-l2c",
+          title: 'L2C',
+          description: "Neural heuristic that scores variable-value assignments by their utility for conditioning, before exact MPE inference or within branch-and-bound search.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/l2c/";
+            },},{id: "projects-leap",
+          title: 'LEAP',
+          description: "Deep reinforcement learning for selecting the network nodes where mutants get a fitness advantage, to maximize their fixation probability under the positional Moran process.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/leap/";
+            },},{id: "projects-neupi",
+          title: 'NeuPI',
+          description: "PyTorch library for training neural solvers for MPE and marginal MAP queries, using the probabilistic model itself as the supervisory signal.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/neupi/";
+            },},{id: "projects-neural-dual-bounds",
+          title: 'Neural Dual Bounds',
+          description: "A neural network predicts dual messages that give a valid upper bound for MAP inference in one forward pass, and a warm start for join-graph linear programming (JGLP).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/neural-dual-bounds/";
+            },},{id: "projects-relink",
+          title: 'RELINK',
+          description: "Deep reinforcement learning for selecting edges to activate under a budget, to maximize influence spread in closed social networks.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/relink/";
+            },},{id: "projects-sine",
+          title: 'SINE',
+          description: "Neural MPE solver that embeds the graphical model&#39;s structure and parameters, with two methods for discretizing the network&#39;s continuous outputs.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/sine/";
+            },},{id: "projects-ss-cmpe",
+          title: 'SS-CMPE',
+          description: "Self-supervised training of neural networks that solve constrained MPE queries in probabilistic graphical models, without precomputed solutions.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ss-cmpe/";
+            },},{id: "projects-ssmp",
+          title: 'SSMP',
+          description: "Self-supervised neural solver for marginal MAP queries over probabilistic circuits. The trained network answers a query in one forward pass.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ssmp/";
+            },},{id: "projects-human-in-the-loop-feedback-for-vlms",
+          title: 'Human-in-the-Loop Feedback for VLMs',
+          description: "Interactive results for a user study that compares four ways people can review and correct model predictions on videos, weighing human effort against model improvement.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/vlm-feedback/";
+            },},{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/aria-research-lab", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> <script defer src="/assets/al_email_protect/js/email-protect.js"></script> </body> </html>

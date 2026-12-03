@@ -387,6 +387,17 @@ html a.pc-figure:hover {
   grid-column: 2;
 }
 
+/* Most figures are wider than 4:3, so a wider frame shows them larger at the same height. */
+@media (min-width: 1200px) {
+  .pc-card {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+  }
+
+  .pc-card > .pc-figure {
+    aspect-ratio: 3 / 2;
+  }
+}
+
 /* Large figures only where they leave room for the actions on the first screen. */
 @media (min-width: 1200px) {
   [data-pc-featured] .pc-card {

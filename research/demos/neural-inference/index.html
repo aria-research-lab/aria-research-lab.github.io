@@ -1,0 +1,429 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <link rel="stylesheet" href="/assets/css/local-overrides.css?v=df881ac63986054689e1bd392090e74b"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Neural inference latency and speedup | ARIA Research Lab at NJIT </title> <meta name="author" content="ARIA Research Lab"> <meta name="description" content="Interactive demo from the ARIA Research Lab: Compares how many queries different inference methods answer in the same time."> <meta name="keywords" content="ARIA Research Lab, ARIA Lab, Dr. Shivvrat Arya, Shivvrat Arya, NJIT, New Jersey Institute of Technology, Ying Wu College of Computing, NJIT Computer Science, artificial intelligence research lab, machine learning research lab, neurosymbolic AI, probabilistic reasoning, neural combinatorial optimization, graph optimization, trustworthy AI, explainable AI, human-AI interaction, PhD positions AI, AI research opportunities NJIT "> <meta property="og:site_name" content="ARIA Research Lab at NJIT"> <meta property="og:type" content="website"> <meta property="og:title" content="Neural inference latency and speedup | ARIA Research Lab at NJIT"> <meta property="og:url" content="https://aria-research-lab.github.io/research/demos/neural-inference/"> <meta property="og:description" content="Interactive demo from the ARIA Research Lab: Compares how many queries different inference methods answer in the same time."> <meta property="og:image" content="https://aria-research-lab.github.io/assets/img/aria-symbol-og.png"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Neural inference latency and speedup"> <meta name="twitter:description" content="Interactive demo from the ARIA Research Lab: Compares how many queries different inference methods answer in the same time."> <meta name="twitter:image" content="https://aria-research-lab.github.io/assets/img/aria-symbol-og.png"> <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollegeOrUniversity",
+          "@id": "https://www.njit.edu/#organization",
+          "name": "New Jersey Institute of Technology",
+          "alternateName": "NJIT",
+          "url": "https://www.njit.edu/"
+        },
+        {
+          "@type": "ResearchOrganization",
+          "@id": "https://aria-research-lab.github.io/#organization",
+          "name": "ARIA Research Lab",
+          "alternateName": "Algorithms and Architectures for Reasoning and Intelligent Automation Lab",
+          "url": "https://aria-research-lab.github.io/",
+          "description": "ARIA Research Lab at the New Jersey Institute of Technology (NJIT), directed by Dr. Shivvrat Arya, studies trustworthy, structured, and efficient artificial intelligence, including neurosymbolic AI, probabilistic reasoning, neural combinatorial optimization, computer vision, video understanding, and human-AI interaction.",
+          
+            "sameAs": ["https://github.com/aria-research-lab"],
+          
+          "parentOrganization": {
+            "@id": "https://www.njit.edu/#organization"
+          },
+          "department": "Department of Computer Science, Ying Wu College of Computing",
+          "founder": {
+            "@type": "Person",
+            "name": "Dr. Shivvrat Arya"
+          },
+          "keywords": "ARIA Research Lab, ARIA Lab, Dr. Shivvrat Arya, Shivvrat Arya, NJIT, New Jersey Institute of Technology, Ying Wu College of Computing, NJIT Computer Science, artificial intelligence research lab, machine learning research lab, neurosymbolic AI, probabilistic reasoning, neural combinatorial optimization, graph optimization, trustworthy AI, explainable AI, human-AI interaction, PhD positions AI, AI research opportunities NJIT"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://aria-research-lab.github.io/research/demos/neural-inference/#webpage",
+          "url": "https://aria-research-lab.github.io/research/demos/neural-inference/",
+          "name": "Neural inference latency and speedup",
+          "headline": "Neural inference latency and speedup",
+          "description": "Interactive demo from the ARIA Research Lab: Compares how many queries different inference methods answer in the same time.",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://aria-research-lab.github.io/#website",
+            "name": "ARIA Research Lab at NJIT",
+            "url": "https://aria-research-lab.github.io/",
+            "publisher": {
+              "@id": "https://aria-research-lab.github.io/#organization"
+            }
+          },
+          "author": {
+            "@id": "https://aria-research-lab.github.io/#organization"
+          }
+        }
+      ]
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link rel="stylesheet" href="/assets/css/bootstrap-compat.css?v=aa8aa1241f76708eaa8c8fad88fe7955"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/favicon.ico?v=5015ac1a61abb74011ef48dc05f74682"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://aria-research-lab.github.io/research/demos/neural-inference/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> <link rel="stylesheet" href="/assets/al_email_protect/css/email-protect.css"> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <img src="/assets/img/aria-symbol.svg" alt="ARIA Research Lab" style="height: 1.6rem; width: auto; margin-right: 0.5rem; vertical-align: text-bottom;"> ARIA Research Lab at NJIT </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item nav-item-home "> <a class="nav-link" href="/" style="white-space: nowrap; min-width: max-content;">ARIA Lab </a> </li> <li class="nav-item active"> <a class="nav-link" href="/research/">research <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">research opportunities </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/hiring/">Research Opportunities</a> <a class="dropdown-item " href="/hiring/undergraduate-ms-research">Undergraduate and M.S. Research</a> <a class="dropdown-item " href="/hiring/neurosymbolic-ai">Project: Neurosymbolic AI</a> <a class="dropdown-item " href="/hiring/neural-optimization">Project: Neural Combinatorial and Constrained Optimization</a> <a class="dropdown-item " href="/hiring/drl-graph-optimization">Project: Deep Reinforcement Learning for Combinatorial Optimization on Graphs</a> <a class="dropdown-item " href="/hiring/applications">Project: Research Applications of Neurosymbolic Methods</a> </div> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/talks/">talks </a> </li> <li class="nav-item "> <a class="nav-link" href="/people/">people </a> </li> <li class="nav-item "> <a class="nav-link" href="/news/">news </a> </li> <li class="nav-item"> <a class="nav-link" href="https://shivvrat.github.io/" target="_blank" rel="noopener noreferrer" style="white-space: nowrap;"> PI <i class="fa-solid fa-arrow-up-right-from-square fa-xs" aria-hidden="true"></i> </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <link rel="stylesheet" href="/assets/css/research.css?v=669aa53ac4a9b3b919b85da1d2a99b2f"> <div class="post rs-page rs-demo-page"> <nav class="rs-breadcrumb" aria-label="Breadcrumb"> <a href="/research/">Research</a> <span aria-hidden="true">/</span> <a href="/research/neurosymbolic-inference/#neural-inference-details">Neuro-symbolic inference</a> <span aria-hidden="true">/</span> <span aria-current="page">Interactive demo</span> </nav> <h1 class="post-title">Neural inference latency and speedup</h1> <p class="rs-lede">Compares how many queries different inference methods answer in the same time.</p> <p class="rs-demo-evidence"> Example timings from the experiments; not a matched comparison. Papers: <a href="https://ojs.aaai.org/index.php/AAAI/article/view/28966" rel="external nofollow noopener" target="_blank">SSMP</a>, <a href="https://openreview.net/forum?id=ufPPf9ghzP" rel="external nofollow noopener" target="_blank">ITSELF and GUIDE</a>. </p> <div class="rs-demo-host" data-demo> <details class="interactive-demo-wrapper" id="neural-inference-details" markdown="0"> <summary class="interactive-demo-summary"> <span class="interactive-demo-summary-title"> <span class="interactive-demo-summary-badge">Interactive Demo</span> <span>Neural Inference Latency &amp; Speedup (SSMP, ITSELF vs. Baseline)</span> </span> <span class="interactive-demo-summary-chevron">▶</span> </summary> <div class="interactive-demo-card" id="neural-inference-demo"> <div class="demo-card-header"> <div class="demo-title-group"> <h4>Neural Inference Latency &amp; Speedup</h4> <p> Timings from the experiments with <strong>SSMP</strong> and <strong>ITSELF</strong>, compared with a traditional baseline, to show how per-query time adds up. Each is the time of one method on one benchmark, not an average or a matched comparison: SSMP and ITSELF were evaluated on different models and queries. The SSMP paper reports 7 to 10 microseconds per marginal MAP query on average (A40 GPU). </p> </div> <div class="demo-badges"> <span class="demo-badge demo-badge-sim">Example Timings</span> </div> </div> <div class="demo-video-wrapper" id="benchmark-video-wrapper" style="text-align: center; position: relative"> <img id="ssmp-benchmark-gif" src="/assets/img/publication_preview/itself_comparison.gif" class="figure-img img-fluid gif-replayable" style="width: 100%; border-radius: 6px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); cursor: pointer" title="Click to replay animation" alt="Neural inference latency and speedup benchmark comparison: SSMP vs ITSELF vs Baseline"> <button type="button" class="gif-replay-badge" id="btn-replay-ssmp-gif" title="Replay animation" style="position: absolute; bottom: 12px; right: 12px; z-index: 2; margin: 0"> ↻ Replay </button> </div> <p class="demo-video-caption" id="benchmark-caption"> <strong>Benchmark Visualization:</strong> One Left→Right traverse represents 1 inference query during a single baseline query window (2.703 s); see the cards below for exact latencies and speedups. </p> <div class="demo-metrics-grid"> <div class="demo-metric-card highlight-green"> <div class="metric-name"> <span>SSMP</span> <span class="badge badge-success" style="font-size: 0.72rem">AAAI Oral</span> </div> <div class="metric-speedup speedup-ssmp" id="card-speedup-ssmp">×273,860.2</div> <div class="metric-stats" id="card-stats-ssmp"> <strong>1 inference:</strong> 9.870 µs<br> <strong>Throughput:</strong> 101,317.12 /s<br> <strong>Traverses:</strong> 273,860 one-way (136,930 round-trips) </div> </div> <div class="demo-metric-card highlight-blue"> <div class="metric-name"> <span>ITSELF</span> <span class="badge badge-info" style="font-size: 0.72rem">NeurIPS Spotlight</span> </div> <div class="metric-speedup speedup-itself" id="card-speedup-itself">×3.4</div> <div class="metric-stats" id="card-stats-itself"> <strong>1 inference:</strong> 784.000 ms<br> <strong>Throughput:</strong> 1.28 /s<br> <strong>Traverses:</strong> 3 one-way (1 round-trip) </div> </div> <div class="demo-metric-card highlight-gray"> <div class="metric-name"> <span>Traditional Baseline</span> </div> <div class="metric-speedup speedup-baseline" id="card-speedup-baseline">×1.0</div> <div class="metric-stats" id="card-stats-baseline"> <strong>1 inference:</strong> 2.703 s<br> <strong>Throughput:</strong> 0.37 /s<br> <strong>Traverses:</strong> 1 completed in window </div> </div> </div> <div class="demo-workload-box"> <div class="workload-header"> <h5>Interactive Workload Simulator</h5> <div class="workload-controls" role="group" aria-label="Query workload selector"> <button type="button" class="workload-btn" data-count="1000">1,000 queries</button> <button type="button" class="workload-btn active" data-count="10000">10,000 queries</button> <button type="button" class="workload-btn" data-count="100000">100,000 queries</button> <button type="button" class="workload-btn" data-count="1000000">1,000,000 queries</button> </div> </div> <div class="workload-results-grid"> <div class="workload-result-item"> <div class="item-label">SSMP Execution Time</div> <div class="item-val speedup-ssmp" id="time-ssmp">98.7 ms</div> </div> <div class="workload-result-item"> <div class="item-label">ITSELF Execution Time</div> <div class="item-val speedup-itself" id="time-itself">2.18 hours</div> </div> <div class="workload-result-item"> <div class="item-label">Baseline Execution Time</div> <div class="item-val speedup-baseline" id="time-baseline">7.51 hours</div> </div> </div> <p class="demo-video-caption" id="calc-speedup-highlight" style="margin-top: 0.65rem; margin-bottom: 0"> <strong>With these example timings:</strong> at 10,000 queries, single-pass inference with <strong>SSMP</strong> takes about 0.1 seconds, and the traditional baseline takes hours. </p> </div> </div> </details> <script>
+  (function () {
+    var BENCHMARK_CONFIG = {
+      // Example latencies per single inference query in seconds, confirmed by the lab director (2026-12-02).
+      // SSMP and baseline: natural log of microseconds 2.29 and 14.81 (Seq) in Figure 3.5a of the dissertation.
+      // ITSELF: 784 ms was not found in a figure or table of the local papers.
+      baselineLatency: 2.703,
+      itselfLatency: 0.784,
+      ssmpLatency: 0.00000987, // 9.870 µs
+
+      // Comparison interval represents 1 full baseline query duration (2.703 s)
+      get comparisonWindow() {
+        return this.baselineLatency;
+      },
+
+      // Derived throughputs (inferences / second)
+      get baselineThroughput() {
+        return 1 / this.baselineLatency;
+      },
+      get itselfThroughput() {
+        return 1 / this.itselfLatency;
+      },
+      get ssmpThroughput() {
+        return 1 / this.ssmpLatency;
+      },
+
+      // Derived speedups relative to baseline
+      get itselfSpeedup() {
+        return this.baselineLatency / this.itselfLatency;
+      },
+      get ssmpSpeedup() {
+        return this.baselineLatency / this.ssmpLatency;
+      },
+
+      // Traverses completed during the comparison interval
+      get baselineTraverses() {
+        return Math.floor(this.comparisonWindow * this.baselineThroughput);
+      },
+      get itselfTraverses() {
+        return Math.floor(this.comparisonWindow * this.itselfThroughput);
+      },
+      get ssmpTraverses() {
+        return Math.round(this.comparisonWindow * this.ssmpThroughput);
+      },
+    };
+
+    function formatTime(seconds) {
+      if (seconds < 0.001) return (seconds * 1000000).toFixed(1) + " µs";
+      if (seconds < 1) return (seconds * 1000).toFixed(1) + " ms";
+      if (seconds < 60) return seconds.toFixed(2) + " sec";
+      if (seconds < 3600) return (seconds / 60).toFixed(2) + " min";
+      var hours = seconds / 3600;
+      if (hours < 24) return hours.toFixed(2) + " hours";
+      return (hours / 24).toFixed(1) + " days";
+    }
+
+    function initBenchmarkCalculator() {
+      var buttons = document.querySelectorAll("#neural-inference-demo .workload-btn");
+      var resSSMP = document.getElementById("time-ssmp");
+      var resITSELF = document.getElementById("time-itself");
+      var resBase = document.getElementById("time-baseline");
+      var resSpeedup = document.getElementById("calc-speedup-highlight");
+
+      if (!buttons.length || !resSSMP || !resITSELF || !resBase) return;
+
+      function updateWorkload(count) {
+        var tSSMP = count * BENCHMARK_CONFIG.ssmpLatency;
+        var tITSELF = count * BENCHMARK_CONFIG.itselfLatency;
+        var tBase = count * BENCHMARK_CONFIG.baselineLatency;
+
+        resSSMP.textContent = formatTime(tSSMP);
+        resITSELF.textContent = formatTime(tITSELF);
+        resBase.textContent = formatTime(tBase);
+
+        if (resSpeedup) {
+          var speedupRatio = tBase / tSSMP;
+          var regime = count >= 10000 ? "batch" : "interactive";
+          resSpeedup.innerHTML =
+            "<strong>With these example timings:</strong> at " +
+            count.toLocaleString("en-US") +
+            " queries (" +
+            regime +
+            " regime), amortized inference delivers over " +
+            Math.floor(speedupRatio / 1000).toLocaleString("en-US") +
+            ",000&times; speedup over the traditional baseline.";
+        }
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          buttons.forEach(function (b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+          var count = parseInt(btn.getAttribute("data-count"), 10);
+          if (!isNaN(count)) {
+            updateWorkload(count);
+          }
+        });
+      });
+
+      /* Replay GIF handler: resets the animation from frame 0 */
+      var gifImg = document.getElementById("ssmp-benchmark-gif");
+      var btnReplay = document.getElementById("btn-replay-ssmp-gif");
+      var detailsWrapper = document.getElementById("neural-inference-details");
+
+      function replayGif() {
+        if (gifImg) {
+          var baseSrc = gifImg.src.split("?")[0];
+          gifImg.src = baseSrc + "?t=" + Date.now();
+        }
+      }
+
+      if (btnReplay) btnReplay.addEventListener("click", replayGif);
+      if (gifImg) gifImg.addEventListener("click", replayGif);
+
+      // When details container is opened, restart GIF from frame 0
+      if (detailsWrapper) {
+        detailsWrapper.addEventListener("toggle", function () {
+          if (detailsWrapper.open) {
+            replayGif();
+          }
+        });
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initBenchmarkCalculator);
+    } else {
+      initBenchmarkCalculator();
+    }
+  })();
+</script> </div> </div> <script src="/assets/js/research.js?v=e54d437271136b18c6b4a06cca7e2d58" defer></script> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 The Algorithms and Architectures for Reasoning and Intelligent Automation Lab (ARIA) . Last updated: December 03, 2026. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: true
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script src="/assets/js/bootstrap-compat.js?v=b5579a3408e7c44d505c6a9755578409"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-2PF9JGR2XE"></script> <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-2PF9JGR2XE");
+</script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-aria-lab",
+    title: "ARIA Lab",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-research",
+          title: "Research",
+          description: "Core research directions of the ARIA Research Lab at NJIT, including neuro-symbolic AI, probabilistic reasoning, neural combinatorial optimization, graph optimization, human-AI interaction, vision-language AI, and AI applications.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/research/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "Research publications from the ARIA Research Lab at NJIT spanning artificial intelligence, machine learning, probabilistic reasoning, combinatorial optimization, and computer vision. For a complete and up-to-date list of publications and preprints, visit Dr. Arya&#39;s Google Scholar profile. For Dr. Arya&#39;s prior publications, including work from his doctoral research, visit Dr. Arya&#39;s publications page.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "dropdown-research-opportunities",
+              title: "Research Opportunities",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/";
+              },
+            },{id: "dropdown-undergraduate-and-m-s-research",
+              title: "Undergraduate and M.S. Research",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/undergraduate-ms-research";
+              },
+            },{id: "dropdown-project-neurosymbolic-ai",
+              title: "Project: Neurosymbolic AI",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/neurosymbolic-ai";
+              },
+            },{id: "dropdown-project-neural-combinatorial-and-constrained-optimization",
+              title: "Project: Neural Combinatorial and Constrained Optimization",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/neural-optimization";
+              },
+            },{id: "dropdown-project-deep-reinforcement-learning-for-combinatorial-optimization-on-graphs",
+              title: "Project: Deep Reinforcement Learning for Combinatorial Optimization on Graphs",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/drl-graph-optimization";
+              },
+            },{id: "dropdown-project-research-applications-of-neurosymbolic-methods",
+              title: "Project: Research Applications of Neurosymbolic Methods",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/applications";
+              },
+            },{id: "nav-software-amp-research-artifacts",
+          title: "Software &amp; Research Artifacts",
+          description: "Software, datasets, benchmarks, and reusable research artifacts from the ARIA Research Lab at NJIT, including Neural Dual Bounds, NeuPI, CaptainCook4D, Learning to Condition, CoLa-VAE, and neural optimization.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-talks",
+          title: "talks",
+          description: "Invited talks, tutorials, and conference presentations from the ARIA Research Lab at NJIT.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/talks/";
+          },
+        },{id: "nav-people",
+          title: "people",
+          description: "Members of the ARIA Research Lab at NJIT, directed by Dr. Shivvrat Arya.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/people/";
+          },
+        },{id: "nav-news",
+          title: "news",
+          description: "News and announcements from the ARIA Research Lab at NJIT, directed by Dr. Shivvrat Arya.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/news/";
+          },
+        },{id: "news-milestone-dr-arya-has-joined-njit-as-an-assistant-professor-in-the-department-of-computer-science-at-the-ying-wu-college-of-computing",
+          title: 'Milestone Dr. Arya has joined NJIT as an Assistant Professor in the Department...',
+          description: "",
+          section: "News",},{id: "news-paper-award-our-paper-relink-edge-activation-for-closed-network-influence-maximization-via-deep-reinforcement-learning-has-been-accepted-for-publication-in-the-proceedings-of-the-34th-acm-international-conference-on-information-and-knowledge-management-cikm-2025-as-an-oral-presentation-cikm-2025-oral-presentation",
+          title: 'Paper Award Our paper, “RELINK: Edge Activation for Closed Network Influence Maximization via...',
+          description: "",
+          section: "News",},{id: "news-paper-our-paper-learning-to-condition-a-neural-heuristic-for-scalable-mpe-inference-has-been-accepted-for-publication-in-the-thirty-ninth-annual-conference-on-neural-information-processing-systems-neurips-2025-as-a-poster-presentation-code",
+          title: 'Paper Our paper, “Learning to Condition: A Neural Heuristic for Scalable MPE Inference...',
+          description: "",
+          section: "News",},{id: "news-paper-award-our-paper-neural-dual-bounds-valid-by-construction-jglp-warm-starts-for-map-and-constrained-map-has-been-accepted-for-publication-in-advances-in-neural-information-processing-systems-neurips-2026-as-a-spotlight-presentation-top-1-of-papers-neurips-2026-spotlight-top-1",
+          title: 'Paper Award Our paper, “Neural Dual Bounds: Valid-by-Construction JGLP Warm-Starts for MAP and...',
+          description: "",
+          section: "News",},{id: "news-paper-our-paper-leap-learning-evolutionary-advantage-policies-for-fixation-maximization-via-deep-reinforcement-learning-has-been-published-in-the-proceedings-of-the-35th-acm-international-conference-on-information-and-knowledge-management-cikm-2026",
+          title: 'Paper Our paper, “LEAP: Learning Evolutionary Advantage Policies for Fixation Maximization via Deep...',
+          description: "",
+          section: "News",},{id: "news-paper-our-paper-learning-to-bound-monotonic-calibrated-neural-upper-bounds-for-mpe-inference-has-been-accepted-for-publication-in-the-41st-annual-aaai-conference-on-artificial-intelligence-aaai-2027-main-technical-track-13-2-acceptance-rate",
+          title: 'Paper Our paper, “Learning to Bound: Monotonic, Calibrated Neural Upper Bounds for MPE...',
+          description: "",
+          section: "News",},{id: "projects-captaincook4d",
+          title: 'CaptainCook4D',
+          description: "Egocentric 4D dataset of people following recipes correctly and with errors. 384 recordings (94.5 hours) with step annotations, fine-grained action annotations for 20% of the data, and baseline code.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/CaptainCook4D/";
+            },},{id: "projects-beacon",
+          title: 'BEACON',
+          description: "Attention-based network that scores local search moves by predicted reduction in Hamming distance to a near-optimal solution, for repeated MPE queries on one model.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/beacon/";
+            },},{id: "projects-cola-vae",
+          title: 'CoLa-VAE',
+          description: "Variational autoencoder that uses ligand-receptor communication structure to learn latent representations and denoise single-cell and spatial transcriptomic data.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/cola-vae/";
+            },},{id: "projects-ddn",
+          title: 'DDN',
+          description: "Deep dependency networks for multi-label image and video classification, with local search and integer linear programming inference.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ddn/";
+            },},{id: "projects-itself-and-guide",
+          title: 'ITSELF and GUIDE',
+          description: "Neural solvers for arbitrary MPE queries, trained without precomputed solutions. ITSELF refines answers at test time; GUIDE adds teacher-student training.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/itself/";
+            },},{id: "projects-l2b",
+          title: 'L2B',
+          description: "Neural network that predicts upper bounds for branch-and-bound MPE search in milliseconds. Bounds are monotone in the evidence by construction, and calibration makes them valid with high probability.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/l2b/";
+            },},{id: "projects-l2c",
+          title: 'L2C',
+          description: "Neural heuristic that scores variable-value assignments by their utility for conditioning, before exact MPE inference or within branch-and-bound search.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/l2c/";
+            },},{id: "projects-leap",
+          title: 'LEAP',
+          description: "Deep reinforcement learning for selecting the network nodes where mutants get a fitness advantage, to maximize their fixation probability under the positional Moran process.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/leap/";
+            },},{id: "projects-neupi",
+          title: 'NeuPI',
+          description: "PyTorch library for training neural solvers for MPE and marginal MAP queries, using the probabilistic model itself as the supervisory signal.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/neupi/";
+            },},{id: "projects-neural-dual-bounds",
+          title: 'Neural Dual Bounds',
+          description: "A neural network predicts dual messages that give a valid upper bound for MAP inference in one forward pass, and a warm start for join-graph linear programming (JGLP).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/neural-dual-bounds/";
+            },},{id: "projects-relink",
+          title: 'RELINK',
+          description: "Deep reinforcement learning for selecting edges to activate under a budget, to maximize influence spread in closed social networks.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/relink/";
+            },},{id: "projects-sine",
+          title: 'SINE',
+          description: "Neural MPE solver that embeds the graphical model&#39;s structure and parameters, with two methods for discretizing the network&#39;s continuous outputs.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/sine/";
+            },},{id: "projects-ss-cmpe",
+          title: 'SS-CMPE',
+          description: "Self-supervised training of neural networks that solve constrained MPE queries in probabilistic graphical models, without precomputed solutions.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ss-cmpe/";
+            },},{id: "projects-ssmp",
+          title: 'SSMP',
+          description: "Self-supervised neural solver for marginal MAP queries over probabilistic circuits. The trained network answers a query in one forward pass.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ssmp/";
+            },},{id: "projects-human-in-the-loop-feedback-for-vlms",
+          title: 'Human-in-the-Loop Feedback for VLMs',
+          description: "Interactive results for a user study that compares four ways people can review and correct model predictions on videos, weighing human effort against model improvement.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/vlm-feedback/";
+            },},{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/aria-research-lab", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> <script defer src="/assets/al_email_protect/js/email-protect.js"></script> </body> </html>

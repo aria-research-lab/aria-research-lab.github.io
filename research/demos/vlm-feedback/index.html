@@ -1,0 +1,570 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <link rel="stylesheet" href="/assets/css/local-overrides.css?v=df881ac63986054689e1bd392090e74b"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Human-in-the-loop feedback for vision-language models | ARIA Research Lab at NJIT </title> <meta name="author" content="ARIA Research Lab"> <meta name="description" content="Interactive demo from the ARIA Research Lab: Try four ways to correct a model and compare their effect on accuracy."> <meta name="keywords" content="ARIA Research Lab, ARIA Lab, Dr. Shivvrat Arya, Shivvrat Arya, NJIT, New Jersey Institute of Technology, Ying Wu College of Computing, NJIT Computer Science, artificial intelligence research lab, machine learning research lab, neurosymbolic AI, probabilistic reasoning, neural combinatorial optimization, graph optimization, trustworthy AI, explainable AI, human-AI interaction, PhD positions AI, AI research opportunities NJIT "> <meta property="og:site_name" content="ARIA Research Lab at NJIT"> <meta property="og:type" content="website"> <meta property="og:title" content="Human-in-the-loop feedback for vision-language models | ARIA Research Lab at NJIT"> <meta property="og:url" content="https://aria-research-lab.github.io/research/demos/vlm-feedback/"> <meta property="og:description" content="Interactive demo from the ARIA Research Lab: Try four ways to correct a model and compare their effect on accuracy."> <meta property="og:image" content="https://aria-research-lab.github.io/assets/img/aria-symbol-og.png"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Human-in-the-loop feedback for vision-language models"> <meta name="twitter:description" content="Interactive demo from the ARIA Research Lab: Try four ways to correct a model and compare their effect on accuracy."> <meta name="twitter:image" content="https://aria-research-lab.github.io/assets/img/aria-symbol-og.png"> <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollegeOrUniversity",
+          "@id": "https://www.njit.edu/#organization",
+          "name": "New Jersey Institute of Technology",
+          "alternateName": "NJIT",
+          "url": "https://www.njit.edu/"
+        },
+        {
+          "@type": "ResearchOrganization",
+          "@id": "https://aria-research-lab.github.io/#organization",
+          "name": "ARIA Research Lab",
+          "alternateName": "Algorithms and Architectures for Reasoning and Intelligent Automation Lab",
+          "url": "https://aria-research-lab.github.io/",
+          "description": "ARIA Research Lab at the New Jersey Institute of Technology (NJIT), directed by Dr. Shivvrat Arya, studies trustworthy, structured, and efficient artificial intelligence, including neurosymbolic AI, probabilistic reasoning, neural combinatorial optimization, computer vision, video understanding, and human-AI interaction.",
+          
+            "sameAs": ["https://github.com/aria-research-lab"],
+          
+          "parentOrganization": {
+            "@id": "https://www.njit.edu/#organization"
+          },
+          "department": "Department of Computer Science, Ying Wu College of Computing",
+          "founder": {
+            "@type": "Person",
+            "name": "Dr. Shivvrat Arya"
+          },
+          "keywords": "ARIA Research Lab, ARIA Lab, Dr. Shivvrat Arya, Shivvrat Arya, NJIT, New Jersey Institute of Technology, Ying Wu College of Computing, NJIT Computer Science, artificial intelligence research lab, machine learning research lab, neurosymbolic AI, probabilistic reasoning, neural combinatorial optimization, graph optimization, trustworthy AI, explainable AI, human-AI interaction, PhD positions AI, AI research opportunities NJIT"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://aria-research-lab.github.io/research/demos/vlm-feedback/#webpage",
+          "url": "https://aria-research-lab.github.io/research/demos/vlm-feedback/",
+          "name": "Human-in-the-loop feedback for vision-language models",
+          "headline": "Human-in-the-loop feedback for vision-language models",
+          "description": "Interactive demo from the ARIA Research Lab: Try four ways to correct a model and compare their effect on accuracy.",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://aria-research-lab.github.io/#website",
+            "name": "ARIA Research Lab at NJIT",
+            "url": "https://aria-research-lab.github.io/",
+            "publisher": {
+              "@id": "https://aria-research-lab.github.io/#organization"
+            }
+          },
+          "author": {
+            "@id": "https://aria-research-lab.github.io/#organization"
+          }
+        }
+      ]
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link rel="stylesheet" href="/assets/css/bootstrap-compat.css?v=aa8aa1241f76708eaa8c8fad88fe7955"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/favicon.ico?v=5015ac1a61abb74011ef48dc05f74682"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://aria-research-lab.github.io/research/demos/vlm-feedback/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> <link rel="stylesheet" href="/assets/al_email_protect/css/email-protect.css"> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <img src="/assets/img/aria-symbol.svg" alt="ARIA Research Lab" style="height: 1.6rem; width: auto; margin-right: 0.5rem; vertical-align: text-bottom;"> ARIA Research Lab at NJIT </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item nav-item-home "> <a class="nav-link" href="/" style="white-space: nowrap; min-width: max-content;">ARIA Lab </a> </li> <li class="nav-item active"> <a class="nav-link" href="/research/">research <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">research opportunities </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/hiring/">Research Opportunities</a> <a class="dropdown-item " href="/hiring/undergraduate-ms-research">Undergraduate and M.S. Research</a> <a class="dropdown-item " href="/hiring/neurosymbolic-ai">Project: Neurosymbolic AI</a> <a class="dropdown-item " href="/hiring/neural-optimization">Project: Neural Combinatorial and Constrained Optimization</a> <a class="dropdown-item " href="/hiring/drl-graph-optimization">Project: Deep Reinforcement Learning for Combinatorial Optimization on Graphs</a> <a class="dropdown-item " href="/hiring/applications">Project: Research Applications of Neurosymbolic Methods</a> </div> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/talks/">talks </a> </li> <li class="nav-item "> <a class="nav-link" href="/people/">people </a> </li> <li class="nav-item "> <a class="nav-link" href="/news/">news </a> </li> <li class="nav-item"> <a class="nav-link" href="https://shivvrat.github.io/" target="_blank" rel="noopener noreferrer" style="white-space: nowrap;"> PI <i class="fa-solid fa-arrow-up-right-from-square fa-xs" aria-hidden="true"></i> </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <link rel="stylesheet" href="/assets/css/research.css?v=669aa53ac4a9b3b919b85da1d2a99b2f"> <div class="post rs-page rs-demo-page"> <nav class="rs-breadcrumb" aria-label="Breadcrumb"> <a href="/research/">Research</a> <span aria-hidden="true">/</span> <a href="/research/structured-multimodal-intelligence/#tiis-details-wrapper">Structured and multimodal intelligence</a> <span aria-hidden="true">/</span> <span aria-current="page">Interactive demo</span> </nav> <h1 class="post-title">Human-in-the-loop feedback for vision-language models</h1> <p class="rs-lede">Try four ways to correct a model and compare their effect on accuracy.</p> <p class="rs-demo-evidence"> Results reported by the paper (ACM TiiS 2026) and an example. Papers: <a href="https://doi.org/10.1145/3816700" rel="external nofollow noopener" target="_blank">Feedback for vision-language models</a>. </p> <div class="rs-demo-host" data-demo> <details class="interactive-demo-wrapper" id="tiis-details-wrapper" markdown="0"> <summary class="interactive-demo-summary"> <span class="interactive-demo-summary-title"> <span>Interactive Mechanism &amp; Benchmark: Human-in-the-Loop Feedback for VLMs</span> <span class="interactive-demo-summary-badge">ACM TiiS 2026</span> </span> <span class="interactive-demo-summary-chevron">▸</span> </summary> <div class="interactive-demo-card" id="demo-tiis-card"> <div class="demo-card-header"> <div class="demo-title-group"> <h4>VLM Accuracy Across Human-in-the-Loop Feedback Modalities</h4> <p> Empirical findings from ACM TiiS 2026 evaluating video-description verification accuracy across feedback granularities, post-processing strategies, and fine-tuned VLM architectures </p> </div> <div class="demo-badges"> <span class="demo-badge demo-badge-venue">ACM TiiS 2026</span> <span class="demo-badge demo-badge-sim">Multimodal Benchmark</span> </div> </div> <div class="demo-metrics-grid"> <div class="demo-metric-card highlight-green"> <div class="metric-name"> <span>Peak VLM Accuracy</span> <span class="badge badge-success" style="font-size: 0.72rem">Free-Text</span> </div> <div class="metric-speedup speedup-ssmp">90.0% Accuracy</div> <div class="metric-stats"> <strong>No Feedback Model:</strong> 40.0% → 90.0% (+50 percentage points)<br> <strong>Architecture:</strong> LLaVA-NeXT-Video<br> <strong>Condition:</strong> Free-text human feedback </div> </div> <div class="demo-metric-card highlight-blue"> <div class="metric-name"> <span>Targeted Error Correction</span> <span class="badge badge-info" style="font-size: 0.72rem">LLM Conversion</span> </div> <div class="metric-speedup speedup-itself">81.7% – 84.6%</div> <div class="metric-stats"> <strong>Video-LLaVA Peak:</strong> 81.7% (+13.3 percentage points over raw 68.4%)<br> <strong>LLaVA-NeXT-Video:</strong> 84.6% accuracy (vs. 83.6% raw)<br> <strong>Strategy:</strong> Human word-level correction + LLM conversion to text </div> </div> <div class="demo-metric-card highlight-gray"> <div class="metric-name"> <span>Lightweight Feedback</span> <span class="badge badge-secondary" style="font-size: 0.72rem">Low-Cost</span> </div> <div class="metric-speedup speedup-baseline">Up to 80.0%</div> <div class="metric-stats"> <strong>Yes/No Binary:</strong> 80.0% (LLaVA-NeXT-Video raw)<br> <strong>Error Selection:</strong> 80.0% (LLaVA-NeXT-Video raw)<br> <strong>No Feedback Model:</strong> 40.0% (fine-tuned without corrective human feedback) </div> </div> </div> <div class="demo-workload-box" style="margin-bottom: 1.25rem"> <div class="workload-header" style="flex-wrap: wrap; gap: 0.6rem; align-items: center"> <div> <h5 style="margin-bottom: 0.2rem">1. Human Feedback Modalities &amp; Semantic Expressiveness (Paper Figure 1):</h5> <span class="badge badge-info" style="font-size: 0.72rem; font-weight: normal"> Increasing Spectrum of Detail &amp; Expressiveness </span> </div> <div class="workload-controls" role="group" aria-label="Feedback Modality Selector"> <button type="button" class="workload-btn tiis-mode-btn active" data-mode="binary">Yes / No Binary</button> <button type="button" class="workload-btn tiis-mode-btn" data-mode="selection">Error Selection</button> <button type="button" class="workload-btn tiis-mode-btn" data-mode="correction">Error Correction</button> <button type="button" class="workload-btn tiis-mode-btn" data-mode="freetext">Free-Text</button> </div> </div> <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; margin-top: 0.75rem; align-items: stretch"> <div style=" background: var(--global-card-bg-color, #ffffff); border: 1px solid var(--global-divider-color, rgba(0, 0, 0, 0.1)); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; "> <div style=" padding: 0.45rem 0.75rem; background: rgba(0, 0, 0, 0.03); border-bottom: 1px solid var(--global-divider-color, rgba(0, 0, 0, 0.08)); font-size: 0.8rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; "> <span>Evaluated Video Demonstration</span> <span class="badge badge-secondary" style="font-size: 0.68rem; font-weight: normal">Paper Figure 1 Video</span> </div> <div style="position: relative; width: 100%; aspect-ratio: 4/3; background: #000; overflow: hidden"> <img src="/assets/img/publication_preview/tiis_video_frame.jpg" alt="Participant tying running shoes on stone steps (Paper Figure 1)" style="width: 100%; height: 100%; object-fit: cover; display: block"> </div> <div style=" padding: 0.55rem 0.75rem; font-size: 0.78rem; line-height: 1.45; color: var(--global-text-color-light, #6b7280); background: rgba(0, 0, 0, 0.01); border-top: 1px solid var(--global-divider-color, rgba(0, 0, 0, 0.06)); flex-grow: 1; "> <strong style="color: var(--global-text-color, #111827)">Actual Video Activity:</strong> The person is sitting on outdoor steps putting on and tying his athletic shoes. </div> </div> <div style=" background: var(--global-card-bg-color, #ffffff); border: 1.5px solid var(--global-divider-color, rgba(0, 0, 0, 0.12)); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; "> <div style=" padding: 0.45rem 0.75rem; background: var(--aria-accent-bg); border-bottom: 1px solid var(--aria-accent-border); font-size: 0.8rem; font-weight: 700; color: var(--aria-btn-text); display: flex; justify-content: space-between; align-items: center; "> <span id="tiis-mode-title">Human Interface: Yes / No Binary</span> <span class="badge badge-primary" id="tiis-mode-badge" style="font-size: 0.68rem; font-weight: normal">1-Bit Verification</span> </div> <div style="padding: 0.75rem 0.85rem; flex-grow: 1; display: flex; flex-direction: column; gap: 0.65rem"> <div> <div style=" font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--global-text-color-light, #6b7280); font-weight: 600; margin-bottom: 0.2rem; "> Model-Generated Statement: </div> <div style=" font-size: 0.92rem; font-weight: 600; color: var(--global-text-color, #111827); padding: 0.45rem 0.65rem; background: rgba(0, 0, 0, 0.02); border-radius: 6px; border: 1px solid var(--global-divider-color, rgba(0, 0, 0, 0.06)); " id="tiis-sentence-display"> The person is cleaning his shoes. </div> </div> <div> <div style=" font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--global-text-color-light, #6b7280); font-weight: 600; margin-bottom: 0.2rem; "> Participant Study Input: </div> <div id="tiis-ui-snippet" style="min-height: 48px"> </div> </div> <div style=" padding: 0.5rem 0.65rem; background: rgba(0, 0, 0, 0.02); border-left: 3px solid var(--global-theme-color); border-radius: 0 4px 4px 0; font-size: 0.8rem; line-height: 1.45; "> <div> <strong>Interface Protocol:</strong> <span id="tiis-mode-desc">Respond by Yes / No.</span> </div> <div style="margin-top: 0.25rem"> <strong>Semantic Information:</strong> <span id="tiis-mode-semantic">Tells the system only that something is wrong. Provides only a correctness judgment without localizing the error or supplying a fix.</span> </div> </div> </div> <div style=" padding: 0.45rem 0.75rem; background: rgba(0, 0, 0, 0.02); border-top: 1px solid var(--global-divider-color, rgba(0, 0, 0, 0.08)); font-size: 0.72rem; color: var(--global-text-color-light, #6b7280); display: flex; align-items: center; justify-content: space-between; "> <span>Semantic Granularity:</span> <span id="tiis-spectrum-indicator" style="font-weight: 700; color: var(--global-theme-color)">1/4: Binary Judgment (Low Effort, Sparse)</span> </div> </div> </div> <div style=" margin-top: 0.85rem; padding: 0.65rem 0.85rem; background: var(--global-card-bg-color, #ffffff); border: 1px solid var(--global-divider-color, rgba(0, 0, 0, 0.1)); border-radius: 8px; "> <div style=" font-size: 0.78rem; font-weight: 700; color: var(--global-text-color, #111827); margin-bottom: 0.4rem; display: flex; align-items: center; justify-content: space-between; "> <span>Fine-Tuning Experimental Pipeline</span> <span style="font-size: 0.72rem; font-weight: normal; color: var(--global-text-color-light, #6b7280)"> Supervised QLoRA Fine-Tuning (Offline Training, Not Test-Time Feedback) </span> </div> <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.45rem; margin-bottom: 0.6rem"> <div style=" padding: 0.4rem 0.5rem; background: var(--aria-accent-bg); border: 1px solid var(--aria-accent-border); border-radius: 6px; text-align: center; "> <div style="font-size: 0.7rem; color: var(--aria-btn-text); font-weight: 700">1. Human Feedback</div> <div style="font-size: 0.68rem; color: var(--global-text-color-light); margin-top: 2px">Study interface input</div> </div> <div style=" padding: 0.4rem 0.5rem; background: var(--aria-status-success-bg); border: 1px solid var(--aria-status-success-border); border-radius: 6px; text-align: center; "> <div style="font-size: 0.7rem; color: var(--aria-status-success); font-weight: 700">2. Prompt Formatting</div> <div style="font-size: 0.68rem; color: var(--global-text-color-light); margin-top: 2px">Training template (Fig. 5)</div> </div> <div style=" padding: 0.4rem 0.5rem; background: var(--aria-award-bg); border: 1px solid var(--aria-award-border); border-radius: 6px; text-align: center; "> <div style="font-size: 0.7rem; color: var(--aria-award-text); font-weight: 700">3. QLoRA Fine-Tuning</div> <div style="font-size: 0.68rem; color: var(--global-text-color-light); margin-top: 2px">VLM parameter updates</div> </div> <div style=" padding: 0.4rem 0.5rem; background: var(--aria-accent-bg); border: 1px solid var(--aria-accent-border); border-radius: 6px; text-align: center; "> <div style="font-size: 0.7rem; color: var(--global-theme-color); font-weight: 700">4. Verification Acc.</div> <div style="font-size: 0.68rem; color: var(--global-text-color-light); margin-top: 2px">Yes/No accuracy test</div> </div> </div> <details style=" margin-top: 0.4rem; background: rgba(0, 0, 0, 0.02); border-radius: 6px; border: 1px solid var(--global-divider-color, rgba(0, 0, 0, 0.08)); padding: 0.45rem 0.65rem; "> <summary style="cursor: pointer; font-size: 0.78rem; font-weight: 600; color: var(--global-theme-color); user-select: none"> <span>▾ How the feedback is formatted for VLM training (Paper Figure 5)</span> </summary> <div style=" margin-top: 0.5rem; font-family: monospace; font-size: 0.78rem; line-height: 1.5; background: var(--global-card-bg-color); border: 1px solid var(--global-divider-color); border-radius: 4px; padding: 0.6rem 0.75rem; "> <div> <span style="color: var(--aria-text-muted)">Video Description:</span> "The person is cleaning his shoes."</div> <div style="font-weight: 700; color: var(--global-theme-color)" id="tiis-prompt-feedback">User Feedback: No</div> <div style="margin-top: 0.25rem"> <span style="color: var(--aria-text-muted)">System Question:</span> "Does the above information accurately describe the video? Answer Yes or No." </div> </div> <div style="font-size: 0.72rem; color: var(--global-text-color-light, #6b7280); margin-top: 0.4rem; line-height: 1.4" id="tiis-prompt-note"> <em>Important distinction:</em> Participants in the user study interface did <strong>NOT</strong> submit corrections using arrow notation (<code>cleaning -&gt; wearing</code>); that syntax was introduced during VLM training prompt construction to condition the model. </div> </details> </div> </div> <div class="demo-workload-box"> <div class="workload-header"> <h5>2. Select Evaluation View (ACM TiiS 2026):</h5> <div class="workload-controls"> <button type="button" class="workload-btn tiis-btn active" data-view="next_video">LLaVA-NeXT-Video</button> <button type="button" class="workload-btn tiis-btn" data-view="video_llava">Video-LLaVA</button> <button type="button" class="workload-btn tiis-btn" data-view="head_to_head">Head-to-Head Comparison</button> <button type="button" class="workload-btn tiis-btn" data-view="processing">Raw Human vs. LLM Post-Processing</button> </div> </div> <div class="demo-progress-group" id="tiis-progress-group"> <div class="demo-progress-row" id="tiis-row-1"> <div class="demo-progress-meta"> <span class="demo-progress-name" id="tiis-row1-label">Free-Text (Natural Language Feedback)</span> <span class="demo-progress-val speedup-ssmp" id="tiis-row1-val">90.0% Accuracy</span> </div> <div class="demo-progress-track"> <div class="demo-progress-fill fill-green" id="tiis-row1-bar" style="width: 90%"></div> </div> </div> <div class="demo-progress-row" id="tiis-row-2"> <div class="demo-progress-meta"> <span class="demo-progress-name" id="tiis-row2-label">Error Correction – LLM Conversion</span> <span class="demo-progress-val speedup-itself" id="tiis-row2-val">84.6% Accuracy</span> </div> <div class="demo-progress-track"> <div class="demo-progress-fill fill-blue" id="tiis-row2-bar" style="width: 84.6%"></div> </div> </div> <div class="demo-progress-row" id="tiis-row-3"> <div class="demo-progress-meta"> <span class="demo-progress-name" id="tiis-row3-label">Error Correction – Raw Human Feedback</span> <span class="demo-progress-val speedup-itself" id="tiis-row3-val">83.6% Accuracy</span> </div> <div class="demo-progress-track"> <div class="demo-progress-fill fill-blue" id="tiis-row3-bar" style="width: 83.6%"></div> </div> </div> <div class="demo-progress-row" id="tiis-row-4"> <div class="demo-progress-meta"> <span class="demo-progress-name" id="tiis-row4-label">Yes/No Binary – Raw Human Feedback</span> <span class="demo-progress-val speedup-baseline" id="tiis-row4-val">80.0% Accuracy</span> </div> <div class="demo-progress-track"> <div class="demo-progress-fill fill-gray" id="tiis-row4-bar" style="width: 80%"></div> </div> </div> <div class="demo-progress-row" id="tiis-row-5"> <div class="demo-progress-meta"> <span class="demo-progress-name" id="tiis-row5-label">Error Selection – Raw Human Feedback</span> <span class="demo-progress-val speedup-baseline" id="tiis-row5-val">80.0% Accuracy</span> </div> <div class="demo-progress-track"> <div class="demo-progress-fill fill-gray" id="tiis-row5-bar" style="width: 80%"></div> </div> </div> <div class="demo-progress-row" id="tiis-row-6"> <div class="demo-progress-meta"> <span class="demo-progress-name" id="tiis-row6-label">Yes/No Binary – LLM Conversion</span> <span class="demo-progress-val" style="color: var(--global-text-color-light, #6b7280)" id="tiis-row6-val">77.9% Accuracy</span> </div> <div class="demo-progress-track"> <div class="demo-progress-fill" style="background: #9ca3af; width: 77.9%" id="tiis-row6-bar"></div> </div> </div> <div class="demo-progress-row" id="tiis-row-7"> <div class="demo-progress-meta"> <span class="demo-progress-name" id="tiis-row7-label">Error Selection – LLM Conversion</span> <span class="demo-progress-val" style="color: var(--global-text-color-light, #6b7280)" id="tiis-row7-val">75.8% Accuracy</span> </div> <div class="demo-progress-track"> <div class="demo-progress-fill" style="background: #9ca3af; width: 75.8%" id="tiis-row7-bar"></div> </div> </div> <div class="demo-progress-row" id="tiis-row-8"> <div class="demo-progress-meta"> <span class="demo-progress-name" id="tiis-row8-label">No Feedback Model</span> <span class="demo-progress-val" style="color: var(--global-text-color-light, #6b7280)" id="tiis-row8-val">40.0% Accuracy</span> </div> <div class="demo-progress-track"> <div class="demo-progress-fill" style="background: #d1d5db; width: 40%" id="tiis-row8-bar"></div> </div> </div> </div> <p class="demo-video-caption" id="tiis-takeaway" style="margin-top: 0.85rem; margin-bottom: 0"> <strong>Paper Finding (LLaVA-NeXT-Video):</strong> Human feedback substantially improves verification accuracy over the No Feedback Model, surging from 40.0% up to <strong>90.0%</strong> (+50 percentage points) with Free-Text feedback. Even lightweight binary feedback elevates model accuracy to <strong>80.0%</strong> (+40 percentage points), demonstrating that modern video-language models effectively ground corrective human signals across interaction granularities. </p> </div> </div> </details> <script>
+  (function () {
+    function initTiisSimulation() {
+      var detailsWrapper = document.getElementById("tiis-details-wrapper");
+
+      // 1. Feedback Modality Explorer Controls & Elements
+      var modeBtns = document.querySelectorAll(".tiis-mode-btn");
+      var modeTitleEl = document.getElementById("tiis-mode-title");
+      var modeBadgeEl = document.getElementById("tiis-mode-badge");
+      var sentenceDisplayEl = document.getElementById("tiis-sentence-display");
+      var uiSnippetEl = document.getElementById("tiis-ui-snippet");
+      var modeDescEl = document.getElementById("tiis-mode-desc");
+      var modeSemanticEl = document.getElementById("tiis-mode-semantic");
+      var spectrumIndicatorEl = document.getElementById("tiis-spectrum-indicator");
+      var promptFeedbackEl = document.getElementById("tiis-prompt-feedback");
+      var promptNoteEl = document.getElementById("tiis-prompt-note");
+
+      var FEEDBACK_MODES = {
+        binary: {
+          title: "Human Interface: Yes / No Binary",
+          badge: "1-Bit Verification",
+          badgeClass: "badge-primary",
+          spectrum: "1/4: Binary Judgment (Low Effort, Sparse)",
+          desc: "Respond by Yes / No.",
+          semantic:
+            "Tells the system only that something is wrong. Provides only a correctness judgment without localizing the error or supplying a fix.",
+          renderedSentence: "The person is cleaning his shoes.",
+          uiHtml:
+            '<div style="display: flex; gap: 0.5rem; margin-top: 0.35rem; align-items: center;"><span style="padding: 0.3rem 0.85rem; background: var(--global-theme-color); color: var(--global-hover-text-color); border-radius: 4px; font-size: 0.82rem; font-weight: 600; opacity: 0.65; cursor: default;">YES</span><span style="padding: 0.3rem 0.85rem; background: #b91c1c; color: #fff; border-radius: 4px; font-size: 0.82rem; font-weight: 700; box-shadow: 0 0 0 2px var(--global-card-bg-color), 0 0 0 4px #b91c1c; cursor: default;">NO [Selected]</span></div>',
+          vlmFeedback: "User Feedback: No",
+          vlmNote:
+            "<em>Protocol note:</em> Binary verification indicates whether the statement is adherent or non-adherent. The model receives a concise binary indicator.",
+        },
+        selection: {
+          title: "Human Interface: Error Selection",
+          badge: "Span Localization",
+          badgeClass: "badge-danger",
+          spectrum: "2/4: Error Span (Identifies Where)",
+          desc: "Select any words that are wrong in the statement.",
+          semantic:
+            "Identifies the incorrect span but does not provide the correction. Points to where the error is located without specifying the true action.",
+          renderedSentence:
+            'The person <span style="color: var(--aria-status-error); text-decoration: underline wavy var(--aria-status-error); background: var(--aria-status-error-bg); padding: 1px 4px; border-radius: 3px; font-weight: 700;">is cleaning</span> his shoes. <span class="badge badge-danger" style="font-size: 0.68rem; vertical-align: middle; margin-left: 4px;">Error Span Selected</span>',
+          uiHtml:
+            '<div style="font-size: 0.78rem; color: var(--aria-status-error); margin-top: 0.35rem; display: flex; align-items: center; gap: 0.35rem; font-weight: 500;"><span>&#9888; Participant selected erroneous token span:</span> <strong>"is cleaning"</strong></div>',
+          vlmFeedback: "User Feedback: Error words: is cleaning",
+          vlmNote:
+            "<em>Protocol note:</em> The identified error span is formatted directly into the fine-tuning prompt to direct the model attention to the flawed tokens.",
+        },
+        correction: {
+          title: "Human Interface: Error Correction",
+          badge: "Targeted Replacement",
+          badgeClass: "badge-info",
+          spectrum: "3/4: Word Replacement (What + Fix)",
+          desc: "Correct any words that are wrong in the statement.",
+          semantic: "Provides targeted word-level corrective supervision. Identifies what is wrong and provides the specific replacement word.",
+          renderedSentence:
+            'The person is <span style="display: inline-block; border: 2px solid var(--global-theme-color); background: var(--aria-accent-bg); color: var(--aria-btn-text); font-weight: 700; padding: 1px 6px; border-radius: 4px;">wearing</span> his shoes. <span class="badge badge-primary" style="font-size: 0.68rem; vertical-align: middle; margin-left: 4px;">Replacement: "cleaning" &rarr; "wearing"</span>',
+          uiHtml:
+            '<div style="font-size: 0.78rem; color: var(--aria-btn-text); margin-top: 0.35rem; display: flex; align-items: center; gap: 0.35rem; font-weight: 500;"><span>&#10003; Target replacement entered:</span> <strong>"cleaning" &rarr; "wearing"</strong></div>',
+          vlmFeedback: "User Feedback: cleaning -> wearing",
+          vlmNote:
+            '<em>Important distinction:</em> Participants in the study interface entered the correction into an inline input box (replacing "cleaning" with "wearing"). They did <strong>NOT</strong> submit corrections using arrow notation; that syntax (<code>cleaning -&gt; wearing</code>) was constructed during prompt formatting for VLM training.',
+        },
+        freetext: {
+          title: "Human Interface: Free-Text",
+          badge: "Natural Language",
+          badgeClass: "badge-success",
+          spectrum: "4/4: Full Natural Language (Context & Syntax)",
+          desc: "Write your feedback in natural language.",
+          semantic:
+            "Allows unconstrained natural-language feedback, including corrections and additional details. Provides full sentence-level contextual supervision.",
+          renderedSentence: "The person is cleaning his shoes.",
+          uiHtml:
+            '<div style="margin-top: 0.3rem;"><div style="background: var(--global-card-bg-color, #ffffff); border: 1.5px solid var(--global-divider-color, rgba(0,0,0,0.18)); border-radius: 6px; padding: 0.4rem 0.65rem; font-size: 0.86rem; color: var(--global-text-color, #111827); font-style: italic; box-shadow: inset 0 1px 2px rgba(0,0,0,0.04);">"The person is wearing his shoes."</div></div>',
+          vlmFeedback: "User Feedback: The person is wearing his shoes.",
+          vlmNote:
+            "<em>Protocol note:</em> Unconstrained natural-language commentary provides high expressive richness, allowing the fine-tuned model to learn sentence structure, action dynamics, and contextual justification.",
+        },
+      };
+
+      function applyFeedbackMode(modeKey) {
+        var d = FEEDBACK_MODES[modeKey];
+        if (!d) return;
+
+        modeBtns.forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-mode") === modeKey);
+        });
+
+        if (modeTitleEl) modeTitleEl.textContent = d.title;
+        if (modeBadgeEl) {
+          modeBadgeEl.textContent = d.badge;
+          modeBadgeEl.className = "badge " + d.badgeClass;
+        }
+        if (sentenceDisplayEl) sentenceDisplayEl.innerHTML = d.renderedSentence;
+        if (uiSnippetEl) uiSnippetEl.innerHTML = d.uiHtml;
+        if (modeDescEl) modeDescEl.textContent = d.desc;
+        if (modeSemanticEl) modeSemanticEl.textContent = d.semantic;
+        if (spectrumIndicatorEl) spectrumIndicatorEl.textContent = d.spectrum;
+        if (promptFeedbackEl) promptFeedbackEl.textContent = d.vlmFeedback;
+        if (promptNoteEl) promptNoteEl.innerHTML = d.vlmNote;
+      }
+
+      modeBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var m = btn.getAttribute("data-mode");
+          applyFeedbackMode(m);
+        });
+      });
+
+      // 2. Empirical Benchmark Explorer Controls & Elements
+      var buttons = document.querySelectorAll(".tiis-btn");
+      var rowElements = [];
+      for (var i = 1; i <= 8; i++) {
+        rowElements.push({
+          row: document.getElementById("tiis-row-" + i),
+          label: document.getElementById("tiis-row" + i + "-label"),
+          val: document.getElementById("tiis-row" + i + "-val"),
+          bar: document.getElementById("tiis-row" + i + "-bar"),
+        });
+      }
+      var takeaway = document.getElementById("tiis-takeaway");
+
+      var viewData = {
+        next_video: {
+          takeaway:
+            "<strong>Paper Finding (LLaVA-NeXT-Video):</strong> Human feedback substantially improves verification accuracy over the No Feedback Model, surging from 40.0% up to <strong>90.0%</strong> (+50 percentage points) with Free-Text feedback. Even lightweight binary feedback elevates model accuracy to <strong>80.0%</strong> (+40 percentage points), demonstrating that modern video-language models effectively ground corrective human signals across interaction granularities.",
+          rows: [
+            { show: true, label: "Free-Text (Natural Language Feedback)", val: "90.0% Accuracy", pct: 90.0, cls: "fill-green", style: "" },
+            { show: true, label: "Error Correction – LLM Conversion", val: "84.6% Accuracy", pct: 84.6, cls: "fill-blue", style: "" },
+            { show: true, label: "Error Correction – Raw Human Feedback", val: "83.6% Accuracy", pct: 83.6, cls: "fill-blue", style: "" },
+            { show: true, label: "Yes/No Binary – Raw Human Feedback", val: "80.0% Accuracy", pct: 80.0, cls: "fill-gray", style: "" },
+            { show: true, label: "Error Selection – Raw Human Feedback", val: "80.0% Accuracy", pct: 80.0, cls: "fill-gray", style: "" },
+            { show: true, label: "Yes/No Binary – LLM Conversion", val: "77.9% Accuracy", pct: 77.9, cls: "", style: "background: #9ca3af;" },
+            { show: true, label: "Error Selection – LLM Conversion", val: "75.8% Accuracy", pct: 75.8, cls: "", style: "background: #9ca3af;" },
+            {
+              show: true,
+              label: "No Feedback Model (Fine-tuned without feedback)",
+              val: "40.0% Accuracy",
+              pct: 40.0,
+              cls: "",
+              style: "background: #d1d5db;",
+            },
+          ],
+        },
+        video_llava: {
+          takeaway:
+            "<strong>Paper Finding (Video-LLaVA):</strong> On Video-LLaVA, Error Correction with LLM conversion achieves the highest overall accuracy at <strong>81.7%</strong> (+13.3 percentage points over raw 68.4%), surpassing Free-Text (75.0%). Notably, LLM post-processing degrades sparse binary (-38.9 percentage points, dropping from 65.0% to 26.1%) and error-selection (-18.3 percentage points, dropping from 57.2% to 38.9%) signals because insufficient context leads to incorrect justifications and semantically incoherent revisions, whereas raw human feedback remains significantly more robust.",
+          rows: [
+            { show: true, label: "Error Correction – LLM Conversion", val: "81.7% Accuracy", pct: 81.7, cls: "fill-green", style: "" },
+            { show: true, label: "Free-Text (Natural Language Feedback)", val: "75.0% Accuracy", pct: 75.0, cls: "fill-blue", style: "" },
+            { show: true, label: "Error Correction – Raw Human Feedback", val: "68.4% Accuracy", pct: 68.4, cls: "fill-blue", style: "" },
+            { show: true, label: "Yes/No Binary – Raw Human Feedback", val: "65.0% Accuracy", pct: 65.0, cls: "fill-gray", style: "" },
+            { show: true, label: "Error Selection – Raw Human Feedback", val: "57.2% Accuracy", pct: 57.2, cls: "fill-gray", style: "" },
+            {
+              show: true,
+              label: "No Feedback Model (Fine-tuned without feedback)",
+              val: "40.0% Accuracy",
+              pct: 40.0,
+              cls: "",
+              style: "background: #d1d5db;",
+            },
+            { show: true, label: "Error Selection – LLM Conversion", val: "38.9% Accuracy", pct: 38.9, cls: "", style: "background: #f87171;" },
+            { show: true, label: "Yes/No Binary – LLM Conversion", val: "26.1% Accuracy", pct: 26.1, cls: "", style: "background: #f87171;" },
+          ],
+        },
+        head_to_head: {
+          takeaway:
+            "<strong>Paper Finding (Cross-Model Architecture Comparison):</strong> Both models begin at an identical <strong>40.0% accuracy</strong> under the No Feedback Model. LLaVA-NeXT-Video demonstrates broad resilience, maintaining 75.8%–90.0% accuracy across every feedback type. In contrast, Video-LLaVA is highly sensitive to feedback structure, peaking at 81.7% under Error Correction with LLM conversion. Free-text produces the strongest raw-feedback performance overall, while Error Correction with LLM conversion performs best for Video-LLaVA.",
+          rows: [
+            { show: true, label: "Free-Text: LLaVA-NeXT-Video", val: "90.0% Accuracy", pct: 90.0, cls: "fill-green", style: "" },
+            { show: true, label: "Free-Text: Video-LLaVA", val: "75.0% Accuracy", pct: 75.0, cls: "fill-blue", style: "" },
+            { show: true, label: "Error Correction (LLM): LLaVA-NeXT-Video", val: "84.6% Accuracy", pct: 84.6, cls: "fill-green", style: "" },
+            { show: true, label: "Error Correction (LLM): Video-LLaVA", val: "81.7% Accuracy", pct: 81.7, cls: "fill-blue", style: "" },
+            { show: true, label: "Yes/No Binary (Raw Human): LLaVA-NeXT-Video", val: "80.0% Accuracy", pct: 80.0, cls: "fill-green", style: "" },
+            { show: true, label: "Yes/No Binary (Raw Human): Video-LLaVA", val: "65.0% Accuracy", pct: 65.0, cls: "fill-blue", style: "" },
+            { show: true, label: "No Feedback Model: Both Architectures", val: "40.0% Accuracy", pct: 40.0, cls: "", style: "background: #d1d5db;" },
+            { show: false },
+          ],
+        },
+        processing: {
+          takeaway:
+            "<strong>Paper Finding (Raw Feedback vs. LLM Post-Processing):</strong> LLM conversion improves information-rich error-correction feedback (+13.3 percentage points on Video-LLaVA from 68.4% &rarr; 81.7%, and +1.0 percentage point on LLaVA-NeXT-Video from 83.6% &rarr; 84.6%). However, LLM conversion degrades sparse binary and error-selection feedback because insufficient context causes the LLM to generate incorrect justifications (reducing Video-LLaVA binary by -38.9 percentage points) or semantically incoherent revisions (reducing Video-LLaVA error selection by -18.3 percentage points).",
+          rows: [
+            {
+              show: true,
+              label: "Error Correction (LLM Conversion) – Video-LLaVA",
+              val: "81.7% Accuracy (+13.3 percentage points)",
+              pct: 81.7,
+              cls: "fill-green",
+              style: "",
+            },
+            { show: true, label: "Error Correction (Raw Human) – Video-LLaVA", val: "68.4% Accuracy", pct: 68.4, cls: "fill-blue", style: "" },
+            {
+              show: true,
+              label: "Error Correction (LLM Conversion) – LLaVA-NeXT",
+              val: "84.6% Accuracy (+1.0 percentage point)",
+              pct: 84.6,
+              cls: "fill-green",
+              style: "",
+            },
+            { show: true, label: "Error Correction (Raw Human) – LLaVA-NeXT", val: "83.6% Accuracy", pct: 83.6, cls: "fill-blue", style: "" },
+            { show: true, label: "Yes/No Binary (Raw Human) – Video-LLaVA", val: "65.0% Accuracy", pct: 65.0, cls: "fill-gray", style: "" },
+            {
+              show: true,
+              label: "Yes/No Binary (LLM Conversion) – Video-LLaVA",
+              val: "26.1% Accuracy (-38.9 percentage points)",
+              pct: 26.1,
+              cls: "",
+              style: "background: #f87171;",
+            },
+            { show: false },
+            { show: false },
+          ],
+        },
+      };
+
+      function applyEvaluationView(viewKey) {
+        buttons.forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-view") === viewKey);
+        });
+        var d = viewData[viewKey];
+        if (!d) return;
+
+        if (takeaway) takeaway.innerHTML = d.takeaway;
+
+        d.rows.forEach(function (rData, idx) {
+          var el = rowElements[idx];
+          if (!el || !el.row) return;
+          if (!rData || !rData.show) {
+            el.row.style.display = "none";
+          } else {
+            el.row.style.display = "";
+            el.label.innerHTML = rData.label;
+            el.val.innerHTML = rData.val;
+            el.bar.className = "demo-progress-fill" + (rData.cls ? " " + rData.cls : "");
+            if (rData.style) {
+              el.bar.setAttribute("style", "width: " + rData.pct + "%; " + rData.style);
+            } else {
+              el.bar.setAttribute("style", "width: " + rData.pct + "%;");
+            }
+          }
+        });
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var view = btn.getAttribute("data-view");
+          applyEvaluationView(view);
+        });
+      });
+
+      // Reset on details close / reopen
+      if (detailsWrapper) {
+        detailsWrapper.addEventListener("toggle", function () {
+          if (!detailsWrapper.open) {
+            applyFeedbackMode("binary");
+            applyEvaluationView("next_video");
+          }
+        });
+      }
+
+      // Initialize defaults
+      applyFeedbackMode("binary");
+      applyEvaluationView("next_video");
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initTiisSimulation);
+    } else {
+      initTiisSimulation();
+    }
+  })();
+</script> </div> </div> <script src="/assets/js/research.js?v=e54d437271136b18c6b4a06cca7e2d58" defer></script> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 The Algorithms and Architectures for Reasoning and Intelligent Automation Lab (ARIA) . Last updated: December 03, 2026. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: true
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script src="/assets/js/bootstrap-compat.js?v=b5579a3408e7c44d505c6a9755578409"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-2PF9JGR2XE"></script> <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-2PF9JGR2XE");
+</script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-aria-lab",
+    title: "ARIA Lab",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-research",
+          title: "Research",
+          description: "Core research directions of the ARIA Research Lab at NJIT, including neuro-symbolic AI, probabilistic reasoning, neural combinatorial optimization, graph optimization, human-AI interaction, vision-language AI, and AI applications.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/research/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "Research publications from the ARIA Research Lab at NJIT spanning artificial intelligence, machine learning, probabilistic reasoning, combinatorial optimization, and computer vision. For a complete and up-to-date list of publications and preprints, visit Dr. Arya&#39;s Google Scholar profile. For Dr. Arya&#39;s prior publications, including work from his doctoral research, visit Dr. Arya&#39;s publications page.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "dropdown-research-opportunities",
+              title: "Research Opportunities",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/";
+              },
+            },{id: "dropdown-undergraduate-and-m-s-research",
+              title: "Undergraduate and M.S. Research",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/undergraduate-ms-research";
+              },
+            },{id: "dropdown-project-neurosymbolic-ai",
+              title: "Project: Neurosymbolic AI",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/neurosymbolic-ai";
+              },
+            },{id: "dropdown-project-neural-combinatorial-and-constrained-optimization",
+              title: "Project: Neural Combinatorial and Constrained Optimization",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/neural-optimization";
+              },
+            },{id: "dropdown-project-deep-reinforcement-learning-for-combinatorial-optimization-on-graphs",
+              title: "Project: Deep Reinforcement Learning for Combinatorial Optimization on Graphs",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/drl-graph-optimization";
+              },
+            },{id: "dropdown-project-research-applications-of-neurosymbolic-methods",
+              title: "Project: Research Applications of Neurosymbolic Methods",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/applications";
+              },
+            },{id: "nav-software-amp-research-artifacts",
+          title: "Software &amp; Research Artifacts",
+          description: "Software, datasets, benchmarks, and reusable research artifacts from the ARIA Research Lab at NJIT, including Neural Dual Bounds, NeuPI, CaptainCook4D, Learning to Condition, CoLa-VAE, and neural optimization.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-talks",
+          title: "talks",
+          description: "Invited talks, tutorials, and conference presentations from the ARIA Research Lab at NJIT.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/talks/";
+          },
+        },{id: "nav-people",
+          title: "people",
+          description: "Members of the ARIA Research Lab at NJIT, directed by Dr. Shivvrat Arya.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/people/";
+          },
+        },{id: "nav-news",
+          title: "news",
+          description: "News and announcements from the ARIA Research Lab at NJIT, directed by Dr. Shivvrat Arya.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/news/";
+          },
+        },{id: "news-milestone-dr-arya-has-joined-njit-as-an-assistant-professor-in-the-department-of-computer-science-at-the-ying-wu-college-of-computing",
+          title: 'Milestone Dr. Arya has joined NJIT as an Assistant Professor in the Department...',
+          description: "",
+          section: "News",},{id: "news-paper-award-our-paper-relink-edge-activation-for-closed-network-influence-maximization-via-deep-reinforcement-learning-has-been-accepted-for-publication-in-the-proceedings-of-the-34th-acm-international-conference-on-information-and-knowledge-management-cikm-2025-as-an-oral-presentation-cikm-2025-oral-presentation",
+          title: 'Paper Award Our paper, “RELINK: Edge Activation for Closed Network Influence Maximization via...',
+          description: "",
+          section: "News",},{id: "news-paper-our-paper-learning-to-condition-a-neural-heuristic-for-scalable-mpe-inference-has-been-accepted-for-publication-in-the-thirty-ninth-annual-conference-on-neural-information-processing-systems-neurips-2025-as-a-poster-presentation-code",
+          title: 'Paper Our paper, “Learning to Condition: A Neural Heuristic for Scalable MPE Inference...',
+          description: "",
+          section: "News",},{id: "news-paper-award-our-paper-neural-dual-bounds-valid-by-construction-jglp-warm-starts-for-map-and-constrained-map-has-been-accepted-for-publication-in-advances-in-neural-information-processing-systems-neurips-2026-as-a-spotlight-presentation-top-1-of-papers-neurips-2026-spotlight-top-1",
+          title: 'Paper Award Our paper, “Neural Dual Bounds: Valid-by-Construction JGLP Warm-Starts for MAP and...',
+          description: "",
+          section: "News",},{id: "news-paper-our-paper-leap-learning-evolutionary-advantage-policies-for-fixation-maximization-via-deep-reinforcement-learning-has-been-published-in-the-proceedings-of-the-35th-acm-international-conference-on-information-and-knowledge-management-cikm-2026",
+          title: 'Paper Our paper, “LEAP: Learning Evolutionary Advantage Policies for Fixation Maximization via Deep...',
+          description: "",
+          section: "News",},{id: "news-paper-our-paper-learning-to-bound-monotonic-calibrated-neural-upper-bounds-for-mpe-inference-has-been-accepted-for-publication-in-the-41st-annual-aaai-conference-on-artificial-intelligence-aaai-2027-main-technical-track-13-2-acceptance-rate",
+          title: 'Paper Our paper, “Learning to Bound: Monotonic, Calibrated Neural Upper Bounds for MPE...',
+          description: "",
+          section: "News",},{id: "projects-captaincook4d",
+          title: 'CaptainCook4D',
+          description: "Egocentric 4D dataset of people following recipes correctly and with errors. 384 recordings (94.5 hours) with step annotations, fine-grained action annotations for 20% of the data, and baseline code.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/CaptainCook4D/";
+            },},{id: "projects-beacon",
+          title: 'BEACON',
+          description: "Attention-based network that scores local search moves by predicted reduction in Hamming distance to a near-optimal solution, for repeated MPE queries on one model.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/beacon/";
+            },},{id: "projects-cola-vae",
+          title: 'CoLa-VAE',
+          description: "Variational autoencoder that uses ligand-receptor communication structure to learn latent representations and denoise single-cell and spatial transcriptomic data.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/cola-vae/";
+            },},{id: "projects-ddn",
+          title: 'DDN',
+          description: "Deep dependency networks for multi-label image and video classification, with local search and integer linear programming inference.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ddn/";
+            },},{id: "projects-itself-and-guide",
+          title: 'ITSELF and GUIDE',
+          description: "Neural solvers for arbitrary MPE queries, trained without precomputed solutions. ITSELF refines answers at test time; GUIDE adds teacher-student training.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/itself/";
+            },},{id: "projects-l2b",
+          title: 'L2B',
+          description: "Neural network that predicts upper bounds for branch-and-bound MPE search in milliseconds. Bounds are monotone in the evidence by construction, and calibration makes them valid with high probability.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/l2b/";
+            },},{id: "projects-l2c",
+          title: 'L2C',
+          description: "Neural heuristic that scores variable-value assignments by their utility for conditioning, before exact MPE inference or within branch-and-bound search.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/l2c/";
+            },},{id: "projects-leap",
+          title: 'LEAP',
+          description: "Deep reinforcement learning for selecting the network nodes where mutants get a fitness advantage, to maximize their fixation probability under the positional Moran process.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/leap/";
+            },},{id: "projects-neupi",
+          title: 'NeuPI',
+          description: "PyTorch library for training neural solvers for MPE and marginal MAP queries, using the probabilistic model itself as the supervisory signal.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/neupi/";
+            },},{id: "projects-neural-dual-bounds",
+          title: 'Neural Dual Bounds',
+          description: "A neural network predicts dual messages that give a valid upper bound for MAP inference in one forward pass, and a warm start for join-graph linear programming (JGLP).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/neural-dual-bounds/";
+            },},{id: "projects-relink",
+          title: 'RELINK',
+          description: "Deep reinforcement learning for selecting edges to activate under a budget, to maximize influence spread in closed social networks.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/relink/";
+            },},{id: "projects-sine",
+          title: 'SINE',
+          description: "Neural MPE solver that embeds the graphical model&#39;s structure and parameters, with two methods for discretizing the network&#39;s continuous outputs.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/sine/";
+            },},{id: "projects-ss-cmpe",
+          title: 'SS-CMPE',
+          description: "Self-supervised training of neural networks that solve constrained MPE queries in probabilistic graphical models, without precomputed solutions.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ss-cmpe/";
+            },},{id: "projects-ssmp",
+          title: 'SSMP',
+          description: "Self-supervised neural solver for marginal MAP queries over probabilistic circuits. The trained network answers a query in one forward pass.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ssmp/";
+            },},{id: "projects-human-in-the-loop-feedback-for-vlms",
+          title: 'Human-in-the-Loop Feedback for VLMs',
+          description: "Interactive results for a user study that compares four ways people can review and correct model predictions on videos, weighing human effort against model improvement.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/vlm-feedback/";
+            },},{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/aria-research-lab", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> <script defer src="/assets/al_email_protect/js/email-protect.js"></script> </body> </html>
