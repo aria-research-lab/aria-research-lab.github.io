@@ -2,6 +2,7 @@
   "scripts": {
     "lint:prettier": "prettier . --check",
     "lint:projects": "ruby bin/validate_projects.rb",
+    "lint:research": "ruby bin/validate_research.rb",
     "lint:style-contract": "node test/style_contract.js",
     "test:projects": "playwright test --config test/projects/playwright.config.js",
     "test:visual": "playwright test --config test/visual/playwright.config.js",

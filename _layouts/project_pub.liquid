@@ -13,4 +13,4 @@
   {{- author.last | remove: '*' }}
   {%- unless forloop.last %}, {% endunless -%}
 {%- endfor -%}
-@@END@@
+@@F@@{{ entry.code }}@@F@@{{ entry.status }}@@END@@

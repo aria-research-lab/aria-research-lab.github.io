@@ -31,7 +31,7 @@
           <span>Peak VLM Accuracy</span>
           <span class="badge badge-success" style="font-size: 0.72rem">Free-Text</span>
         </div>
-        <div class="metric-speedup speedup-ssmp" id="metric-tiis-gain">90.0% Accuracy</div>
+        <div class="metric-speedup speedup-ssmp">90.0% Accuracy</div>
         <div class="metric-stats">
           <strong>No Feedback Model:</strong> 40.0% &rarr; 90.0% (+50 percentage points)<br />
           <strong>Architecture:</strong> LLaVA-NeXT-Video<br />
@@ -597,12 +597,10 @@
           bar: document.getElementById("tiis-row" + i + "-bar"),
         });
       }
-      var metricGain = document.getElementById("metric-tiis-gain");
       var takeaway = document.getElementById("tiis-takeaway");
 
       var viewData = {
         next_video: {
-          gain: "90.0% Peak (LLaVA-NeXT)",
           takeaway:
             "<strong>Paper Finding (LLaVA-NeXT-Video):</strong> Human feedback substantially improves verification accuracy over the No Feedback Model, surging from 40.0% up to <strong>90.0%</strong> (+50 percentage points) with Free-Text feedback. Even lightweight binary feedback elevates model accuracy to <strong>80.0%</strong> (+40 percentage points), demonstrating that modern video-language models effectively ground corrective human signals across interaction granularities.",
           rows: [
@@ -624,7 +622,6 @@
           ],
         },
         video_llava: {
-          gain: "81.7% Peak (Video-LLaVA)",
           takeaway:
             "<strong>Paper Finding (Video-LLaVA):</strong> On Video-LLaVA, Error Correction with LLM conversion achieves the highest overall accuracy at <strong>81.7%</strong> (+13.3 percentage points over raw 68.4%), surpassing Free-Text (75.0%). Notably, LLM post-processing degrades sparse binary (-38.9 percentage points, dropping from 65.0% to 26.1%) and error-selection (-18.3 percentage points, dropping from 57.2% to 38.9%) signals because insufficient context leads to incorrect justifications and semantically incoherent revisions, whereas raw human feedback remains significantly more robust.",
           rows: [
@@ -646,7 +643,6 @@
           ],
         },
         head_to_head: {
-          gain: "LLaVA-NeXT vs. Video-LLaVA",
           takeaway:
             "<strong>Paper Finding (Cross-Model Architecture Comparison):</strong> Both models begin at an identical <strong>40.0% accuracy</strong> under the No Feedback Model. LLaVA-NeXT-Video demonstrates broad resilience, maintaining 75.8%–90.0% accuracy across every feedback type. In contrast, Video-LLaVA is highly sensitive to feedback structure, peaking at 81.7% under Error Correction with LLM conversion. Free-text produces the strongest raw-feedback performance overall, while Error Correction with LLM conversion performs best for Video-LLaVA.",
           rows: [
@@ -661,7 +657,6 @@
           ],
         },
         processing: {
-          gain: "Raw vs. LLM Post-Processing",
           takeaway:
             "<strong>Paper Finding (Raw Feedback vs. LLM Post-Processing):</strong> LLM conversion improves information-rich error-correction feedback (+13.3 percentage points on Video-LLaVA from 68.4% &rarr; 81.7%, and +1.0 percentage point on LLaVA-NeXT-Video from 83.6% &rarr; 84.6%). However, LLM conversion degrades sparse binary and error-selection feedback because insufficient context causes the LLM to generate incorrect justifications (reducing Video-LLaVA binary by -38.9 percentage points) or semantically incoherent revisions (reducing Video-LLaVA error selection by -18.3 percentage points).",
           rows: [
@@ -705,7 +700,6 @@
         var d = viewData[viewKey];
         if (!d) return;
 
-        if (metricGain) metricGain.innerHTML = d.gain;
         if (takeaway) takeaway.innerHTML = d.takeaway;
 
         d.rows.forEach(function (rData, idx) {

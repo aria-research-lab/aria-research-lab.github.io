@@ -1,0 +1,40 @@
+---
+layout: default
+---
+{%- comment -%}
+  Standalone page of one interactive demo (page.demo is an id in _data/research.yml). Direction pages load the demo from
+  here on request, so the include is rendered in one place only.
+{%- endcomment -%}
+{%- include projects/pub_index.liquid -%}
+{%- assign research = site.data.research -%}
+{%- assign demo = research.demos | where: 'id', page.demo | first -%}
+{%- assign direction = research.directions | where: 'slug', demo.direction | first -%}
+{%- capture direction_url -%}{{ '/research/' | append: direction.slug | append: '/' | relative_url }}{%- endcapture -%}
+{%- assign demo_file = 'research-interactive-demos/' | append: demo.file -%}
+<link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url | bust_file_cache }}">
+
+<div class="post rs-page rs-demo-page">
+  <nav class="rs-breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ '/research/' | relative_url }}">Research</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ direction_url }}#{{ demo.anchor }}">{{ direction.short }}</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Interactive demo</span>
+  </nav>
+  <h1 class="post-title">{{ demo.title }}</h1>
+  <p class="rs-lede">{{ demo.text }}</p>
+  <p class="rs-demo-evidence">
+    {{ demo.evidence }}. Papers:
+    {% for key in demo.papers -%}
+      {%- assign paper = research.papers[key] -%}
+      {%- include projects/pub_lookup.liquid key=key -%}
+      <a href="{{ pub_href }}">{{ paper.name }}</a>
+      {%- unless forloop.last %}, {% endunless -%}
+    {%- endfor -%}
+    .
+  </p>
+  <div class="rs-demo-host" data-demo>
+    {% include {{ demo_file }} %}
+  </div>
+</div>
+<script src="{{ '/assets/js/research.js' | relative_url | bust_file_cache }}" defer></script>

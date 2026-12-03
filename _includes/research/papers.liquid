@@ -1,0 +1,83 @@
+{%- comment -%}
+  include research/papers.liquid keys="bibkey, bibkey"
+  Papers with their notes from _data/research.yml. Requires `pub_index` (include projects/pub_index.liquid once per page).
+  Workshop papers and preprints are less prominent than full papers. The short name is printed only when it adds something.
+{%- endcomment -%}
+{%- assign paper_keys = include.keys | split: ',' -%}
+<ul class="rs-papers" markdown="0">
+  {%- for raw_key in paper_keys -%}
+    {%- assign key = raw_key | strip -%}
+    {%- assign paper = site.data.research.papers[key] -%}
+    {%- include projects/pub_lookup.liquid key=key -%}
+    {%- if pub_found -%}
+      {%- assign minor = false -%}
+      {%- if pub_category == 'workshop' or pub_category == 'preprint' or pub_venue == 'arXiv' or pub_venue == 'bioRxiv' -%}
+        {%- assign minor = true -%}
+      {%- endif -%}
+      <li
+        id="{{ key | slugify }}"
+        {% if minor %}
+          class="rs-paper-minor"
+        {% endif %}
+      >
+        <p class="rs-paper-title">
+          <a href="{{ pub_href }}">{{ pub_title }}</a>
+        </p>
+        <p class="rs-paper-meta">
+          {% include research/venue.liquid full=true -%}
+          {%- unless paper.descriptive or pub_title contains paper.name %}
+            <span class="rs-paper-name">{{ paper.name }}</span>
+          {%- endunless -%}
+        </p>
+        <p>{{ paper.note }}</p>
+        {%- for earlier_key in paper.earlier -%}
+          {%- assign earlier = site.data.research.papers[earlier_key] -%}
+          {%- include projects/pub_lookup.liquid key=earlier_key -%}
+          {%- if pub_found -%}
+            <p class="rs-earlier" id="{{ earlier_key | slugify }}">
+              Earlier version: <a href="{{ pub_href }}">{{ pub_title }}</a>
+              {% include research/venue.liquid -%}
+              . {{ earlier.note }}
+            </p>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if paper.earlier -%}
+          {%- include projects/pub_lookup.liquid key=key -%}
+        {%- endif -%}
+        <p class="rs-paper-links">
+          <a href="{{ pub_href }}"
+            >Paper<span class="rs-hidden">: {{ pub_title }}</span></a
+          >
+          {%- for project in site.projects -%}
+            {%- if project.publications.size > 0 and project.publications[0] == key and project.project_id != 'neupi' %}
+              <a href="{{ project.redirect | default: project.url | relative_url }}">Project page</a>
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if pub_code != '' %}
+            <a href="{{ pub_code }}">Code</a>
+          {%- endif -%}
+          {%- if paper.website %}
+            <a href="{{ paper.website }}">Website</a>
+          {%- endif -%}
+          {%- if paper.certificate %}
+            <a href="{{ paper.certificate }}">Certificate</a>
+          {%- endif -%}
+        </p>
+        {%- if paper.details -%}
+          <details class="rs-more">
+            <summary>
+              Details
+              <span class="rs-hidden"> for {{ paper.name }}</span>
+            </summary>
+            <ul>
+              {%- for detail in paper.details -%}
+                <li>{{ detail }}</li>
+              {%- endfor -%}
+            </ul>
+          </details>
+        {%- endif -%}
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>

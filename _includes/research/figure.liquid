@@ -1,0 +1,27 @@
+{%- comment -%}
+  include research/figure.liquid src="/assets/img/..." width= height= alt="" caption=""
+  The image can be enlarged by click; the link does the same for keyboards and for pinch zoom on phones.
+  Figures load with the page (they are small), so that saved and printed pages have no blank areas.
+  decoding="sync" belongs to this: with "async", full-page captures left loaded figures unpainted.
+  assets/js/research.js collapses the figure to its alternative text when the image cannot load.
+{%- endcomment -%}
+<figure class="rs-figure" markdown="0">
+  <img
+    src="{{ include.src | relative_url }}"
+    width="{{ include.width }}"
+    height="{{ include.height }}"
+    alt="{{ include.alt | escape }}"
+    loading="{{ include.loading | default: 'eager' }}"
+    {% if include.priority %}
+      fetchpriority="{{ include.priority }}"
+    {% endif %}
+    decoding="sync"
+    data-zoomable
+  >
+  <figcaption>
+    {{ include.caption }}
+    <a class="rs-full-size" href="{{ include.src | relative_url }}" target="_blank" rel="noopener"
+      >Full size<span class="rs-hidden"> figure (opens in a new tab): {{ include.caption }}</span></a
+    >
+  </figcaption>
+</figure>

@@ -1,0 +1,70 @@
+{%- comment -%}
+  include research/lead.liquid
+  Top of a direction page, after the introduction: its lines of work with selected contributions, and its main figure.
+  Everything comes from the direction's entry in _data/research.yml. Requires `pub_index`.
+{%- endcomment -%}
+{%- assign lead = site.data.research.directions | where: 'slug', page.direction | first -%}
+{%- assign threads = lead.threads | default: lead.subdirections -%}
+<div class="rs-lead{% if lead.figure.video %} rs-lead-side{% endif %}" markdown="0">
+  <ul class="rs-threads-list">
+    {%- for thread in threads -%}
+      <li>
+        <a class="rs-thread-name" href="#{{ thread.link | default: thread.name | slugify }}">{{ thread.name }}</a>
+        <span class="rs-thread-text">{{ thread.text | capitalize }}</span>
+        <span class="rs-thread-papers">
+          {%- for key in thread.papers -%}
+            {%- assign paper = site.data.research.papers[key] -%}
+            {%- include projects/pub_lookup.liquid key=key -%}
+            {%- if pub_found -%}
+              <span class="rs-thread-paper">
+                {%- if paper.descriptive -%}
+                  <a href="#{{ key | slugify }}">
+                    {%- include research/venue.liquid -%}
+                    <span class="rs-hidden">: {{ pub_title }}</span></a
+                  >
+                {%- else -%}
+                  <a href="#{{ key | slugify }}">{{ paper.name }}</a>
+                  {% include research/venue.liquid -%}
+                {%- endif -%}
+              </span>
+            {%- endif -%}
+          {%- endfor -%}
+        </span>
+      </li>
+    {%- endfor -%}
+  </ul>
+  {%- if lead.figure.video -%}
+    <figure class="rs-figure">
+      <video
+        controls
+        muted
+        playsinline
+        preload="none"
+        width="1280"
+        height="720"
+        poster="{{ lead.figure.src | relative_url }}"
+        aria-label="{{ lead.figure.video_caption | escape }} Without sound. Still image: {{ lead.figure.alt | escape }}"
+      >
+        {%- for file in lead.figure.video -%}
+          {%- assign extension = file | split: '.' | last -%}
+          <source src="{{ file | relative_url }}" type="video/{{ extension }}">
+        {%- endfor -%}
+      </video>
+      <figcaption>
+        {{ lead.figure.video_caption }} Plays on request, without sound.
+        <a class="rs-full-size" href="{{ lead.figure.src | relative_url }}" target="_blank" rel="noopener"
+          >Still image<span class="rs-hidden"> (opens in a new tab)</span></a
+        >
+      </figcaption>
+    </figure>
+  {%- else -%}
+    {%-
+      include research/figure.liquid
+      src=lead.figure.src
+      width=lead.figure.width
+      height=lead.figure.height
+      alt=lead.figure.alt
+      caption=lead.figure.caption
+    -%}
+  {%- endif -%}
+</div>

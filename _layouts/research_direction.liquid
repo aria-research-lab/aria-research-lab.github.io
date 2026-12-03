@@ -1,0 +1,190 @@
+---
+layout: default
+---
+{%- comment -%}
+  A research direction page. The Markdown body holds the introduction and the lines of work; names, questions, papers,
+  trajectories, current research, goals, and demos come from _data/research.yml through page.direction. Parts without
+  content are left out. See docs/RESEARCH-PAGES.md.
+{%- endcomment -%}
+{%- include projects/pub_index.liquid -%}
+{%- assign research = site.data.research -%}
+{%- assign direction = research.directions | where: 'slug', page.direction | first -%}
+{%- assign pillar = direction.pillar -%}
+{%- assign direction_projects = site.projects | where_exp: 'p', 'p.research_areas contains pillar' | sort: 'importance' -%}
+{%- assign direction_demos = research.demos | where: 'direction', direction.slug -%}
+{%- capture outlook_title -%}
+  {%- if direction.current and direction.goal -%}
+    Current research and long-term goal
+  {%- elsif direction.current -%}
+    Current research
+  {%- else -%}
+    Long-term goal
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign sections = content | split: '<h2 id="' -%}
+{%- capture toc_items -%}
+  <li><a href="#{{ pillar | slugify }}">Overview</a></li>
+  {%- for section in sections offset: 1 -%}
+    {%- assign section_id = section | split: '"' | first -%}
+    {%- assign section_title = section | split: '</h2>' | first | split: '>' | last -%}
+    {%- assign parts = section | split: '<h3 id="' -%}
+    <li>
+      <a href="#{{ section_id }}">{{ section_title }}</a>
+      {%- if parts.size > 1 -%}
+        <ol>
+          {%- for part in parts offset: 1 -%}
+            {%- assign part_id = part | split: '"' | first -%}
+            {%- assign part_title = part | split: '</h3>' | first | split: '>' | last -%}
+            <li><a href="#{{ part_id }}">{{ part_title }}</a></li>
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
+    </li>
+  {%- endfor -%}
+  {%- if direction.tracks -%}
+    <li><a href="#research-trajectory">Research trajectory</a></li>
+  {%- endif -%}
+  {%- if direction.current or direction.goal -%}
+    <li><a href="#outlook">{{ outlook_title }}</a></li>
+  {%- endif -%}
+  <li><a href="#resources">Resources and opportunities</a></li>
+{%- endcapture -%}
+<link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url | bust_file_cache }}">
+
+<div class="post rs-page rs-detail">
+  <nav class="rs-breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ '/research/' | relative_url }}">Research</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ direction.short }}</span>
+  </nav>
+
+  <div class="rs-columns">
+    <nav class="rs-toc" aria-label="On this page">
+      <details>
+        <summary>On this page<span class="rs-toc-current" aria-hidden="true"></span></summary>
+        <ol>
+          {{ toc_items }}
+        </ol>
+      </details>
+    </nav>
+
+    <article class="rs-body">
+      <header class="rs-hero">
+        <h1 class="post-title" id="{{ pillar | slugify }}">{{ pillar }}</h1>
+        <p class="rs-question">{{ direction.question }}</p>
+      </header>
+
+      {{ content }}
+
+      {% if direction.tracks %}
+        <h2 id="research-trajectory">Research trajectory</h2>
+        <p>Milestones in order of publication. Neighbors need not build on each other; where a connection is documented, it is noted.</p>
+        {% include research/trajectory.liquid direction=direction.slug %}
+      {% endif %}
+
+      {% if direction.current or direction.goal %}
+        <h2 id="outlook">{{ outlook_title }}</h2>
+        <dl class="rs-outlook">
+          {% if direction.current %}
+            <div>
+              <dt
+                {% unless direction.current and direction.goal %}
+                  class="rs-hidden"
+                {% endunless %}
+              >
+                Current research
+              </dt>
+              <dd>{{ direction.current | markdownify }}</dd>
+            </div>
+          {% endif %}
+          {% if direction.goal %}
+            <div>
+              <dt
+                {% unless direction.current and direction.goal %}
+                  class="rs-hidden"
+                {% endunless %}
+              >
+                Long-term goal
+              </dt>
+              <dd>{{ direction.goal | markdownify }}</dd>
+            </div>
+          {% endif %}
+        </dl>
+      {% endif %}
+
+      <h2 id="resources">Resources and opportunities</h2>
+      <div class="rs-resources">
+        <section>
+          <h3>Publications by topic</h3>
+          <ul>
+            {%- for pair in site.data.publication_tags -%}
+              {%- if pair[1].research_pillar == pillar -%}
+                {%- assign tag_slug = pair[0] | replace: '&', 'and' | slugify -%}
+                <li>
+                  <a href="{{ '/publications/' | relative_url }}?tag={{ tag_slug }}">{{ pair[0] }}</a>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </section>
+        {% if direction_projects.size > 0 %}
+          <section>
+            <h3>Software and artifacts</h3>
+            <ul>
+              {%- for project in direction_projects -%}
+                <li>
+                  <a href="{{ project.redirect | default: project.url | relative_url }}">{{ project.title }}</a>
+                  {%- if direction.artifact_notes[project.project_id] -%}
+                    : {{ direction.artifact_notes[project.project_id] }}
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+            <p><a href="{{ '/projects/' | relative_url }}?area={{ pillar | slugify }}">Browse with filters</a></p>
+          </section>
+        {% endif %}
+        {% if direction_demos.size > 0 %}
+          <section>
+            <h3>Interactive demos</h3>
+            <ul>
+              {%- for demo in direction_demos -%}
+                <li>
+                  <a href="{{ '/research/demos/' | append: demo.id | append: '/' | relative_url }}">{{ demo.title }}</a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </section>
+        {% endif %}
+        <section>
+          <h3>For students</h3>
+          <ul>
+            {%- for opportunity in direction.opportunities -%}
+              <li>
+                <a href="{{ opportunity.url | relative_url }}">{{ opportunity.label }}</a>
+              </li>
+            {%- endfor -%}
+            <li><a href="{{ '/hiring/' | relative_url }}">All research opportunities</a></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Collaboration</h3>
+          <p>We welcome collaborations in this area. Please contact <a href="https://shivvrat.github.io/">Dr. Arya</a>.</p>
+        </section>
+      </div>
+
+      {% for item in research.directions %}
+        {% if item.slug == direction.slug %}
+          {% assign previous_index = forloop.index0 | minus: 1 %}
+          {% assign next_index = forloop.index0 | plus: 1 | modulo: research.directions.size %}
+        {% endif %}
+      {% endfor %}
+      {% assign previous = research.directions[previous_index] %}
+      {% assign next = research.directions[next_index] %}
+      <nav class="rs-pager" aria-label="Other research directions">
+        <a href="{{ '/research/' | append: previous.slug | append: '/' | relative_url }}"><span>Previous</span> {{ previous.pillar }}</a>
+        <a href="{{ '/research/' | append: next.slug | append: '/' | relative_url }}"><span>Next</span> {{ next.pillar }}</a>
+      </nav>
+    </article>
+  </div>
+</div>
+<script src="{{ '/assets/js/research.js' | relative_url | bust_file_cache }}" defer></script>

@@ -1,0 +1,39 @@
+{%- comment -%}
+  include research/trajectory.liquid direction="<slug>"
+  Parallel tracks of milestones. Order within a track is time, not dependency; `builds` in _data/research.yml states a
+  relation that the paper itself makes. Workshop papers and preprints get a smaller, open marker. Requires `pub_index`.
+{%- endcomment -%}
+{%- assign direction = site.data.research.directions | where: 'slug', include.direction | first -%}
+<div class="rs-tracks" markdown="0">
+  {%- for track in direction.tracks -%}
+    <section class="rs-track" aria-label="{{ track.name }}">
+      <h3 class="rs-track-name">{{ track.name }}</h3>
+      <ol>
+        {%- for key in track.papers -%}
+          {%- assign paper = site.data.research.papers[key] -%}
+          {%- include projects/pub_lookup.liquid key=key -%}
+          {%- if pub_found -%}
+            {%- assign minor = false -%}
+            {%- if pub_category == 'workshop' or pub_category == 'preprint' or pub_venue == 'arXiv' or pub_venue == 'bioRxiv' -%}
+              {%- assign minor = true -%}
+            {%- endif -%}
+            <li
+              {% if minor %}
+                class="rs-step-minor"
+              {% endif %}
+            >
+              <p class="rs-step-head">
+                <a href="#{{ key | slugify }}">{{ paper.name }}</a>
+                {% include research/venue.liquid %}
+              </p>
+              <p>{{ paper.step }}</p>
+              {%- if paper.builds -%}
+                <p class="rs-builds">{{ paper.builds }}</p>
+              {%- endif -%}
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ol>
+    </section>
+  {%- endfor -%}
+</div>

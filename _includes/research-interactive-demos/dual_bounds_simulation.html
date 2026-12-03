@@ -1,4 +1,4 @@
-<details class="interactive-demo-wrapper" markdown="0">
+<details class="interactive-demo-wrapper" id="dual-bounds-details-wrapper" markdown="0">
   <summary class="interactive-demo-summary">
     <span class="interactive-demo-summary-title">
       <span class="interactive-demo-summary-badge">Interactive Demo</span>
@@ -78,7 +78,8 @@
         <div class="metric-speedup speedup-ssmp">0 Violations</div>
         <div class="metric-stats">
           <strong>Validity:</strong> 100% by construction<br />
-          <strong>Dual Gap:</strong> Up to 10<sup>6</sup>&times; reduction in 100 iters<br />
+          <strong>Dual gap with warm start:</strong> comparable to zero initialization in the worst case, up to six orders of magnitude tighter in the
+          best case, largest gains in early iterations (15 UAI benchmark models)<br />
           <strong>Solvers:</strong> JGLP &amp; Constrained MAP
         </div>
       </div>
@@ -92,7 +93,7 @@
         <div class="metric-stats">
           <strong>Scaling:</strong> Exponential in treewidth <em>w</em><br />
           <strong>Search:</strong> Full combinatorial tree expansion<br />
-          <strong>Initialization:</strong> Zero or uniform warm-starts
+          <strong>JGLP initialization:</strong> Zero messages
         </div>
       </div>
     </div>

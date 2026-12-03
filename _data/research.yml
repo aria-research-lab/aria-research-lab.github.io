@@ -1,0 +1,383 @@
+# Shared content for /research/ and the research direction pages. Guide: docs/RESEARCH-PAGES.md
+#
+# Titles, venues, years, awards, and links come from _bibliography/papers.bib through the keys below.
+# Direction names come from the research pillars in the synced _data/publication_tags.yml.
+# Publish only published or already announced work here.
+
+statement: Learning to reason and optimize in complex, structured domains.
+
+vision: >-
+  Our research lies at the intersection of learning, reasoning, and optimization. We develop principled AI methods that
+  leverage structured knowledge, reason under uncertainty, and efficiently solve complex computational problems. Our work
+  encompasses foundational advances in neuro-symbolic reasoning, probabilistic inference, and neural combinatorial
+  optimization, with applications in multimodal intelligence, human-AI interaction, and scientific discovery.
+
+# How directions relate, listed under the agenda map. `kind: documented` needs a paper that shows the relation; everything
+# else is `conceptual` and is shown as a shared methodological principle.
+relations:
+  - kind: conceptual
+    between: [neurosymbolic-inference, neural-combinatorial-optimization]
+    label: Both amortize computation across related problem instances
+  - kind: documented
+    between: [neurosymbolic-inference, structured-multimodal-intelligence]
+    label: Probabilistic models explain and label activities in videos
+    papers: [Explainable_AI_TiiS, pmlr-v238-arya24a]
+  - kind: conceptual
+    between: [structured-multimodal-intelligence, ai-for-scientific-discovery]
+    label: Both combine learned representations with domain structure
+
+# Ideas that run across directions. Every theme names papers that show it.
+themes:
+  - name: Amortized inference and combinatorial optimization
+    text: >-
+      We learn inference mappings, solver guidance, and combinatorial optimization policies that can be reused across related
+      queries or problem instances, amortizing learning costs over repeated reasoning and combinatorial optimization tasks.
+    papers:
+      - arya_2024_networkapproximatorsa
+      - arya_2024_solveconstraineda
+      - arya2024_nn_mpe_nips
+      - pmlr-v258-arya25a
+      - malhotra2025learning
+      - malhotra2026learningguidelocalsearch
+      - vyas2026neural
+      - vyas2026learning
+      - arya2025relink
+      - ghosh2026leap
+  - name: Structure-aware learning
+    text: Models and datasets represent graphs, procedures, and domain knowledge explicitly.
+    papers: [pmlr-v258-arya25a, 2024captaincookdnips, Chen2026.03.28.715052.CCC]
+  - name: Reliability
+    text: >-
+      We investigate learning-based inference methods that preserve mathematical guarantees through architectural constraints
+      or provide calibrated probabilistic guarantees. Neural Dual Bounds predicts deterministically valid upper bounds. L2B
+      calibrates each bound to be valid with high probability at a search node, not jointly over a whole search.
+    papers: [vyas2026neural, vyas2026learning]
+  - name: Explainability and human-in-the-loop learning
+    text: >-
+      We have investigated methods for explaining model predictions and, in separate work, for incorporating human feedback into
+      multimodal learning.
+    papers: [Explainable_AI_TiiS, TiiS_FACOLE_HITL]
+
+# `current: false` on a subdirection lists it under "Also studied" instead of "Current research focus" on the overview.
+# On a subdirection or thread, `papers` are the contributions that the top of the direction page links to.
+#   threads:         lines of work for the top of the direction page, when they are finer than the subdirections
+#   figure.video:    files to play instead of the still image on the direction page
+#   current, goal:   current research and long-term goal (Markdown). Only text that the lab has already made public or the
+#                    lab director has approved; leave the field out otherwise.
+#   artifact_notes:  why an artifact that also belongs to another direction is listed here
+directions:
+  - slug: neurosymbolic-inference
+    pillar: Neuro-Symbolic Reasoning and Probabilistic Inference
+    short: Neuro-symbolic inference
+    tab: Inference
+    question: How can learning accelerate complex reasoning while preserving structure, solution quality, and mathematical reliability?
+    agenda: >-
+      Probabilistic models represent uncertain, structured systems, but computing their most probable explanation (MPE) is NP-hard
+      in general. We combine neural networks with probabilistic inference, symbolic structure, classical algorithms, and
+      mathematical optimization. Learned models either directly approximate inference solutions or augment classical
+      inference algorithms with conditioning strategies, local-search guidance, and bounds.
+    subdirections:
+      - name: Neural Approximation of Probabilistic Inference
+        text: networks that directly approximate inference solutions
+        papers: [pmlr-v258-arya25a, arya2024_nn_mpe_nips, arya_2024_networkapproximatorsa]
+      - name: Neural-Augmented Classical Probabilistic Inference
+        text: learned guidance and bounds for classical algorithms
+        papers: [vyas2026learning, vyas2026neural, malhotra2025learning]
+      - name: Optimization-Based Structured Inference
+        text: integer programming and local search over learned dependencies
+        papers: [pmlr-v238-arya24a]
+    figure:
+      src: /assets/img/publication_preview/nn_pipeline.png
+      width: 1429
+      height: 478
+      alt: "Pipeline: a probabilistic model and an input query are embedded, a neural network is trained with a loss computed from the model, and inference and discretization modules turn its output into query values."
+      caption: Neural inference pipeline. The probabilistic model itself supplies the training signal.
+    featured: [vyas2026learning, vyas2026neural, malhotra2025learning, arya2024_nn_mpe_nips]
+    tracks:
+      - name: Neural approximation
+        papers: [arya_2024_networkapproximatorsa, arya_2024_solveconstraineda, arya2024_nn_mpe_nips, pmlr-v258-arya25a]
+      - name: Neural-augmented solvers
+        papers: [malhotra2025learning, malhotra2026learningguidelocalsearch, vyas2026neural, vyas2026learning]
+      - name: Optimization-based inference
+        papers: [pmlr-v238-arya24a]
+    current: >-
+      [L2B](#vyas2026learning) has been accepted at AAAI 2027. [BEACON](#malhotra2026learningguidelocalsearch), on learning to
+      guide local search, is available as a preprint and is ongoing work.
+    goal: AI systems that reason under uncertainty and are reliable, interpretable, and scalable.
+    opportunities:
+      - { label: Neuro-symbolic AI, url: /hiring/neurosymbolic-ai }
+
+  - slug: neural-combinatorial-optimization
+    pillar: Neural Combinatorial Optimization
+    short: Neural combinatorial optimization
+    tab: Optimization
+    question: How can machines learn efficient optimization policies that exploit structure across complex combinatorial problems?
+    agenda: >-
+      Selecting nodes or edges in a network is a combinatorial problem with a very large discrete search space.
+      In general, simulation-based greedy methods can find high-quality solutions, but they need repeated stochastic
+      simulations and scale poorly. We combine deep reinforcement learning and representation learning to learn sequential decision policies that exploit graph structure and are designed to generalize to previously unseen graphs.
+    subdirections:
+      - name: Influence maximization
+        text: edge activation in closed social networks
+        link: influence-maximization
+        papers: [arya2025relink]
+      - name: Fixation maximization
+        text: node selection in competitive, reversible dynamics
+        link: fixation-maximization
+        papers: [ghosh2026leap]
+    figure:
+      src: /assets/img/research/relink.webp
+      width: 1043
+      height: 279
+      alt: "RELINK iteration: from a network instance, node embeddings are aggregated, each candidate edge gets a Q-value, and the selected edge is activated before the next iteration."
+      caption: RELINK scores candidate edges, activates one, and repeats.
+    featured: [ghosh2026leap, arya2025relink]
+    current: We study reinforcement learning policies for influence maximization and related problems on graphs.
+    goal: >-
+      Neural solvers that learn, among other things, search strategies, constraint handling, and decision heuristics, and that complement or
+      surpass classical optimization in scalability and generalization.
+    opportunities:
+      - { label: Neural combinatorial and constrained optimization, url: /hiring/neural-optimization }
+      - { label: Deep RL for optimization on graphs, url: /hiring/drl-graph-optimization }
+
+  - slug: structured-multimodal-intelligence
+    pillar: Structured and Multimodal Intelligence
+    short: Structured and multimodal intelligence
+    tab: Multimodal
+    question: How can intelligent systems reason beyond individual observations to understand activities, temporal dependencies, relationships, and human feedback?
+    agenda: >-
+      Understanding an activity requires more than recognizing individual frames: steps depend on one another, execution
+      errors occur, and model predictions need correction. We combine visual and language representations with explicit task
+      structure, probabilistic temporal models, and human feedback. Our contributions include an egocentric dataset of
+      correct and erroneous recipe executions, explainable activity recognition, augmented-reality task guidance, and a
+      study of human feedback for vision-language models.
+    subdirections:
+      - name: Structured Video Understanding and Activity Reasoning
+        text: procedures, errors, and explanations
+      - name: Human-Guided Vision-Language and Multimodal AI
+        text: learning from human corrections
+        current: false
+    threads:
+      - name: Procedural structure and errors
+        text: data and benchmarks for recognizing mistakes
+        papers: [2024captaincookdnips]
+      - name: Explainable activity recognition
+        text: tractable models that explain predictions
+        papers: [Explainable_AI_TiiS]
+      - name: Predictive task guidance
+        text: augmented reality that follows the user's progress
+        papers: [Rheault_VR2024]
+      - name: Human-Guided Vision-Language and Multimodal AI
+        text: which human feedback is worth its effort
+        papers: [TiiS_FACOLE_HITL]
+    figure:
+      src: /assets/img/research/captaincook4d-overview.webp
+      width: 1400
+      height: 788
+      alt: "CaptainCook4D frames in rows for technique, measurement, preparation, and order errors, with two normal executions and three erroneous executions of the same step in each row."
+      caption: Normal and erroneous executions of the same steps in CaptainCook4D.
+      video: [/assets/video/captaincook4d-overview.webm, /assets/img/publication_preview/CaptainCook4D.mp4]
+      video_caption: "CaptainCook4D: from recipe task graphs to recordings of normal and erroneous executions."
+    featured: [TiiS_FACOLE_HITL, 2024captaincookdnips, Explainable_AI_TiiS]
+    tracks:
+      - name: Procedural structure and errors
+        papers: [peddi2023detectivehat, 2024captaincookdnips]
+      - name: Explanation and guidance
+        papers: [Explainable_AI_TiiS, Rheault_VR2024]
+      - name: Human-guided vision-language AI
+        papers: [TiiS_FACOLE_HITL]
+    current: We study activity recognition and procedural task understanding in videos.
+    goal: >-
+      Structured reasoning that bridges low-level perception and higher-level understanding, prediction, and decision-making.
+    artifact_notes:
+      ddn: multi-label activity classification in videos; the method is part of neuro-symbolic inference
+    opportunities:
+      - { label: Applications of neuro-symbolic methods, url: /hiring/applications }
+
+  - slug: ai-for-scientific-discovery
+    pillar: AI for Scientific Discovery
+    short: AI for scientific discovery
+    tab: Discovery
+    question: How can scientific knowledge improve machine learning models and support meaningful scientific interpretation?
+    agenda: >-
+      Scientific data are often high-dimensional and noisy, and black-box models may not capture the underlying mechanisms.
+      We incorporate scientific structure, prior knowledge, and domain constraints into representation learning, generative
+      models, and graph-based methods to support accurate prediction and scientific interpretation. Our current work in
+      computational biology uses cell-cell communication to learn from single-cell gene expression data.
+    subdirections:
+      - name: Computational Biology
+        text: single-cell genomics and transcriptomics
+        papers: [Chen2026.03.28.715052.CCC]
+    figure:
+      src: /assets/img/research/colavae.webp
+      width: 1400
+      height: 731
+      alt: "CoLa-VAE: an encoder maps single-cell expression data to a latent space, a decoder reconstructs denoised expression, and ligand-receptor scores from the denoised data update a graph Laplacian that constrains part of the latent space."
+      caption: CoLa-VAE uses estimated cell-cell communication to guide learning, then updates the estimate.
+    featured: [Chen2026.03.28.715052.CCC]
+    current: In computational biology, our current emphasis is on single-cell genomics and transcriptomics.
+    goal: Models that support both accurate prediction and scientifically meaningful interpretation.
+    opportunities: []
+
+# One entry per paper used on the research pages.
+#   name:    short name
+#   step:    one line for trajectories and the overview (what it made possible or asked)
+#   note:    two or three sentences for the direction page
+#   builds:  only when the paper says so, or the bibliography's `preliminary` field
+# Optional: descriptive (the name only describes the paper, so do not print it next to the title), earlier (keys of earlier
+# versions, shown inside the entry), long (what an abbreviation stands for, for the relations on the overview), details, website, certificate
+papers:
+  arya_2024_networkapproximatorsa:
+    name: SSMP
+    step: Self-supervised neural approximation of marginal MAP queries in probabilistic circuits
+    note: Trains a neural network to answer marginal MAP queries in probabilistic circuits. The loss is self-supervised and approximates the cost of an assignment with a continuous multilinear function. After training, the time to output a solution is linear in the size of the network.
+  arya_2024_solveconstraineda:
+    name: SS-CMPE
+    step: Self-supervised learning for constrained MPE, with one loss for feasibility and solution quality
+    note: Trains a network on constrained most probable explanation tasks without precomputed solutions. The loss pushes infeasible solutions towards feasible ones, and feasible solutions towards optimal ones.
+  arya2024_nn_mpe_nips:
+    name: ITSELF and GUIDE
+    step: Neural approximation of arbitrary MPE queries on one model, with refinement at inference time
+    builds: Extends the SSMP approach to queries with any split into evidence and query variables.
+    note: Distills all MPE queries over a probabilistic model into one neural network. ITSELF then improves an answer with self-supervised optimization at inference time, and GUIDE uses a teacher and a student network to start from a better initial network.
+    certificate: https://shivvrat.github.io/certificates/tpm_certificate.jpg
+    details:
+      - A preliminary version received the <a href="https://openreview.net/forum?id=Gn7mpdBqqf">UAI TPM 2024</a> Best Paper Award.
+  pmlr-v258-arya25a:
+    name: SINE
+    step: Embeddings of model structure and parameters, with improved discretization
+    builds: Addresses two limitations of the ITSELF and GUIDE approach, and is compatible with ITSELF.
+    note: Uses a hypergraph neural network to embed the query together with the structure and parameters of the graphical model. The embeddings remove the need for test-time optimization of the network. Two discretization schemes turn its continuous output into an MPE assignment, one of them with an MPE solver for the uncertain variables.
+  malhotra2025learning:
+    name: L2C
+    step: Learned conditioning strategies for use before or within branch-and-bound search
+    note: Scores variable-value assignments by how useful they are for conditioning, using training signals from solver search traces. The network works as a conditioning strategy before exact inference, or as a branching and node-selection policy within branch-and-bound. In the paper's experiments it significantly reduces the search space while maintaining or improving solution quality over state-of-the-art methods.
+  malhotra2026learningguidelocalsearch:
+    name: BEACON
+    step: Learned guidance for selecting local-search moves
+    builds: Its attention-based architecture takes inspiration from L2C.
+    note: Scores local-search moves by their predicted ability to reduce the Hamming distance to a near-optimal solution, for repeated MPE queries on a fixed graphical model. Combined with the likelihood gain, the scores balance short-term gains with long-term promise when choosing the next move.
+  vyas2026neural:
+    name: Neural Dual Bounds
+    step: Valid-by-construction upper bounds for maximum a posteriori (MAP) inference that warm-start join-graph linear programming
+    note: For repeated queries on a fixed join graph, predicts the messages of a dual bound in one forward pass, so every prediction is a valid upper bound. Used as a warm start for join-graph linear programming (JGLP), it gives dual gaps that, on 15 benchmark models, are comparable to zero initialization in the worst case and up to six orders of magnitude tighter in the best case. The benefit is confined to early iterations, because both starts converge to the same bound. It also covers constrained MAP.
+  vyas2026learning:
+    name: L2B
+    step: Monotone upper bounds for branch-and-bound MPE search, calibrated to hold with high probability at each search node
+    note: Predicts upper bounds for branch-and-bound MPE search. The architecture makes the bounds tighten monotonically as evidence accumulates, and conformal calibration is designed to make them valid with high probability at each search node. The paper reports calibrated bounds that can be 5 to 10 times tighter than Mini-Bucket Elimination, computed in milliseconds, and improvements in branch-and-bound on high-treewidth instances.
+    details:
+      - The calibration holds for each node, not jointly along a search path. Keeping the calibrated bounds monotone lowers coverage on some models.
+      - On regular grids, the gaps are comparable to Mini-Bucket. JGLP gives tighter bounds there, at 10 to 300 times the computational cost.
+  pmlr-v238-arya24a:
+    name: DDN
+    long: Deep Dependency Networks
+    step: Integer programming and local search over deep dependency networks
+    note: Couples deep dependency networks with inference schemes based on local search and integer linear programming, for multi-label classification of images and videos. The networks stay easy to train while inference accounts for dependencies between labels.
+  arya2025relink:
+    name: RELINK
+    step: Edge-centric deep Q-learning (Double DQN), trained on exact marginal influence gains
+    note: Formulates influence maximization in closed networks, where privacy limits who can be reached, as a Markov decision process over edges. An edge-centric Double DQN uses SVD node embeddings and edge-aware aggregation, and is trained on exact marginal influence gains. Against every baseline, RELINK wins at least 456 of 480 experiments on 20 real-world social networks.
+    details:
+      - The 20 networks include FilmTrust, Email-Eu-core, Wiki-Vote, MUSAE Facebook, Math Overflow, Deezer, and Epinions.
+      - The evaluation estimates influence spread with 100,000 Monte Carlo simulations under the Independent Cascade model.
+      - The abstract reports up to 15% higher influence spread than existing edge-based methods.
+      - On small and medium graphs RELINK is slower than the other methods. On larger graphs it becomes increasingly competitive with the closed-network baseline PSNA, often matching or outperforming it. The simple baselines (Random, Degree, and FoF) stay fast at every size.
+  ghosh2026leap:
+    name: LEAP
+    step: Amortized node selection that transfers from synthetic training graphs to real networks
+    note: Formulates active node selection for fixation maximization under the positional Moran process as a Markov decision process, and learns policies that transfer from synthetic training graphs to real networks. Over 120 configurations of graph, regime, and budget on 20 real-world networks, it scores at least 80 points against every baseline (1 point for a win, 0.5 for a tie).
+    details:
+      - Evolutionary and centrality embeddings, fixation-modulated message passing, and fixation-weighted pooling represent how the network shapes the dynamics. A topological curriculum stabilizes training.
+      - Inference is approximately five orders of magnitude faster than simulation-driven greedy optimization.
+  2024captaincookdnips:
+    name: CaptainCook4D
+    step: 94.5 hours of correct and erroneous recipe executions, with benchmarks
+    builds: Full version of the DMLR workshop paper.
+    note: An egocentric 4D dataset of 384 recordings (94.5 hours) in real kitchen environments, with 5.3K step annotations and 10K fine-grained action annotations.
+    earlier: [peddi2023detectivehat]
+    website: https://captaincook4d.github.io/captain-cook/
+  peddi2023detectivehat:
+    name: Put on your detective hat
+    descriptive: true
+    step: Preliminary version of the dataset
+    note: The preliminary version, with 380 recordings (90 hours).
+  Explainable_AI_TiiS:
+    name: Explainable activity recognition
+    descriptive: true
+    step: Tractable probabilistic models that explain recognized activities
+    note: Uses a dynamic conditional cutset network, defined over the output and explanatory variables, and models how they relate. Evaluated on cooking videos (TACoS) and wet lab videos, and in a human-subjects study.
+  Rheault_VR2024:
+    name: Predictive task guidance
+    descriptive: true
+    step: Augmented-reality guidance that tracks the task, the current step, and errors
+    note: Recognizes objects and their positions in real time, and predicts the task, the current step, and whether the user has made an error.
+  TiiS_FACOLE_HITL:
+    name: Feedback for vision-language models
+    descriptive: true
+    step: Comparison of four feedback methods, weighing human effort against model improvement
+    note: A user study of four ways to review and correct object detection and activity recognition in videos. In the model experiments, detailed natural-language feedback and precise word-level corrections gave the most accurate models, while yes/no judgments performed solidly at a much lower annotation cost.
+  Chen2026.03.28.715052.CCC:
+    name: CoLa-VAE
+    step: Communication-aware denoising and representation learning for single-cell data
+    note: Learns latent representations and denoised expression profiles together. Ligand-receptor communication structure enters a variational autoencoder through dynamic graph Laplacian regularization, and the denoised expression refines the communication estimate in turn.
+
+# Interactive demos. `file` is the include in _includes/research-interactive-demos/; each demo has a page at
+# /research/demos/<id>/ (_pages/research/demos/<id>.md). `anchor` is the id that old /research/#... links use.
+# `evidence` tells visitors what kind of numbers they will see.
+demos:
+  - id: neural-inference
+    file: ssmp_benchmark.html
+    anchor: neural-inference-details
+    direction: neurosymbolic-inference
+    title: Neural inference latency and speedup
+    text: Compares how many queries different inference methods answer in the same time.
+    evidence: Example timings from the experiments; not a matched comparison
+    papers: [arya_2024_networkapproximatorsa, arya2024_nn_mpe_nips]
+  - id: dual-bounds
+    file: dual_bounds_simulation.html
+    anchor: dual-bounds-details-wrapper
+    direction: neurosymbolic-inference
+    title: Valid-by-construction dual bounds
+    text: Shows why a bound that is valid by construction never cuts off the optimum.
+    evidence: Conceptual simulation with synthetic samples
+    papers: [vyas2026neural]
+  - id: l2c
+    file: l2c_conditioning_walkthrough.html
+    anchor: l2c-details-wrapper
+    direction: neurosymbolic-inference
+    title: Learning to Condition walkthrough
+    text: Steps through a small graph to show how fixing one variable simplifies the rest of the problem.
+    evidence: Conceptual example with illustrative values
+    papers: [malhotra2025learning]
+  - id: ddn
+    file: ddn_ilp_benchmark.html
+    anchor: ddn-details-wrapper
+    direction: neurosymbolic-inference
+    title: Deep dependency network inference
+    text: Shows how joint inference recovers a label that the classifier missed, with the paper's results.
+    evidence: Paper example and published results (AISTATS 2024, Tables 1 and 2)
+    papers: [pmlr-v238-arya24a]
+  - id: relink
+    file: relink_budget_explorer.html
+    anchor: relink-details-wrapper
+    direction: neural-combinatorial-optimization
+    title: RELINK edge activation and benchmark explorer
+    text: Activate edges in a small network, then compare win counts from the paper.
+    evidence: Conceptual example and published results (CIKM 2025, Figure 3)
+    papers: [arya2025relink]
+  - id: captaincook4d
+    file: captaincook4d_taxonomy_explorer.html
+    anchor: captaincook-details-wrapper
+    direction: structured-multimodal-intelligence
+    title: CaptainCook4D normal versus error explorer
+    text: Watch the same recipe step done correctly and with different kinds of errors.
+    evidence: Dataset recordings, streamed from the CaptainCook4D website
+    papers: [2024captaincookdnips]
+  - id: vlm-feedback
+    file: tiis_vlm_benchmark.html
+    anchor: tiis-details-wrapper
+    direction: structured-multimodal-intelligence
+    title: Human-in-the-loop feedback for vision-language models
+    text: Try four ways to correct a model and compare their effect on accuracy.
+    evidence: Results reported by the paper (ACM TiiS 2026) and an example
+    papers: [TiiS_FACOLE_HITL]

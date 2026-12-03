@@ -36,9 +36,8 @@
       <!-- Problem Context Note & Clarification -->
       <p style="font-size: 0.83rem; color: var(--global-text-color-light, #6b7280); margin: 0 0 0.5rem; line-height: 1.5">
         <strong>Problem Formulation:</strong> In closed social networks, content propagation is restricted across privacy boundaries. Starting from a
-        seed node, the goal is to choose closed candidate edges to activate subject to an edge activation budget <strong><em>k</em></strong> (where
-        <em>k</em> is the maximum number of candidate edges that may be activated) to maximize total influence spread under the Independent Cascade
-        (IC) diffusion model.
+        seed node, the goal is to choose closed candidate edges to activate subject to a budget <strong><em>k</em></strong> (the maximum number of
+        outgoing edges each node may activate) to maximize total influence spread under the Independent Cascade (IC) diffusion model.
       </p>
       <div
         style="
@@ -323,7 +322,7 @@
           "
         >
           <div style="font-size: 0.72rem; color: var(--global-text-color-light, #6b7280)">Activation Budget</div>
-          <div style="font-size: 1.05rem; font-weight: 700; color: var(--global-text-color, #111827)">k = 2 edges</div>
+          <div style="font-size: 1.05rem; font-weight: 700; color: var(--global-text-color, #111827)">k = 2 edges per node</div>
           <div style="font-size: 0.7rem; color: var(--global-text-color-light)">Max out-degree limit</div>
         </div>
 
@@ -354,7 +353,7 @@
           <div id="mech-budget-status" style="font-size: 0.88rem; font-weight: 700; color: var(--global-text-color, #111827); padding-top: 0.15rem">
             0 / 2 used
           </div>
-          <div style="font-size: 0.7rem; color: var(--global-text-color-light)">Remaining budget: 2</div>
+          <div id="mech-budget-sub" style="font-size: 0.7rem; color: var(--global-text-color-light)">Remaining budget: 2</div>
         </div>
       </div>
 
@@ -411,13 +410,13 @@
           <span>PSNA (Huang et al.)</span>
           <span class="badge badge-info" style="font-size: 0.72rem">IM-CSN Baseline</span>
         </div>
-        <div class="metric-speedup speedup-itself">IM-CSN Heuristic</div>
+        <div class="metric-speedup speedup-itself">IM-CSN Algorithm</div>
         <div class="metric-stats">
-          <strong>Formulation:</strong> Practical Subnetwork Augmentation heuristic<br />
+          <strong>Formulation:</strong> Practical Subnetwork Augmentation algorithm<br />
           <strong>Complexity:</strong> &Omicron;(<em>I</em>(|<em>V</em>| + |<em>E</em>|) log |<em>V</em>| + |<em>V</em>|<em>d</em
           ><sub><em>m</em></sub> log <em>d</em><sub><em>m</em></sub
           >)<br />
-          <strong>Runtime:</strong> Deteriorates on large graphs; caught by budget saturation
+          <strong>Runtime:</strong> Deteriorates as networks grow
         </div>
       </div>
 
@@ -429,8 +428,7 @@
         <div class="metric-speedup speedup-baseline">Static Heuristics</div>
         <div class="metric-stats">
           <strong>Formulation:</strong> Static degree centrality &amp; uniform random selection<br />
-          <strong>Methods:</strong> Degree centrality, Random selection, and Friend-of-Friend (FoF)<br />
-          <strong>Limitation:</strong> Static local connectivity metrics overlook downstream influence dynamics
+          <strong>Methods:</strong> Degree centrality, Random selection, and Friend-of-Friend (FoF)
         </div>
       </div>
     </div>
@@ -491,8 +489,8 @@
 
       <p class="demo-video-caption" id="relink-takeaway" style="margin-top: 0.85rem; margin-bottom: 0">
         <strong>Paper Finding (Figure 3 Contingency Matrix &amp; Section 6.2):</strong> Across 480 total experimental configurations, RELINK
-        outperforms all competing methods in at least 95% of experiments. In low edge budget regimes (<em>k</em> &le; 10), Section 6.3 reports that
-        RELINK frequently achieves influence spread improvements exceeding 15% over PSNA.
+        outperforms all competing methods in at least 456 of 480 experiments. With random edge weights, RELINK frequently achieves influence spread
+        improvements exceeding 15% over PSNA (Section 6.3), most clearly under low edge budgets.
       </p>
     </div>
   </div>
@@ -516,6 +514,7 @@
       var spreadValEl = document.getElementById("mech-spread-val");
       var spreadSubEl = document.getElementById("mech-spread-sub");
       var budgetStatusEl = document.getElementById("mech-budget-status");
+      var budgetSubEl = document.getElementById("mech-budget-sub");
       var explanationEl = document.getElementById("relink-mech-explanation");
 
       var ALL_EDGES = ["a-b", "a-h", "a-d", "a-c", "h-i", "h-j", "d-g", "d-e", "d-f"];
@@ -708,6 +707,7 @@
           spreadSubEl.style.color = cfg.spreadColor;
         }
         if (budgetStatusEl) budgetStatusEl.textContent = cfg.budgetStatus;
+        if (budgetSubEl) budgetSubEl.textContent = cfg.budgetSub;
 
         // 6. Update explanation text & border
         if (explanationEl) {
@@ -794,7 +794,7 @@
         all: {
           gain: "95.0% – 96.7% Win Rate",
           takeaway:
-            "<strong>Paper Finding (Figure 3 Contingency Matrix &amp; Section 6.2):</strong> Across 480 total experimental configurations spanning 20 real-world social networks (evaluated with 100,000 Monte Carlo runs under the IC model), RELINK outperforms all competing methods in at least 95% of experiments. In low edge budget regimes (<em>k</em> &le; 10), Section 6.3 reports that RELINK frequently achieves influence spread improvements exceeding 15% over PSNA.",
+            "<strong>Paper Finding (Figure 3 Contingency Matrix &amp; Section 6.2):</strong> Across 480 total experimental configurations spanning 20 real-world social networks (evaluated with 100,000 Monte Carlo runs under the IC model), RELINK outperforms all competing methods in at least 456 of 480 experiments. With random edge weights, RELINK frequently achieves influence spread improvements exceeding 15% over PSNA (Section 6.3), most clearly under low edge budgets.",
           rows: [
             { show: true, label: "RELINK vs. Degree Centrality", val: "96.7% (464 / 480 wins)", pct: 96.7, cls: "fill-green", style: "" },
             { show: true, label: "RELINK vs. Random Selection", val: "96.2% (462 / 480 wins)", pct: 96.2, cls: "fill-blue", style: "" },
@@ -812,7 +812,7 @@
         psna: {
           gain: "456 / 480 Wins (95.0%)",
           takeaway:
-            "<strong>Paper Finding (Section 6.3 &amp; Figure 6):</strong> RELINK outperforms PSNA in <strong>456 out of 480</strong> configurations (95.0% win rate). The advantage is especially pronounced in low-budget regimes (<em>k</em> &le; 10), where RELINK consistently achieves higher influence spread by identifying high-leverage boundary bridges early.",
+            "<strong>Paper Finding (Section 6.2, Figures 3 and 6):</strong> RELINK outperforms PSNA in <strong>456 out of 480</strong> configurations (95.0% win rate). Under low edge budgets, RELINK significantly outperforms PSNA, and PSNA tends to close the gap under more relaxed budgets (Q4).",
           rows: [
             {
               show: true,
@@ -837,7 +837,7 @@
         degree: {
           gain: "464 / 480 Wins (96.7%)",
           takeaway:
-            "<strong>Paper Finding (Section 6.2 Q1):</strong> RELINK outperforms Degree Centrality in <strong>464 out of 480</strong> experiments (96.7%). As reported in Section 6.2, traditional heuristics like Degree perform worst on IM-CSN, consistent with prior findings from Huang et al. [46], because degree-based selection prioritizes locally prominent structure rather than optimizing activation decisions with learned influence-aware policies.",
+            "<strong>Paper Finding (Section 6.2 Q1):</strong> RELINK outperforms Degree Centrality in <strong>464 out of 480</strong> experiments (96.7%). As reported in Section 6.2, traditional heuristics like Degree perform worst on IM-CSN, consistent with prior findings from Huang et al. [46].",
           rows: [
             {
               show: true,
@@ -855,7 +855,7 @@
         random_fof: {
           gain: "462 / 480 Wins (96.2%)",
           takeaway:
-            "<strong>Paper Finding (Section 6.2 Q1):</strong> RELINK outperforms both Random and Friend-of-Friend (FoF) in <strong>462 out of 480</strong> experiments each (96.2%). Notably, Random outperforms FoF and Degree on IM-CSN because uniform random selection occasionally discovers exploratory bridge links across disconnected components that local heuristics miss.",
+            "<strong>Paper Finding (Section 6.2 Q1):</strong> RELINK outperforms both Random and Friend-of-Friend (FoF) in <strong>462 out of 480</strong> experiments each (96.2%). Random outperforms FoF, which in turn outperforms Degree. The paper notes that this order is consistent with prior findings from Huang et al.",
           rows: [
             {
               show: true,

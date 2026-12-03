@@ -1,0 +1,17 @@
+{%- comment -%}
+  Venue, year, and award of the entry that projects/pub_lookup.liquid just found.
+  Preprints, workshop papers, and accepted papers without proceedings are named as such.
+  full=true adds the complete award text.
+{%- endcomment -%}
+<span class="rs-venue">
+  {{- pub_venue }}
+  {{ pub_year -}}
+  {%- if pub_category == 'preprint' or pub_venue == 'arXiv' or pub_venue == 'bioRxiv' %} preprint{% endif -%}
+  {%- if pub_category == 'workshop' %} workshop{% endif -%}
+  {%- if pub_status == 'accepted' %}, accepted{% endif -%}
+</span>
+{%- if pub_annotation != '' and include.full %}
+  <span class="rs-award">{{ pub_annotation }}</span>
+{%- elsif pub_award != '' %}
+  <span class="rs-award">{{ pub_award }}</span>
+{%- endif -%}

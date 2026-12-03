@@ -19,6 +19,7 @@ Find your change on the left; edit only what is on the right.
 | Component/unit test for gem-owned behavior                                                                               | the owning gem, not here                                                                                                                                               |
 | A feature with no existing owner                                                                                         | open a plugin proposal issue first, then a standalone plugin repo                                                                                                      |
 | Software, research algorithm, or dataset entry on `/projects/`                                                           | this repo: `_projects/<name>.md` and `_data/repositories.yml`; see [`docs/PROJECT-CATALOG.md`](docs/PROJECT-CATALOG.md)                                                |
+| Research pages: direction, question, paper note, milestone, or interactive demo                                          | this repo: `_data/research.yml` and `_pages/research/`; see [`docs/RESEARCH-PAGES.md`](docs/RESEARCH-PAGES.md)                                                         |
 | Additional workspace-specific guidelines                                                                                 | See `../../docs/submodules/lab-site.md` if available                                                                                                                   |
 
 [`docs/BOUNDARIES.md`](docs/BOUNDARIES.md) is the authoritative area-to-gem table. [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) explains how the pieces connect.
@@ -53,6 +54,7 @@ npm ci
 npm run lint:prettier
 npm run lint:projects         # catalog metadata in _projects/
 npm run test:projects         # browser tests of /projects/ on a finished _site build; see docs/PROJECT-CATALOG.md#checks
+npm run lint:research         # Research page metadata in _data/research.yml
 npm run lint:style-contract   # always reports _includes and _layouts
 bundle exec jekyll build
 bundle exec al-folio upgrade audit
@@ -101,7 +103,7 @@ If parent workspace documentation is available, refer to:
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — how the starter and gems fit together, silent failure modes, the v1 config contract, local overrides.
 - [`docs/BOUNDARIES.md`](docs/BOUNDARIES.md) — authoritative area-to-gem ownership table and PR triage playbook.
 - [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) — contributor workflow and agent tooling.
-- [`docs/README.md`](docs/README.md) — index of all guides. All except `PROJECT-CATALOG.md` are al-folio's own and describe the template repo; where they differ from this file, this file wins.
+- [`docs/README.md`](docs/README.md) — index of all guides. All except `PROJECT-CATALOG.md` and `RESEARCH-PAGES.md` are al-folio's own and describe the template repo; where they differ from this file, this file wins.
 - `.agents/skills/al-folio-bootstrap/SKILL.md` — new-site setup workflow.
 - `.agents/skills/al-folio-v1-migration/SKILL.md` — customized-fork migration and override drift auditing.
 - `.codex/skills` and `.claude/skills` are symlinks to `.agents/skills` for agent-specific discovery.

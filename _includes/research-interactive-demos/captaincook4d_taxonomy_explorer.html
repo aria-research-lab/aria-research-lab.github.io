@@ -57,7 +57,7 @@
         <div class="metric-stats">
           <strong>Dual-view:</strong> GoPro Hero 11 (4K @ 30 fps), HoloLens 2 RGB<br />
           <strong>Depth &amp; Poses:</strong> HoloLens 2 AHAT depth, 3D hand/head poses<br />
-          <strong>IMU &amp; Spatial:</strong> 3-stream IMU, audio, 3D spatial mesh
+          <strong>IMU &amp; Spatial:</strong> 3-stream IMU, audio, spatial data
         </div>
       </div>
     </div>
@@ -76,7 +76,7 @@
           <button type="button" class="workload-btn cc-tax-btn" data-cat="order">Order (Sequence)</button>
           <button type="button" class="workload-btn cc-tax-btn" data-cat="prep">Preparation (Utensil)</button>
           <button type="button" class="workload-btn cc-tax-btn" data-cat="technique_cut">Technique (Cutting)</button>
-          <button type="button" class="workload-btn cc-tax-btn" data-cat="spatial_4d">4D Point Cloud</button>
+          <button type="button" class="workload-btn cc-tax-btn" data-cat="spatial_4d">4D Snippet</button>
           <button type="button" class="workload-btn cc-tax-btn" data-cat="task_graph">Task Graph</button>
         </div>
       </div>
@@ -135,7 +135,7 @@
           <button type="button" class="workload-btn cc-view-btn active" data-view="side_by_side">Side-by-Side (Normal vs. Error)</button>
           <button type="button" class="workload-btn cc-view-btn" data-view="normal_only">Normal Execution</button>
           <button type="button" class="workload-btn cc-view-btn" data-view="error_only">Error Execution</button>
-          <button type="button" class="workload-btn cc-view-btn" data-view="full_strip">All 5 Multi-View Sessions</button>
+          <button type="button" class="workload-btn cc-view-btn" data-view="full_strip">All 5 Snippets</button>
         </div>
       </div>
 
@@ -197,7 +197,7 @@
               "
               playsinline
               muted
-              preload="metadata"
+              preload="none"
               poster="{{ '/assets/img/publication_preview/captaincook4d_poster.jpg' | relative_url }}"
             >
               <source
@@ -325,7 +325,7 @@
               "
               playsinline
               muted
-              preload="metadata"
+              preload="none"
               poster="{{ '/assets/img/publication_preview/captaincook4d_poster.jpg' | relative_url }}"
             >
               <source
@@ -399,7 +399,7 @@
             "
           >
             <strong style="color: var(--aria-status-error)">Recorded Deviation:</strong>
-            <span id="cc-card-error-text">Participant mixes too aggressively, spilling corn kernels out of the bowl while mixing.</span>
+            <span id="cc-card-error-text">Participant spills corn kernels out of the bowl while mixing.</span>
           </div>
         </div>
       </div>
@@ -416,9 +416,7 @@
           "
         >
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; font-size: 0.8rem">
-            <span style="font-weight: 700; color: var(--global-text-color, #111827)"
-              >Full 5-Session Benchmark Recording Strip (3200 &times; 360 px)</span
-            >
+            <span style="font-weight: 700; color: var(--global-text-color, #111827)">Full Strip of 5 Dataset Snippets (3200 &times; 360 px)</span>
             <span style="color: var(--global-text-color-light); font-size: 0.72rem">Snippets 1-2: Normal | Snippets 3-5: Error Deviations</span>
           </div>
           <div style="position: relative; width: 100%; overflow-x: auto; background: #000; border-radius: 6px">
@@ -427,7 +425,7 @@
               style="width: 100%; height: auto; max-height: 220px; display: block; margin: 0 auto; cursor: pointer"
               playsinline
               muted
-              preload="metadata"
+              preload="none"
               poster="{{ '/assets/img/publication_preview/captaincook4d_poster.jpg' | relative_url }}"
             >
               <source
@@ -455,14 +453,14 @@
                 z-index: 10;
               "
             >
-              <span style="font-size: 0.8rem; color: #fca5a5">Panoramic video stream could not be loaded from source repository.</span>
+              <span style="font-size: 0.8rem; color: #fca5a5">Video could not be loaded from source repository.</span>
               <button type="button" class="workload-btn cc-retry-btn" style="padding: 0.2rem 0.6rem; font-size: 0.74rem">↺ Retry Loading</button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- C. Multimodal / Structured Representation Single-View Player (4D Point Cloud & Task Graph) -->
+      <!-- C. Multimodal / Structured Representation Single-View Player (4D Snippet & Task Graph) -->
       <div id="cc-multimodal-container" style="display: none; margin-bottom: 0.6rem">
         <div
           style="
@@ -483,9 +481,9 @@
             "
           >
             <span id="cc-multimodal-title" style="font-weight: 700; font-size: 0.84rem; color: var(--global-text-color, #111827)">
-              Egocentric 4D Point Cloud &amp; Spatial Mesh
+              4D Snippet from the Dataset Website
             </span>
-            <span class="badge badge-success" id="cc-multimodal-badge" style="font-size: 0.7rem; font-weight: normal">4D Reconstruction</span>
+            <span class="badge badge-success" id="cc-multimodal-badge" style="font-size: 0.7rem; font-weight: normal">4D Snippet</span>
           </div>
           <div style="position: relative; width: 100%; background: #000; text-align: center">
             <video
@@ -493,7 +491,7 @@
               style="max-height: 340px; width: 100%; display: block; cursor: pointer"
               playsinline
               muted
-              preload="metadata"
+              preload="none"
               poster="{{ '/assets/img/publication_preview/captaincook4d_poster.jpg' | relative_url }}"
             >
               <source
@@ -715,12 +713,12 @@
           badgeClass: "badge-danger",
           isRecorded: true,
           normal: "Contents of the bowl are mixed thoroughly without spillage.",
-          error: "Participant mixes too aggressively, spilling corn kernels out of the bowl while mixing.",
+          error: "Participant spills corn kernels out of the bowl while mixing.",
           streams: "GoPro Hero 11 (4K @ 30 fps), HoloLens 2 AHAT Depth, 3D Hand/Head Poses, IMU & Audio",
           task: "Error Recognition (Supervised & Zero-Shot), Multi-Step Localization (MSL), Procedure Learning",
           videoUrl: "https://captaincook4d.github.io/captain-cook/static/videos/error_categories/technique_error_1.mp4",
           caption:
-            "Recorded CaptainCook4D session: Butter corn cup. Normal execution exhibits careful mixing without spillage; Error execution captures corn kernel spillage from aggressive mixing.",
+            "Recorded CaptainCook4D session: Butter corn cup. Normal execution exhibits careful mixing without spillage; Error execution captures corn kernels spilled while mixing.",
           normalCrop: "translateX(0%)",
           errorCrop: "translateX(-40%)",
         },
@@ -782,41 +780,40 @@
           badge: "Technique Error: Improper Cutting",
           badgeClass: "badge-danger",
           isRecorded: true,
-          normal: "Cucumber is chopped or grated evenly according to culinary technique.",
+          normal: "Cucumber is chopped or grated.",
           error: "Improper knife execution: cucumber is sliced vertically or horizontally rather than chopped or grated.",
           streams: "GoPro Hero 11 (4K @ 30 fps), HoloLens 2 AHAT Depth, 3D Hand/Head Poses, IMU & Audio",
           task: "Error Recognition (Supervised & Zero-Shot), Multi-Step Localization (MSL), Procedure Learning",
           videoUrl: "https://captaincook4d.github.io/captain-cook/static/videos/error_categories/technique_error_2.mp4",
           caption:
-            "Recorded CaptainCook4D session: Cucumber raita. Normal execution exhibits proper chopping/grating; Error execution captures improper knife stroke orientation.",
+            "Recorded CaptainCook4D session: Cucumber raita. Normal execution exhibits proper chopping/grating; Error execution captures slicing instead of chopping or grating.",
           normalCrop: "translateX(0%)",
           errorCrop: "translateX(-40%)",
         },
         spatial_4d: {
           type: "multimodal",
-          recipe: "Kitchen Environment: Metric 4D Reconstructions",
-          step: "Modality: HoloLens 2 AHAT Depth & Egocentric Spatial Meshing",
-          badge: "4D Point Cloud & Mesh",
+          recipe: "4D Snippet of Data",
+          step: "Modality: HoloLens 2 depth (AHAT mode) with head and hand poses",
+          badge: "4D Snippet",
           badgeClass: "badge-success",
           isRecorded: true,
-          normal: "Continuous 3D spatial surfaces and egocentric point clouds reconstructed across 10 real kitchen environments.",
-          error: "Captures 3D spatial relations, object-hand interactions, and metric scene depth for 384 recording sessions.",
-          streams: "HoloLens 2 AHAT (Short-Throw) Depth, 3D Hand/Head Poses, 3D Spatial Surface Mesh",
+          normal: "The dataset was recorded in 10 different kitchens with a head-mounted HoloLens 2 and GoPro.",
+          error: "The dataset has 384 recordings (94.5 hours).",
+          streams: "HoloLens 2 AHAT Depth, 3D Hand/Head Poses",
           task: "Error Recognition (Supervised & Zero-Shot), Multi-Step Localization (MSL), Procedure Learning",
           videoUrl: "https://captaincook4d.github.io/captain-cook/static/videos/4D/4D_SHIVVRAT_HOUSE.mp4",
-          caption:
-            "Recorded CaptainCook4D sensory stream: 4D egocentric point cloud and spatial mesh reconstructed from HoloLens 2 depth and sensor poses in a real kitchen environment.",
+          caption: 'Video from the section "4D Snippets of Data" of the CaptainCook4D website.',
         },
         task_graph: {
           type: "multimodal",
           recipe: "Recipe: Blender Banana Pancakes",
-          step: "Structure: Hierarchical Directed Acyclic Task Graph (DAG)",
+          step: "Structure: Directed Acyclic Task Graph (DAG)",
           badge: "Structured Task Representation (DAG)",
           badgeClass: "badge-secondary",
           isRecorded: false, // Schematic representation
-          normal: "Formulates recipes as directed acyclic graphs encoding step prerequisites, parallel paths, and optional sub-activities.",
-          error: "Enables grounding execution paths against procedural constraints to detect missing, skipped, or misordered actions.",
-          streams: "WikiHow Recipe Dependency Graph, Step Annotations & Temporal Alignments",
+          normal: "Formulates recipes as directed acyclic graphs that encode which steps must come before others.",
+          error: "Any topological order of the graph is a valid way to complete the recipe.",
+          streams: "Task graph, step Annotations & Temporal Alignments",
           task: "Error Recognition (Supervised & Zero-Shot), Multi-Step Localization (MSL), Procedure Learning",
           videoUrl: "https://captaincook4d.github.io/captain-cook/static/videos/task_graph_blender_banana_pancakes.mp4",
           caption: "Schematic task representation: Procedural workflow graph modeling step execution order and dependency constraints.",
@@ -956,7 +953,7 @@
           if (comparisonContainer) comparisonContainer.style.display = "none";
           if (stripContainer) stripContainer.style.display = "block";
           if (syncDot) syncDot.style.background = "#64748b";
-          if (syncLabel) syncLabel.textContent = "5-Session Panoramic Stream";
+          if (syncLabel) syncLabel.textContent = "Strip of 5 Snippets";
         } else if (currentViewMode === "normal_only") {
           if (stripContainer) stripContainer.style.display = "none";
           if (comparisonContainer) {
@@ -1178,13 +1175,7 @@
 
       // Time update listener on primary active stream
       function onStreamTimeUpdate(vid) {
-        if (isUserScrubbing) return;
-        var active = getActiveVideo();
-        if (currentViewMode === "side_by_side") {
-          if (vid !== videoNormal) return;
-        } else {
-          if (vid !== active) return;
-        }
+        if (isUserScrubbing || vid !== getActiveVideo()) return;
         if (vid && Number.isFinite(vid.duration) && vid.duration > 0) {
           updateTimeUI(vid.currentTime, vid.duration);
 
@@ -1211,12 +1202,7 @@
       });
 
       function onStreamEnded(e) {
-        var active = getActiveVideo();
-        if (currentViewMode === "side_by_side") {
-          if (e && e.target !== videoNormal) return;
-        } else {
-          if (e && e.target !== active) return;
-        }
+        if (e && e.target !== getActiveVideo()) return;
         pauseAll();
         if (playBtn) playBtn.textContent = "↺ Replay";
       }
@@ -1227,8 +1213,7 @@
       videoMultimodal.addEventListener("ended", onStreamEnded);
 
       function onLoadedMetadata(vid) {
-        var active = getActiveVideo();
-        if (vid === active || (currentViewMode === "side_by_side" && vid === videoNormal)) {
+        if (vid === getActiveVideo()) {
           updateTimeUI(vid.currentTime, vid.duration);
         }
       }
@@ -1246,7 +1231,7 @@
         onLoadedMetadata(videoMultimodal);
       });
 
-      // Media error handlers with graceful UI fallbacks
+      // Media error handlers with graceful UI fallbacks. A failed <source> fires its error there, so listen in the capture phase.
       function handleVideoError(overlayEl, videoEl) {
         if (overlayEl) overlayEl.style.display = "flex";
         var retryBtn = overlayEl ? overlayEl.querySelector(".cc-retry-btn") : null;
@@ -1258,18 +1243,34 @@
         }
       }
 
-      videoNormal.addEventListener("error", function () {
-        handleVideoError(overlayNormal, videoNormal);
-      });
-      videoError.addEventListener("error", function () {
-        handleVideoError(overlayError, videoError);
-      });
-      videoStrip.addEventListener("error", function () {
-        handleVideoError(overlayStrip, videoStrip);
-      });
-      videoMultimodal.addEventListener("error", function () {
-        handleVideoError(overlayMultimodal, videoMultimodal);
-      });
+      videoNormal.addEventListener(
+        "error",
+        function () {
+          handleVideoError(overlayNormal, videoNormal);
+        },
+        true
+      );
+      videoError.addEventListener(
+        "error",
+        function () {
+          handleVideoError(overlayError, videoError);
+        },
+        true
+      );
+      videoStrip.addEventListener(
+        "error",
+        function () {
+          handleVideoError(overlayStrip, videoStrip);
+        },
+        true
+      );
+      videoMultimodal.addEventListener(
+        "error",
+        function () {
+          handleVideoError(overlayMultimodal, videoMultimodal);
+        },
+        true
+      );
 
       // Details wrapper lifecycle: pause on close to avoid playing hidden media
       if (detailsWrapper) {

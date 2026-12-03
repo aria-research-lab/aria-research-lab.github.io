@@ -1,6 +1,6 @@
 # al-folio Documentation
 
-> This site was created from the al-folio template. [Project catalog](PROJECT-CATALOG.md) is written for this site; the other guides are the template's and describe its demo site, so some files they link to do not exist here. For this site's base URL, checks, and local overrides, see [`AGENTS.md`](../AGENTS.md).
+> This site was created from the al-folio template. [Project catalog](PROJECT-CATALOG.md) and [Research pages](RESEARCH-PAGES.md) are written for this site; the other guides are the template's and describe its demo site, so some files they link to do not exist here. For this site's base URL, checks, and local overrides, see [`AGENTS.md`](../AGENTS.md).
 
 These guides cover the `al-folio` v1.x starter and its pluginized runtime.
 
@@ -9,6 +9,7 @@ These guides cover the `al-folio` v1.x starter and its pluginized runtime.
 - [Quick Start](QUICKSTART.md): create a site from the template and get it live quickly.
 - [Installing and Deploying](INSTALL.md): Docker, local setup, GitHub Pages, Netlify, and upgrade guidance.
 - [Project catalog](PROJECT-CATALOG.md): add, feature, categorize, or remove projects on `/projects/`.
+- [Research pages](RESEARCH-PAGES.md): add publications, questions, milestones, directions, or demos on `/research/`.
 - [Customizing](CUSTOMIZE.md): content, CVs, publications, layouts, local overrides, and feature configuration.
 - [FAQ](FAQ.md): common deployment, upgrade, plugin, and troubleshooting questions.
 - [Troubleshooting](TROUBLESHOOTING.md): build, deployment, styling, and content debugging.

@@ -1,0 +1,200 @@
+{%- comment -%} /research/ overview, built from _data/research.yml. See docs/RESEARCH-PAGES.md. {%- endcomment -%}
+{%- include projects/pub_index.liquid -%}
+{%- assign research = site.data.research -%}
+<link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url | bust_file_cache }}">
+
+<div class="post rs-page rs-overview">
+  <header class="rs-hero">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="rs-statement">{{ research.statement }}</p>
+    <p class="rs-lede">{{ research.vision }}</p>
+  </header>
+
+  <nav class="rs-map" id="research-directions" aria-labelledby="rs-map-title">
+    <h2 id="rs-map-title">Research directions</h2>
+    <div class="rs-map-grid">
+      {%- for direction in research.directions -%}
+        <a class="rs-node" href="#{{ direction.pillar | slugify }}">
+          <span class="rs-node-name">{{ direction.pillar }}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+    <details class="rs-more rs-relations">
+      <summary>How the directions relate</summary>
+      <ul>
+        {%- for relation in research.relations -%}
+          {%- assign from = research.directions | where: 'slug', relation.between[0] | first -%}
+          {%- assign to = research.directions | where: 'slug', relation.between[1] | first -%}
+          <li>
+            <strong>{{ from.short }} &harr; {{ to.short }}.</strong>
+            {{ relation.label }}.
+            {% if relation.kind == 'documented' -%}
+              Representative contributions:
+              {% for key in relation.papers -%}
+                {%- include projects/pub_lookup.liquid key=key -%}
+                <a href="{{ pub_href }}">
+                  {%- if research.papers[key].long -%}
+                    {{- research.papers[key].long }} ({{ research.papers[key].name }})
+                  {%- else -%}
+                    {{- research.papers[key].name -}}
+                  {%- endif -%}
+                </a>
+                {%- unless forloop.last %}, {% endunless -%}
+              {%- endfor -%}
+              .
+            {%- else -%}
+              Shared methodological principle.
+            {%- endif %}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </details>
+  </nav>
+
+  <p class="rs-recent">
+    <strong>Recent research contributions</strong>
+    {% assign recent_count = 0 %}
+    {%- for record in pub_index -%}
+      {%- assign recent_key = record | split: '@@F@@' | first -%}
+      {%- assign paper = research.papers[recent_key] -%}
+      {%- if paper -%}
+        {%- include projects/pub_lookup.liquid key=recent_key -%}
+        <span
+          ><a href="{{ pub_href }}">{{ paper.name }}</a> {% include research/venue.liquid -%}
+        </span>
+        {% assign recent_count = recent_count | plus: 1 %}
+      {%- endif -%}
+      {%- if recent_count == 3 -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  </p>
+
+  {%- comment -%} Appears after the map has scrolled away (assets/js/research.js). {%- endcomment -%}
+  <div class="rs-tabs" hidden>
+    <nav aria-label="Jump to a research direction">
+      {%- for direction in research.directions -%}
+        <a href="#{{ direction.pillar | slugify }}" aria-label="{{ direction.pillar }}">{{ direction.tab }}</a>
+      {%- endfor -%}
+    </nav>
+  </div>
+
+  {%- for direction in research.directions -%}
+    {%- capture direction_url -%}{{ '/research/' | append: direction.slug | append: '/' | relative_url }}{%- endcapture -%}
+    <section class="rs-direction" id="{{ direction.pillar | slugify }}" aria-labelledby="{{ direction.slug }}-title">
+      <div class="rs-direction-head">
+        <h2 id="{{ direction.slug }}-title">
+          <a href="{{ direction_url }}">{{ direction.pillar }}</a>
+        </h2>
+        <p class="rs-question">{{ direction.question }}</p>
+      </div>
+      <div class="rs-direction-text">
+        <p>{{ direction.agenda }}</p>
+        <h3 class="rs-small-title">Current research focus</h3>
+        <ul class="rs-subdirections">
+          {%- for sub in direction.subdirections -%}
+            {%- if sub.current == false -%}{%- continue -%}{%- endif -%}
+            {%- assign sub_anchor = sub.link | default: sub.name | slugify -%}
+            <li>
+              <a id="{{ sub_anchor }}" data-moved href="{{ direction_url }}#{{ sub_anchor }}">{{ sub.name }}</a>:
+              {{ sub.text }}
+            </li>
+          {%- endfor -%}
+        </ul>
+        {%- for sub in direction.subdirections -%}
+          {%- if sub.current == false -%}
+            {%- assign sub_anchor = sub.link | default: sub.name | slugify -%}
+            <p class="rs-also">
+              Also studied: <a id="{{ sub_anchor }}" data-moved href="{{ direction_url }}#{{ sub_anchor }}">{{ sub.name }}</a>, {{ sub.text }}
+            </p>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      <div class="rs-direction-side">
+        {% include research/figure.liquid src=direction.figure.src width=direction.figure.width height=direction.figure.height alt=direction.figure.alt caption=direction.figure.caption loading='eager' priority='low' %}
+        <h3 class="rs-small-title">Representative contributions</h3>
+        <ul class="rs-selected">
+          {%- for key in direction.featured -%}
+            {%- assign paper = research.papers[key] -%}
+            {%- include projects/pub_lookup.liquid key=key -%}
+            <li>
+              <a href="{{ pub_href }}">{{ pub_title }}</a>
+              <span class="rs-selected-text">
+                {%- comment -%} Show the short name only when it is an acronym that the title does not contain. {%- endcomment -%}
+                {%- assign first_word = paper.name | split: ' ' | first -%}
+                {%- assign first_word_upcase = first_word | upcase -%}
+                {%- unless pub_title contains paper.name or first_word != first_word_upcase -%}
+                  <strong>{{ paper.name }}</strong> &middot;
+                {% endunless -%}
+                {% include research/venue.liquid %} &middot; {{ paper.step }}
+              </span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+      <div class="rs-direction-more">
+        <a class="rs-explore" href="{{ direction_url }}" aria-label="Explore research direction: {{ direction.pillar }}"
+          >Explore research direction</a
+        >
+        <span class="rs-demo-links">
+          All publications by topic:
+          {% assign tag_count = 0 -%}
+          {%- for pair in site.data.publication_tags -%}
+            {%- if pair[1].research_pillar == direction.pillar -%}
+              {%- if tag_count > 0 %}, {% endif -%}
+              {%- assign tag_count = tag_count | plus: 1 -%}
+              <a href="{{ '/publications/' | relative_url }}?tag={{ pair[0] | replace: '&', 'and' | slugify }}">{{ pair[0] }}</a>
+            {%- endif -%}
+          {%- endfor -%}
+        </span>
+        {% assign direction_demos = research.demos | where: 'direction', direction.slug %}
+        {%- if direction_demos.size > 0 -%}
+          <details class="rs-more">
+            <summary>
+              {{ direction_demos.size }} interactive demo{% if direction_demos.size > 1 %}s{% endif %}
+            </summary>
+            <ul>
+              {%- for demo in direction_demos -%}
+                <li>
+                  <a id="{{ demo.anchor }}" data-moved href="{{ direction_url }}#{{ demo.anchor }}">{{ demo.title }}</a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </details>
+        {%- endif -%}
+      </div>
+    </section>
+  {%- endfor -%}
+
+  <section class="rs-threads" aria-labelledby="rs-threads-title">
+    <h2 id="rs-threads-title">Cross-cutting research themes</h2>
+    <dl>
+      {%- for theme in research.themes -%}
+        <div>
+          <dt>{{ theme.name }}</dt>
+          <dd>
+            {{ theme.text }}
+            <span class="rs-thread-papers">
+              {%- for key in theme.papers -%}
+                {%- assign paper = research.papers[key] -%}
+                {%- include projects/pub_lookup.liquid key=key -%}
+                <a href="{{ pub_href }}">{{ paper.name }}</a>
+                {%- unless forloop.last %}, {% endunless -%}
+              {%- endfor -%}
+            </span>
+          </dd>
+        </div>
+      {%- endfor -%}
+    </dl>
+  </section>
+
+  <section class="rs-work-with-us" aria-labelledby="rs-collaborate-title">
+    <h2 id="rs-collaborate-title">Collaboration and opportunities</h2>
+    <p>
+      We welcome collaborations with academic and industry researchers working in these or closely related areas. To explore one, please contact
+      <a href="https://shivvrat.github.io/">Dr. Arya</a>. Students can read about
+      <a href="{{ '/hiring/' | relative_url }}">research opportunities</a>. For details of our work, see all
+      <a href="{{ '/publications/' | relative_url }}">publications</a> and
+      <a href="{{ '/projects/' | relative_url }}">software and research artifacts</a>.
+    </p>
+  </section>
+</div>
+<script src="{{ '/assets/js/research.js' | relative_url | bust_file_cache }}" defer></script>

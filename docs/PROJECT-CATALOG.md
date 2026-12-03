@@ -2,18 +2,18 @@
 
 How the [Software & Research Artifacts page](https://aria-research-lab.github.io/projects/) works, and how to change it. Adding a project is a metadata edit: one file in `_projects/`, no HTML.
 
-| File                                                                    | Role                                                                                  |
-| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `_projects/<name>.md`                                                   | One project: front matter for the card and facts, Markdown body for the detail page   |
-| `_data/project_taxonomy.yml`                                            | Types, resources, tasks, relation kinds, link kinds, example searches                 |
-| `_data/publication_tags.yml` (synced, do not edit)                      | Research areas (`research_pillar`)                                                    |
-| `_bibliography/papers.bib` (synced, do not edit)                        | Titles, venues, years, honors, PDFs, and BibTeX, looked up by key                     |
-| `_layouts/project.liquid`                                               | Detail page: header, links, facts, publications, citation, related projects           |
-| `_includes/projects/`                                                   | Catalog, card, figure, and link components; `pub_index` and `pub_lookup` read the bib |
-| `assets/js/project-catalog.js`, `assets/css/project-catalog.css`        | Search, filters, sorting, views, copy buttons, and styles                             |
-| `_includes/research_pillar_bar.liquid`, `assets/js/open-linked-demo.js` | Research page link to the filtered catalog; opens a linked demo                       |
-| `bin/validate_projects.rb`                                              | Metadata, link, and built-site checks                                                 |
-| `test/projects/`                                                        | Browser tests of search, filters, sharing, and layout                                 |
+| File                                                             | Role                                                                                                |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `_projects/<name>.md`                                            | One project: front matter for the card and facts, Markdown body for the detail page                 |
+| `_data/project_taxonomy.yml`                                     | Types, resources, tasks, relation kinds, link kinds, example searches                               |
+| `_data/publication_tags.yml` (synced, do not edit)               | Research areas (`research_pillar`)                                                                  |
+| `_bibliography/papers.bib` (synced, do not edit)                 | Titles, venues, years, honors, PDFs, and BibTeX, looked up by key                                   |
+| `_layouts/project.liquid`                                        | Detail page: header, links, facts, publications, citation, related projects                         |
+| `_includes/projects/`                                            | Catalog, card, figure, and link components; `pub_index` and `pub_lookup` read the bib               |
+| `assets/js/project-catalog.js`, `assets/css/project-catalog.css` | Search, filters, sorting, views, copy buttons, and styles                                           |
+| `_layouts/research_direction.liquid`, `_data/research.yml`       | Research pages that link to the catalog and host the demos; see [Research pages](RESEARCH-PAGES.md) |
+| `bin/validate_projects.rb`                                       | Metadata, link, and built-site checks                                                               |
+| `test/projects/`                                                 | Browser tests of search, filters, sharing, and layout                                               |
 
 ## What belongs in the catalog
 

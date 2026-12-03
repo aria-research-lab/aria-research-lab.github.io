@@ -17,6 +17,8 @@
     {%- assign pub_annotation = f[7] -%}
     {%- assign pub_bibtex = f[9] -%}
     {%- assign pub_authors = f[10] -%}
+    {%- assign pub_status = f[12] | default: '' | strip -%}
+    {%- assign pub_code = f[11] | default: '' | strip -%}
     {%- if pub_url == '' and f[8] != '' -%}
       {%- assign pub_url = 'https://doi.org/' | append: f[8] -%}
     {%- endif -%}
