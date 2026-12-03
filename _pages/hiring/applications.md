@@ -75,7 +75,7 @@ In our lab, we explore how neurosymbolic methods, probabilistic inference, and l
 
 **Example Work:**
 
-- **Predictive Task Guidance in AR**: Real-time guidance systems for complex tasks (IEEE VR 2024)
+- **Predictive Task Guidance in AR**: Real-time guidance systems for complex tasks (IEEE VR Workshops 2024)
 - **[CaptainCook4D](/projects/CaptainCook4D/)**: Egocentric 4D dataset for procedural task understanding (NeurIPS 2024, DMLR 2023)
 - **Real-time AR Guidance Systems**: Built systems accelerating task completion (DARPA PTG)
 

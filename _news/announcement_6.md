@@ -8,4 +8,4 @@ inline: true
 related_posts: false
 ---
 
-<span class="news-kind-pill news-kind-paper">Paper</span> Our paper, "<a href='https://arxiv.org/abs/2610.39305' target='_blank' rel='noopener'>Learning to Bound: Monotonic, Calibrated Neural Upper Bounds for MPE Inference <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a>," has been accepted for publication in the 41st Annual AAAI Conference on Artificial Intelligence (AAAI 2027, Main Technical Track; 13.2% acceptance rate).
+<span class="news-kind-pill news-kind-paper">Paper</span> Our paper, “<a href='https://arxiv.org/abs/2610.39305' target='_blank' rel='noopener'>Learning to Bound: Monotonic, Calibrated Neural Upper Bounds for MPE Inference <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a>,” has been accepted for publication in the 41st Annual AAAI Conference on Artificial Intelligence (AAAI 2027, Main Technical Track; 13.2% acceptance rate).

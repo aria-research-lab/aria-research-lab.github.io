@@ -2392,6 +2392,7 @@ html a.hero-hiring-cta:focus-visible {
 }
 
 .news-kind-pill.news-kind-paper_award,
+.news-kind-pill.news-kind-paper_highlight,
 .news-kind-pill.news-kind-award {
   background: var(--aria-award-bg);
   color: var(--aria-award-text);

@@ -88,7 +88,7 @@ If you are interested in joining the ARIA Research Lab, please review the <a hre
 
 - **Procedural Activity Understanding & Task Guidance — CaptainCook4D**<br>
   A 94.5-hour egocentric 4D dataset and benchmark for procedural activity understanding, error recognition, and procedure learning, complementing our work on explainable activity recognition, AR task guidance, and vision-language models.<br>
-  **Publications:** [CaptainCook4D (NeurIPS 2024 Datasets & Benchmarks)](https://doi.org/10.52202/079017-4307), [Predictive Task Guidance (IEEE VR 2024)](https://doi.org/10.1109/VRW62533.2024.00283), [Explainable Activity Recognition (ACM TiiS 2023)](https://doi.org/10.1145/3626961), [Human-in-the-Loop Feedback (ACM TiiS 2026)](https://doi.org/10.1145/3816700)
+  **Publications:** [CaptainCook4D (NeurIPS 2024 Datasets & Benchmarks)](https://doi.org/10.52202/079017-4307), [Predictive Task Guidance (IEEE VR Workshops 2024)](https://doi.org/10.1109/VRW62533.2024.00283), [Explainable Activity Recognition (ACM TiiS 2023)](https://doi.org/10.1145/3626961), [Human-in-the-Loop Feedback (ACM TiiS 2026)](https://doi.org/10.1145/3816700)
   <span class="project-resource-links"><a href="/projects/CaptainCook4D/" class="project-resource-btn"><i class="fa-solid fa-globe" aria-hidden="true"></i> Project Page</a><a href="https://captaincook4d.github.io/captain-cook/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Dataset Site</a><a href="https://github.com/CaptainCook4D/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a></span>
 
 - **Communication-Aware Single-Cell Genomics**<br>

@@ -50,6 +50,7 @@ module.exports = {
     "news-kind-pill",
     "news-kind-paper",
     "news-kind-paper_award",
+    "news-kind-paper_highlight",
     "news-kind-award",
     "news-kind-funding",
     "news-kind-milestone",
