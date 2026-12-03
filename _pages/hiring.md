@@ -115,7 +115,7 @@ See [undergraduate and M.S. research opportunities]({{ '/hiring/undergraduate-ms
 
 ## Lab resources
 
-- **Funding**: Fully funded Ph.D. ({{ site.data.recruiting.phd_funding_type }}), research credit for MS and undergraduate students.
+- **Funding**: {{ site.data.recruiting.phd_funding_summary }} for the Ph.D.; research credit for MS and undergraduate students.
 - **Compute**: University [Wulver GPU cluster](https://arcs-njit-edu.github.io/Docs/clusters/wulver/) + lab GPUs.
 - **Mentorship**: Direct guidance in developing rigorous research contributions, with the possibility of submissions to venues such as NeurIPS, ICML, ICLR, AAAI, KDD, and CIKM when results are ready.
 
@@ -136,7 +136,7 @@ See [undergraduate and M.S. research opportunities]({{ '/hiring/undergraduate-ms
 **A:** Not required, but helpful. We value demonstrated research potential and strong fundamentals.
 
 **Q:** Can international students apply?  
-**A:** Yes. Ph.D. positions are fully funded regardless of citizenship.
+**A:** Yes. Funded Ph.D. positions are open to applicants regardless of citizenship.
 
 **Q:** What's the application timeline?  
 **A:** We review applications on a rolling basis. Apply early for best consideration.

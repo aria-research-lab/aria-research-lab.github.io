@@ -107,6 +107,21 @@ nav_order: 7
 </div>
 {% endif %}
 
+{% if members.collaborators and members.collaborators.size > 0 %}
+
+<h2 class="people-section-heading">Collaborators</h2>
+<p>Co-authors of the lab's papers since it was established at NJIT. Institutions are as listed on the papers.</p>
+<ul class="alumni-grid">
+{% for person in members.collaborators %}
+<li class="alumni-item">
+<p class="alumni-name">{{ person.name }}</p>
+<p class="alumni-meta">{{ person.institution }}</p>
+{% if person.outputs.size > 0 %}<p class="alumni-meta">{{ person.outputs | join: ", " }}</p>{% endif %}
+</li>
+{% endfor %}
+</ul>
+{% endif %}
+
 {% if members.alumni and members.alumni.size > 0 %}
 
 <h2 class="people-section-heading">Alumni</h2>
@@ -115,9 +130,9 @@ nav_order: 7
 <li class="alumni-item">
 <p class="alumni-name">{{ alum.name }}</p>
 <p class="alumni-meta">
-{{ alum.role }}
-{% if alum.next_destination and alum.next_destination != '' %} &middot; {{ alum.next_destination }}{% endif %}
+{{ alum.role }}{% if alum.institution %}, {{ alum.institution }}{% endif %} &middot; until {{ alum.end_year }}
 </p>
+{% if alum.first_position and alum.first_position != '' %}<p class="alumni-meta">First position: {{ alum.first_position }}</p>{% endif %}
 </li>
 {% endfor %}
 </ul>

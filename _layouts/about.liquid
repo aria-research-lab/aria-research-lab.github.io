@@ -6,7 +6,7 @@ layout: default
     <h1 class="post-title about-title" style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
       <img
         src="{{ '/assets/img/aria-symbol.svg' | relative_url }}"
-        alt="ARIA Research Lab"
+        alt=""
         style="flex: 0 0 auto; height: 4.5rem; width: auto; margin: 0;"
       >
       {% if site.title == 'blank' %}
@@ -87,12 +87,12 @@ layout: default
       {% include selected_papers.liquid %}
     {% endif %}
 
-    <!-- Recent talks -->
+    <!-- Selected talks -->
     {% if site.data.talks and site.data.talks.size > 0 %}
       <section class="home-section-block">
         <div class="section-heading-row">
           <h2>
-            <a href="{{ '/talks/' | relative_url }}" style="color: inherit">recent talks</a>
+            <a href="{{ '/talks/' | relative_url }}" style="color: inherit">selected talks</a>
           </h2>
           <a href="{{ '/talks/' | relative_url }}" class="home-news-all-link">
             All talks <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
@@ -246,7 +246,6 @@ layout: default
                   {% if item.programs and item.programs != '' %}
                     <p class="sponsor-programs">{{ item.programs }}</p>
                   {% endif %}
-                  <p class="sponsor-role">{{ item.role_label }}</p>
                 </div>
               </div>
             {% endfor %}
@@ -260,6 +259,10 @@ layout: default
       <div class="social">
         <div class="contact-icons">{% social_links %}</div>
 
+        <p class="contact-line">
+          GITC 4304, Newark, NJ &middot; <a href="mailto:shivvrat.arya@njit.edu">Email</a> &middot;
+          <a href="{{ site.data.recruiting.application_form_url }}" target="_blank" rel="noopener noreferrer">Interest form</a>
+        </p>
         <div class="contact-note">{{ site.contact_note }}</div>
       </div>
     {% endif %}

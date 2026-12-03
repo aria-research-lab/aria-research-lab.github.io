@@ -3,9 +3,9 @@
 # -----------------------------------------------------------------------------
 
 title: ARIA Research Lab at NJIT # the website title (if blank, full name will be used instead)
-first_name: The Algorithms and Architectures for Reasoning and Intelligent Automation Lab (ARIA)
+first_name: The Algorithms and Architectures for Reasoning and Intelligent Automation Lab
 middle_name:
-last_name:
+last_name: (ARIA) # must not be empty: the theme footer prints "{last_name}." after a space
 contact_note: >
   For prospective students, please see the <a href="/hiring/" target="_blank">hiring page</a>.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"

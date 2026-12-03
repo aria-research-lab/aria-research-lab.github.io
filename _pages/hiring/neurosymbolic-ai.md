@@ -7,7 +7,7 @@ description: Student research opportunities at the ARIA Research Lab at NJIT on 
 keywords: neurosymbolic AI PhD, explainable AI, probabilistic reasoning, ARIA Lab NJIT, Shivvrat Arya, AI research positions NJIT
 seo:
   title: "Ph.D. Position: Neurosymbolic AI – NJIT"
-  description: "Fully funded Ph.D. position in neurosymbolic AI, integrating symbolic structure with deep learning for transparent and interpretable AI systems."
+  description: "Funded Ph.D. position in neurosymbolic AI, integrating symbolic structure with deep learning for transparent and interpretable AI systems."
 ---
 
 <blockquote class="block-tip" markdown="1">

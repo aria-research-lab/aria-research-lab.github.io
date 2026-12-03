@@ -7,7 +7,7 @@ description: Student research opportunities at the ARIA Research Lab at NJIT on 
 keywords: neural combinatorial optimization, constrained optimization, ARIA Lab NJIT, Shivvrat Arya, AI PhD positions NJIT, machine learning research
 seo:
   title: "Ph.D. Position: Neural Combinatorial and Constrained Optimization – NJIT"
-  description: "Fully funded Ph.D. position in neural combinatorial optimization, developing learning-based solvers for NP-hard problems."
+  description: "Funded Ph.D. position in neural combinatorial optimization, developing learning-based solvers for NP-hard problems."
 ---
 
 <blockquote class="block-tip" markdown="1">
