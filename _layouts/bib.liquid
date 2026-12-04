@@ -559,6 +559,15 @@
       {% if entry.code %}
         <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" role="button">Code</a>
       {% endif %}
+      {% if entry.demo %}
+        {%- comment -%} Set by the hub sync from demos in _data/research.yml; lab demo pages link within this site. {%- endcomment -%}
+        {% if entry.demo contains site.url %}
+          {% assign demo_href = entry.demo | remove_first: site.url | relative_url %}
+        {% else %}
+          {% assign demo_href = entry.demo %}
+        {% endif %}
+        <a href="{{ demo_href }}" class="btn btn-sm z-depth-0" role="button" aria-label="Interactive demo for {{ entry.title | escape }}">Demo</a>
+      {% endif %}
       {% if entry.library %}
         <a href="{{ entry.library }}" class="btn btn-sm z-depth-0" role="button">Library</a>
       {% endif %}
