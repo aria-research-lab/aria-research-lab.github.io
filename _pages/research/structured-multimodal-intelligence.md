@@ -3,7 +3,7 @@ layout: research_direction
 direction: structured-multimodal-intelligence
 permalink: /research/structured-multimodal-intelligence/
 title: Structured and Multimodal Intelligence
-description: How the ARIA Research Lab studies procedural video understanding, explainable activity recognition, task guidance, and human feedback for vision-language models, with papers, milestones, and interactive demos.
+description: How the ARIA Research Lab studies procedural video understanding, explainable activity recognition, task guidance, and human feedback for vision-language models, with papers, milestones, and interactives.
 keywords: video understanding, procedural activities, error recognition, CaptainCook4D, vision-language models, human-in-the-loop feedback, explainable AI, augmented reality, ARIA Research Lab, NJIT
 ---
 

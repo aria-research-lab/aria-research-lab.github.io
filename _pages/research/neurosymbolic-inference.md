@@ -3,7 +3,7 @@ layout: research_direction
 direction: neurosymbolic-inference
 permalink: /research/neurosymbolic-inference/
 title: Neuro-Symbolic Reasoning and Probabilistic Inference
-description: How the ARIA Research Lab combines neural networks with probabilistic inference, classical solvers, and mathematical optimization, with papers, milestones, and interactive demos.
+description: How the ARIA Research Lab combines neural networks with probabilistic inference, classical solvers, and mathematical optimization, with papers, milestones, and interactives.
 keywords: neurosymbolic AI, probabilistic inference, most probable explanation, MPE, MAP inference, marginal MAP, probabilistic graphical models, probabilistic circuits, branch and bound, ARIA Research Lab, NJIT
 ---
 

@@ -57,11 +57,13 @@ The overview's "Recent research contributions" line updates itself. It and every
 ## Add an interactive demo
 
 1. Create `_includes/research-interactive-demos/<file>.html` with one `<details class="interactive-demo-wrapper" id="<anchor>" markdown="0">` and one inline classic script (no `src`, no `type`). The script must also run when the page has already loaded (check `document.readyState`).
-2. Add an entry under `demos` in `_data/research.yml`. `evidence` must tell visitors whether they see published results, dataset recordings, or a conceptual or synthetic example. List the keys of the papers it shows under `papers`: the next hub `sync --write` adds a Demo button for each of them on the publications pages of this site and the personal site.
+2. Add an entry under `demos` in `_data/research.yml`. `evidence` must tell visitors whether they see published results, dataset recordings, or a conceptual or synthetic example. List the keys of the papers it shows under `papers`: the next hub `sync --write` adds a Interactive button for each of them on the publications pages of this site and the personal site.
 3. Create `_pages/research/demos/<id>.md` like the others.
 4. Put `{% include research/demo.liquid id="<id>" %}` on the direction page, below the papers it belongs to.
 
-Link to a demo as `/research/#<anchor>` or `/research/<direction>/#<anchor>`. Both open it. Without JavaScript, "Open demo" is a normal link to `/research/demos/<id>/`. Demos are never loaded before a visitor asks for them.
+Visitors see these as "interactives", never "demos": many show published results or toy examples rather than a working system. Use "Interactive" (plural "Interactives") in titles, badges, buttons, and descriptions. The `demos` key, `/research/demos/<id>/` URLs, file names, and CSS classes keep their names so links do not break.
+
+Link to a demo as `/research/#<anchor>` or `/research/<direction>/#<anchor>`. Both open it. Without JavaScript, "Open interactive" is a normal link to `/research/demos/<id>/`. Demos are never loaded before a visitor asks for them.
 
 ## Checks
 

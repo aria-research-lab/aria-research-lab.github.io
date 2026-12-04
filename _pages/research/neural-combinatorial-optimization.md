@@ -3,7 +3,7 @@ layout: research_direction
 direction: neural-combinatorial-optimization
 permalink: /research/neural-combinatorial-optimization/
 title: Neural Combinatorial Optimization
-description: How the ARIA Research Lab uses deep reinforcement learning and graph representation learning for combinatorial optimization over complex networks, with papers, milestones, and an interactive demo.
+description: How the ARIA Research Lab uses deep reinforcement learning and graph representation learning for combinatorial optimization over complex networks, with papers, milestones, and an interactive.
 keywords: neural combinatorial optimization, deep reinforcement learning, influence maximization, fixation maximization, graph optimization, ARIA Research Lab, NJIT
 ---
 

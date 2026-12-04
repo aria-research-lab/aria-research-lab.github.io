@@ -34,8 +34,8 @@ artifact_types:
     icon: fa-solid fa-screwdriver-wrench
     primary: [code, docs]
   - slug: demo
-    label: Interactive demos
-    singular: Interactive demo
+    label: Interactives
+    singular: Interactive
     icon: fa-solid fa-hand-pointer
     primary: [demo, paper]
 
@@ -46,7 +46,7 @@ resources:
   - { kind: docs, label: Docs }
   - { kind: quickstart, label: Quick start }
   - { kind: reproduce, label: Experiment guide }
-  - { kind: demo, label: Demo }
+  - { kind: demo, label: Interactive }
   - { kind: models, label: Trained models }
 
 # Clickable searches under the search box. Each must find something.
@@ -109,7 +109,7 @@ link_kinds:
   quickstart: { label: Quick start, icon: fa-solid fa-play }
   dataset: { label: Dataset, icon: fa-solid fa-database }
   paper: { label: Paper, icon: fa-solid fa-file-pdf }
-  demo: { label: Demo, icon: fa-solid fa-hand-pointer }
+  demo: { label: Interactive, icon: fa-solid fa-hand-pointer }
   benchmark: { label: Benchmark, icon: fa-solid fa-chart-simple }
   models: { label: Models, icon: fa-solid fa-cube }
   reproduce: { label: Experiments, icon: fa-solid fa-flask }

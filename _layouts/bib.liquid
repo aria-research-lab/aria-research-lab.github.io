@@ -566,7 +566,9 @@
         {% else %}
           {% assign demo_href = entry.demo %}
         {% endif %}
-        <a href="{{ demo_href }}" class="btn btn-sm z-depth-0" role="button" aria-label="Interactive demo for {{ entry.title | escape }}">Demo</a>
+        <a href="{{ demo_href }}" class="btn btn-sm z-depth-0" role="button" aria-label="Interactive page for {{ entry.title | escape }}"
+          >Interactive</a
+        >
       {% endif %}
       {% if entry.library %}
         <a href="{{ entry.library }}" class="btn btn-sm z-depth-0" role="button">Library</a>
