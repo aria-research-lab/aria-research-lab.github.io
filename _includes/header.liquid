@@ -1,4 +1,15 @@
 <header>
+  <!-- Skip link: first focusable element; the #main-content anchor at the end of this header sits right before the page content. -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <script>
+    // Move focus without changing the URL hash, which the publications search reads as its query.
+    document.currentScript.previousElementSibling.addEventListener('click', function (event) {
+      var target = document.getElementById('main-content');
+      if (!target) return;
+      event.preventDefault();
+      target.focus();
+    });
+  </script>
   <!-- Nav Bar -->
   <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container">
@@ -160,4 +171,5 @@
       </div>
     </progress>
   {% endif %}
+  <div id="main-content" class="skip-link-target" tabindex="-1"></div>
 </header>

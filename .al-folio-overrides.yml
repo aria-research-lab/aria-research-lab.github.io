@@ -6,8 +6,8 @@ overrides:
     gem_version: 1.0.15
     upstream_path: _includes/header.liquid
     upstream_sha256: c8663513baded68d9fa5fbe4d6363a976535bbe201efe5138243d0ff03101058
-    local_sha256: cd24b53a31bbd15762ba49d1d38a288247d093dfecfec2cfda20c461ef948504
-    acknowledged_at: "2026-12-02"
+    local_sha256: 18da8164edec0df78ad7cd02bb94df2bdaf41775613db0d448f28968ba0e052b
+    acknowledged_at: "2026-12-06"
   _includes/metadata.liquid:
     owner: al_folio_core
     gem_version: 1.0.15

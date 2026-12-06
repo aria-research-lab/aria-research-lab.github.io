@@ -31,12 +31,6 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-<blockquote class="block-tip" markdown="1">
-
-📢 We are recruiting motivated Ph.D. students for {{ site.data.recruiting.start_terms_and }} to pursue research in artificial intelligence and machine learning. Research opportunities are available for undergraduate and MS students interested in sustained projects, strong technical contributions, and potential conference submissions when the results warrant it. Applicants with backgrounds in algorithms, optimization, probability, or machine learning are encouraged to apply. Explore our <a href="/hiring/">student research opportunities and application details</a>.
-
-</blockquote>
-
 <!-- ## Welcome to the Algorithms and Architectures for Reasoning and Intelligent Automation Lab -->
 
 The ARIA Research Lab in the Department of Computer Science at the Ying Wu College of Computing, New Jersey Institute of Technology (NJIT), led by [Dr. Shivvrat Arya](https://shivvrat.github.io/), develops methods for **trustworthy**, **structured**, and **efficient artificial intelligence**, integrating **learning, reasoning, and optimization** to build AI systems that are interpretable, reliable, and scalable. Our research focuses on foundational advances in **neuro-symbolic reasoning and probabilistic inference** and **neural combinatorial optimization**, alongside applications in **structured and multimodal intelligence** and **AI for scientific discovery**.

@@ -138,7 +138,61 @@
       });
     });
 
+    // Year jump bar (#pub-year-nav): one chip per year heading, with the count of papers the topic filter and search leave visible.
+    var yearNav = document.getElementById("pub-year-nav");
+    var yearLinks = [];
+    if (yearNav) {
+      var navLabel = document.createElement("span");
+      navLabel.className = "pub-year-nav-label";
+      navLabel.textContent = "Jump to";
+      yearNav.appendChild(navLabel);
+      pubContainer.querySelectorAll("h2.bibliography").forEach(function (heading) {
+        var match = (heading.textContent || "").match(/\d{4}/);
+        var list = heading.nextElementSibling;
+        if (!match || !list || list.tagName !== "OL") return;
+        var year = match[0];
+        if (!heading.id) heading.id = "year-" + year;
+        var link = document.createElement("a");
+        link.className = "pub-year-chip";
+        link.href = "#" + heading.id;
+        var yearSpan = document.createElement("span");
+        yearSpan.textContent = year;
+        var countSpan = document.createElement("span");
+        countSpan.className = "pub-year-count";
+        link.appendChild(yearSpan);
+        link.appendChild(countSpan);
+        link.addEventListener("click", function (event) {
+          event.preventDefault();
+          if (link.getAttribute("aria-disabled") === "true") return;
+          var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          // Leave the URL hash alone: al-folio's bibsearch.js treats it as the search query.
+          heading.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        });
+        yearNav.appendChild(link);
+        yearLinks.push({ link: link, year: year, list: list, count: countSpan });
+      });
+      yearNav.hidden = yearLinks.length < 2;
+      // Stick just below the fixed navbar, whatever its height.
+      var navbar = document.getElementById("navbar");
+      if (navbar && navbar.classList.contains("fixed-top")) {
+        document.documentElement.style.setProperty("--aria-navbar-offset", navbar.offsetHeight + "px");
+      }
+    }
+
+    function syncYearNav() {
+      yearLinks.forEach(function (entry) {
+        var visible = Array.from(entry.list.children).filter(function (li) {
+          return li.tagName === "LI" && !li.classList.contains("pub-filter-hidden") && !li.classList.contains("unloaded");
+        }).length;
+        entry.count.textContent = String(visible);
+        entry.link.classList.toggle("is-empty", visible === 0);
+        entry.link.setAttribute("aria-disabled", visible === 0 ? "true" : "false");
+        entry.link.setAttribute("aria-label", entry.year + ": " + visible + (visible === 1 ? " paper" : " papers"));
+      });
+    }
+
     function syncYearVisibility() {
+      syncYearNav();
       var lists = pubContainer.querySelectorAll("ol.bibliography");
       lists.forEach(function (ol) {
         var listItems = Array.from(ol.children).filter(function (el) {
@@ -232,7 +286,13 @@
       });
     }
 
+    // bibsearch.js also filters from the URL hash on load and on hashchange.
+    window.addEventListener("hashchange", function () {
+      window.requestAnimationFrame(syncYearVisibility);
+    });
+
     setMenuOpen(false);
     applyFilters(false);
+    window.requestAnimationFrame(syncYearVisibility);
   });
 })();

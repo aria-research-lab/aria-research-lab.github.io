@@ -25,6 +25,8 @@ nav_order: 2
   <div id="pub-filter-bar" class="pub-filter-bar" aria-label="Filter publications by topic" hidden></div>
 </div>
 
+<nav id="pub-year-nav" class="pub-year-nav" aria-label="Jump to a year" hidden></nav>
+
 <div class="publications">
 
 {% bibliography %}
