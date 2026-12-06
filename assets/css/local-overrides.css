@@ -218,6 +218,12 @@ html .bibsearch-form-input:focus-visible {
   outline-offset: 2px;
 }
 
+/* Body text at the regular weight; Roboto 300 was thin on white and on dark.
+   Headings keep the theme's light 300 at their larger sizes. */
+html body {
+  font-weight: 400;
+}
+
 html h1,
 html h2,
 html h3,
@@ -379,6 +385,17 @@ html footer.fixed-bottom a {
 html footer.fixed-bottom a:hover {
   color: var(--global-hover-color);
   text-decoration: underline;
+}
+
+/* Phones: the footer ends the page instead of covering its last 70px. */
+@media (max-width: 767.98px) {
+  html footer.fixed-bottom {
+    position: static;
+  }
+
+  html body.fixed-top-nav {
+    padding-bottom: 0;
+  }
 }
 
 /* ==========================================================================
@@ -2046,6 +2063,112 @@ html button.pub-filter-clear:hover {
 .pub-year-hidden,
 .news-row-hidden {
   display: none !important;
+}
+
+/* Publications year jump bar (#pub-year-nav, built by assets/js/pub-filters.js).
+   Sticks below the fixed navbar; counts follow the topic filter and search. */
+.pub-year-nav {
+  position: sticky;
+  top: var(--aria-navbar-offset, 57px);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 1rem;
+  padding: 0.5rem 0;
+  background: var(--global-bg-color);
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+.pub-year-nav[hidden] {
+  display: none !important;
+}
+
+.pub-year-nav-label {
+  margin-right: 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--global-text-color-light);
+}
+
+html a.pub-year-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--global-text-color);
+  background: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+html a.pub-year-chip:hover,
+html a.pub-year-chip:focus-visible {
+  background: var(--aria-accent-bg);
+  border-color: var(--aria-accent-border);
+  color: var(--global-hover-color);
+  text-decoration: none;
+}
+
+.pub-year-count {
+  font-size: 0.7rem;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+html a.pub-year-chip.is-empty {
+  opacity: 0.45;
+  cursor: default;
+  pointer-events: none;
+}
+
+.publications h2.bibliography {
+  scroll-margin-top: calc(var(--aria-navbar-offset, 57px) + 3.25rem);
+}
+
+/* Skip link (_includes/header.liquid): hidden until focused, then shown above the fixed navbar. */
+html a.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1100;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  font-weight: 600;
+  color: var(--global-hover-text-color);
+  background: var(--global-theme-color);
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.15s ease;
+}
+
+html a.skip-link:focus,
+html a.skip-link:focus-visible {
+  transform: translateY(0);
+  color: var(--global-hover-text-color);
+  outline: 2px solid var(--global-text-color);
+  outline-offset: 2px;
+}
+
+.skip-link-target {
+  height: 0;
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html a.skip-link {
+    transition: none;
+  }
 }
 
 /* ==========================================================================
