@@ -9,7 +9,7 @@ keywords: neurosymbolic AI, probabilistic inference, most probable explanation, 
 
 {% include projects/pub_index.liquid %}
 
-We develop learning-based and optimization-based methods for reasoning under uncertainty in structured probabilistic models. Rather than committing to a single computational paradigm, we study how learned and algorithmic components can be combined at different levels of the inference pipeline.
+We develop learning-based and optimization-based methods for reasoning under uncertainty in structured probabilistic models. Rather than committing to a single computational paradigm, we study how learned and algorithmic components can be combined at different levels of the inference pipeline, and how probabilistic models over learned features improve tasks such as multi-label image and video classification.
 
 {% include research/lead.liquid %}
 

@@ -44,12 +44,14 @@ The Markdown page holds the introduction, `{% include research/lead.liquid %}`, 
 2. Add an entry under `papers` in `_data/research.yml` with `name`, `step` (one line), and `note` (two or three sentences). Optional: `details`, `builds`, `website`, `certificate`, `descriptive: true` (the name is not a method or dataset name), and `earlier` (keys of earlier versions, shown inside the entry of the full paper).
 3. Add its key to a `papers.liquid` include on the direction page: full papers first, newest first, then workshop papers and preprints, which are shown less prominently.
 4. Add its key to a track (a milestone) if the direction has tracks, to `papers` of its subdirection or thread if the top of the page should link to it, and to `featured` if it should be one of the one to four papers on the overview.
+5. Reread the direction's question, agenda, and page introduction, and revise them if the paper adds a problem, method, or task they do not cover.
 
 The overview's "Recent research contributions" line updates itself. It and every other list take the status from the bibliography: preprints and workshop papers are labeled, and `status = {accepted}` adds "accepted". No other status is shown.
 
 ## Change a question, theme, or direction
 
 - Question, short agenda (50 to 80 words), `tab` (one word for the bar that follows scrolling), figure, and subdirections: the entry under `directions`.
+- A direction's question, agenda, and page introduction summarize every paper in `_bibliography/papers.bib` whose `tags` map to its pillar (`research_pillar` in the synced `_data/publication_tags.yml`), not only the featured papers or one project.
 - Each subdirection name must be a `## ` heading on the direction page. Old links such as `/research/#computational-biology` depend on these names.
 - Current research and long-term goal: `current` and `goal` under `directions`.
 - New direction, after approval: add the tag and pillar in `arya-academic-data` (`tags.yaml`), sync, add an entry under `directions`, and create `_pages/research/<slug>.md`. The agenda map has four columns (`.rs-map-grid`).

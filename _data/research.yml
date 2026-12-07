@@ -70,12 +70,13 @@ directions:
     pillar: Neuro-Symbolic Reasoning and Probabilistic Inference
     short: Neuro-symbolic inference
     tab: Inference
-    question: How can learning accelerate complex reasoning while preserving structure, solution quality, and mathematical reliability?
+    question: How can neural learning and symbolic, probabilistic reasoning strengthen each other while preserving structure, solution quality, and mathematical reliability?
     agenda: >-
       Probabilistic models represent uncertain, structured systems, but computing their most probable explanation (MPE) is NP-hard
       in general. We combine neural networks with probabilistic inference, symbolic structure, classical algorithms, and
-      mathematical optimization. Learned models either directly approximate inference solutions or augment classical
-      inference algorithms with conditioning strategies, local-search guidance, and bounds.
+      mathematical optimization. Learned models directly answer inference queries, including under constraints or with hidden
+      variables; guide classical solvers with conditioning, local search, and bounds; and support multi-label classification,
+      where probabilistic models over deep features make image and video predictions more accurate and explainable.
     subdirections:
       - name: Neural Approximation of Probabilistic Inference
         text: networks that directly approximate inference solutions
@@ -148,9 +149,9 @@ directions:
     agenda: >-
       Understanding an activity requires more than recognizing individual frames: steps depend on one another, execution
       errors occur, and model predictions need correction. We combine visual and language representations with explicit task
-      structure, probabilistic temporal models, and human feedback. Our contributions include an egocentric dataset of
-      correct and erroneous recipe executions, explainable activity recognition, augmented-reality task guidance, and a
-      study of human feedback for vision-language models.
+      structure, probabilistic temporal models, and human feedback. Our contributions include egocentric datasets of
+      correct and erroneous recipe executions, explainable and multi-label activity recognition, augmented-reality task
+      guidance, and a study of human feedback for vision-language models.
     subdirections:
       - name: Structured Video Understanding and Activity Reasoning
         text: procedures, errors, and explanations
