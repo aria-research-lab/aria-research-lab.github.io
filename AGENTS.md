@@ -108,3 +108,9 @@ If parent workspace documentation is available, refer to:
 - `.agents/skills/al-folio-v1-migration/SKILL.md` — customized-fork migration and override drift auditing.
 - `.agents/skills/audit-lab-website/SKILL.md` — read-only audit of the whole site.
 - `.codex/skills` and `.claude/skills` are symlinks to `.agents/skills` for agent-specific discovery.
+
+## Toolkit profile: academic-web-presence
+
+Also follow the `academic-web-presence` profile instructions in [AGENTS.academic-web-presence.md](AGENTS.academic-web-presence.md).
+
+@AGENTS.academic-web-presence.md
