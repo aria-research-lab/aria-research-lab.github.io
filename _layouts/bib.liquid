@@ -1,9 +1,13 @@
 ---
 ---
+{%- assign rank_venue = null -%}
+{%- if entry.abbr -%}{%- assign rank_venue = site.data.venues[entry.abbr] -%}{%- endif -%}
 <div
   class="row{% if entry.annotation or entry.award %} award-paper-highlight{% endif %}"
   data-venue="{{ entry.abbr | default: '' | escape }}"
   data-tags="{{ entry.tags | default: '' | escape }}"
+  data-core-rank="{{ rank_venue.core_rank | default: '' }}"
+  data-csrankings="{% if rank_venue.csrankings_area %}1{% endif %}"
 >
   {% if site.enable_publication_thumbnails %}
     <div class="col col-sm-2 abbr">
@@ -434,6 +438,7 @@
             {{- entry.abbr -}}
           </span>
         {%- endif -%}
+        {% include publications/venue_rank_badges.liquid venue=venue_info %}
       </div>
     {%- endif -%}
     <div class="periodical">

@@ -20,6 +20,70 @@
       .filter(Boolean);
   }
 
+  // Venue-ranking filter (R02, 2026-12-17): data-core-rank and data-csrankings on each entry come from _data/venues.yml.
+  var RANK_OPTIONS = [
+    {
+      key: "csrankings",
+      label: "CSRankings venue",
+      test: function (r) {
+        return r.csr;
+      },
+    },
+    {
+      key: "core-a-star",
+      label: "CORE A*",
+      test: function (r) {
+        return r.core === "A*";
+      },
+    },
+    {
+      key: "core-a",
+      label: "CORE A",
+      test: function (r) {
+        return r.core === "A";
+      },
+    },
+    {
+      key: "core-b",
+      label: "CORE B",
+      test: function (r) {
+        return r.core === "B";
+      },
+    },
+  ];
+
+  function rankOption(key) {
+    for (var i = 0; i < RANK_OPTIONS.length; i++) {
+      if (RANK_OPTIONS[i].key === key) return RANK_OPTIONS[i];
+    }
+    return null;
+  }
+
+  function makeChip(name, label, count, kind, onClick) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pub-filter-chip";
+    btn.setAttribute("data-filter-kind", kind);
+    btn.setAttribute("data-filter-value", name);
+    btn.setAttribute("aria-pressed", "false");
+    var textSpan = document.createElement("span");
+    textSpan.textContent = label;
+    var countSpan = document.createElement("span");
+    countSpan.className = "pub-filter-count";
+    countSpan.textContent = String(count);
+    btn.appendChild(textSpan);
+    btn.appendChild(countSpan);
+    btn.addEventListener("click", onClick);
+    return btn;
+  }
+
+  function groupLabel(text) {
+    var el = document.createElement("span");
+    el.className = "pub-filter-group-label";
+    el.textContent = text;
+    return el;
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     var wrapper = document.getElementById("pub-filter-wrapper");
     var toggleBtn = document.getElementById("pub-filter-toggle");
@@ -34,7 +98,9 @@
     var records = items.map(function (li) {
       var row = li.querySelector("[data-tags]");
       var tags = row ? parseTags(row.getAttribute("data-tags") || "") : [];
-      return { li: li, tags: tags };
+      var core = row ? (row.getAttribute("data-core-rank") || "").trim() : "";
+      var csr = row ? row.getAttribute("data-csrankings") === "1" : false;
+      return { li: li, tags: tags, core: core, csr: csr };
     });
 
     var tagCounts = new Map();
@@ -44,7 +110,13 @@
       });
     });
 
-    if (!tagCounts.size) {
+    var rankCounts = RANK_OPTIONS.map(function (opt) {
+      return { opt: opt, count: records.filter(opt.test).length };
+    }).filter(function (pair) {
+      return pair.count > 0;
+    });
+
+    if (!tagCounts.size && !rankCounts.length) {
       if (wrapper) wrapper.hidden = true;
       return;
     }
@@ -54,6 +126,7 @@
     });
 
     var activeTag = "";
+    var activeRank = "";
 
     function matchParam(candidates, paramValue) {
       if (!paramValue) return "";
@@ -70,6 +143,8 @@
 
     var params = new URLSearchParams(window.location.search);
     activeTag = matchParam(sortedTags, params.get("tag"));
+    var rankParam = rankOption(params.get("rank") || "");
+    activeRank = rankParam ? rankParam.key : "";
 
     function setMenuOpen(open) {
       filterBar.hidden = !open;
@@ -100,29 +175,28 @@
     var chips = document.createElement("div");
     chips.className = "pub-filter-chips";
 
+    if (sortedTags.length) chips.appendChild(groupLabel("Topic"));
     sortedTags.forEach(function (pair) {
       var name = pair[0];
-      var count = pair[1];
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "pub-filter-chip";
-      btn.setAttribute("data-filter-value", name);
-      btn.setAttribute("aria-pressed", "false");
+      chips.appendChild(
+        makeChip(name, name, pair[1], "tag", function () {
+          activeTag = activeTag === name ? "" : name;
+          applyFilters(true);
+          setMenuOpen(false);
+        })
+      );
+    });
 
-      var textSpan = document.createElement("span");
-      textSpan.textContent = name;
-      var countSpan = document.createElement("span");
-      countSpan.className = "pub-filter-count";
-      countSpan.textContent = String(count);
-
-      btn.appendChild(textSpan);
-      btn.appendChild(countSpan);
-      btn.addEventListener("click", function () {
-        activeTag = activeTag === name ? "" : name;
-        applyFilters(true);
-        setMenuOpen(false);
-      });
-      chips.appendChild(btn);
+    if (rankCounts.length) chips.appendChild(groupLabel("Venue ranking"));
+    rankCounts.forEach(function (pair) {
+      var key = pair.opt.key;
+      chips.appendChild(
+        makeChip(key, pair.opt.label, pair.count, "rank", function () {
+          activeRank = activeRank === key ? "" : key;
+          applyFilters(true);
+          setMenuOpen(false);
+        })
+      );
     });
 
     filterBar.innerHTML = "";
@@ -218,12 +292,17 @@
       } else {
         url.searchParams.delete("tag");
       }
+      if (activeRank) {
+        url.searchParams.set("rank", activeRank);
+      } else {
+        url.searchParams.delete("rank");
+      }
       window.history.replaceState(null, "", url.pathname + url.search + url.hash);
     }
 
     function updateStatus(visibleCount) {
       if (!statusEl) return;
-      if (!activeTag) {
+      if (!activeTag && !activeRank) {
         statusEl.hidden = true;
         statusEl.innerHTML = "";
         return;
@@ -232,15 +311,19 @@
       statusEl.innerHTML = "";
 
       var summary = document.createElement("span");
-      summary.textContent = activeTag + " (" + visibleCount + " of " + records.length + ")";
+      var parts = [];
+      if (activeTag) parts.push(activeTag);
+      if (activeRank) parts.push(rankOption(activeRank).label);
+      summary.textContent = parts.join(" · ") + " (" + visibleCount + " of " + records.length + ")";
 
       var clearBtn = document.createElement("button");
       clearBtn.type = "button";
       clearBtn.className = "pub-filter-clear";
-      clearBtn.setAttribute("aria-label", "Clear topic filter");
+      clearBtn.setAttribute("aria-label", "Clear filters");
       clearBtn.textContent = "Clear";
       clearBtn.addEventListener("click", function () {
         activeTag = "";
+        activeRank = "";
         applyFilters(true);
         setMenuOpen(false);
       });
@@ -252,7 +335,8 @@
     function applyFilters(syncUrl) {
       var visibleCount = 0;
       records.forEach(function (rec) {
-        var hidden = Boolean(activeTag) && rec.tags.indexOf(activeTag) === -1;
+        var rankOpt = activeRank ? rankOption(activeRank) : null;
+        var hidden = (Boolean(activeTag) && rec.tags.indexOf(activeTag) === -1) || Boolean(rankOpt && !rankOpt.test(rec));
         rec.li.classList.toggle("pub-filter-hidden", hidden);
         if (!hidden && !rec.li.classList.contains("unloaded")) {
           visibleCount += 1;
@@ -261,7 +345,8 @@
 
       filterBar.querySelectorAll(".pub-filter-chip").forEach(function (chip) {
         var val = chip.getAttribute("data-filter-value");
-        var isActive = activeTag === val;
+        var kind = chip.getAttribute("data-filter-kind");
+        var isActive = kind === "rank" ? activeRank === val : activeTag === val;
         chip.classList.toggle("is-active", isActive);
         chip.setAttribute("aria-pressed", isActive ? "true" : "false");
       });
