@@ -34,4 +34,4 @@ nav_order: 2
 
 </div>
 
-<script src="{{ '/assets/js/pub-filters.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/pub-filters.js' | relative_url | bust_file_cache }}" defer></script>
