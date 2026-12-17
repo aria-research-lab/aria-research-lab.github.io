@@ -3012,10 +3012,11 @@ html .pub-rank-badge.rank-core-b {
   color: #3d4a5c;
   border-color: #c3cbd6;
 }
+/* Strongest first: CSRankings (solid gold) > CORE A* (pale gold) > A (teal) > B (gray). */
 html .pub-rank-badge.rank-csrankings {
-  background: #ffffff;
-  color: #1e3a5f;
-  border-color: #9db7dd;
+  background: #d9a514;
+  color: #2b1d00;
+  border-color: #b8860b;
 }
 html[data-theme="dark"] .pub-rank-badge.rank-core-astar {
   background: #3a2e12;
@@ -3033,9 +3034,9 @@ html[data-theme="dark"] .pub-rank-badge.rank-core-b {
   border-color: #475569;
 }
 html[data-theme="dark"] .pub-rank-badge.rank-csrankings {
-  background: transparent;
-  color: #93c5fd;
-  border-color: #35566e;
+  background: #d4a72c;
+  color: #1f1600;
+  border-color: #e9c46a;
 }
 
 html .pub-rank-legend {
@@ -3047,8 +3048,12 @@ html .pub-rank-legend {
   font-size: 0.78rem;
   color: var(--global-text-color-light);
 }
-html .pub-rank-legend > span:not(.pub-rank-badge) {
-  margin-right: 0.6rem;
+html .pub-rank-legend-item {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  margin-right: 0.9rem;
 }
 
 /* Ranking group in the Filter menu (R02). */
