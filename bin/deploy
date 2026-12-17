@@ -1,15 +1,19 @@
 #!/usr/bin/env bash
 
-# Run this script to deploy the app to Github Pages
-
-# Parse cmd arguments
+# Run this script to deploy the site to GitHub Pages by hand (CI normally deploys).
+#
+# The site is built from the committed source branch in a temporary git worktree,
+# and the deploy commit is written from the build output through a temporary index.
+# This working folder is never modified: no branch switch, no deleted files, so
+# uncommitted, untracked, and gitignored local-only files are safe.
 
 SRC_BRANCH="main"
 DEPLOY_BRANCH="gh-pages"
+NO_PUSH=""
 
 USAGE_MSG="usage: deploy [-h|--help] [-u|--user] [-s|--src SRC_BRANCH] [-d|--deploy DEPLOY_BRANCH] [--verbose] [--no-push]"
 
-while [[ $# > 0 ]]; do
+while [[ $# -gt 0 ]]; do
     key="$1"
 
     case $key in
@@ -43,77 +47,90 @@ while [[ $# > 0 ]]; do
 done
 
 # Exit if any subcommand fails
-set -e
+set -euo pipefail
+
+abort() {
+    echo "$1" >&2
+    echo "Aborting." >&2
+    exit 1
+}
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+command -v bundle >/dev/null || abort "bundle not found; install Ruby and Bundler."
+command -v purgecss >/dev/null || abort "purgecss not found; run: npm install -g purgecss"
+
+SRC_COMMIT="$(git rev-parse --verify --quiet "refs/heads/${SRC_BRANCH}^{commit}")" \
+    || abort "Source branch '$SRC_BRANCH' does not exist locally."
+
+if [[ "$(git branch --show-current)" == "$DEPLOY_BRANCH" ]]; then
+    abort "The deploy branch '$DEPLOY_BRANCH' is checked out here; switch to another branch first."
+fi
 
 echo "Deploying..."
-echo "Source branch: $SRC_BRANCH"
+echo "Source branch: $SRC_BRANCH ($(git rev-parse --short "$SRC_COMMIT"))"
 echo "Deploy branch: $DEPLOY_BRANCH"
+
+# Only committed work on SRC_BRANCH is deployed; local changes stay where they are.
+if ! git diff-index --quiet HEAD -- || [[ -n "$(git ls-files --exclude-standard --others)" ]]; then
+    echo "Note: this folder has uncommitted or untracked changes; they are not deployed."
+fi
 
 read -r -p "Do you want to proceed? [y/N] " response
 if [[ ! $response =~ ^([yY][eE][sS]|[yY])+$ ]]
 then
     echo "Aborting."
-    [[ "$0" = "$BASH_SOURCE" ]] && exit 1 || return 1
+    exit 1
 fi
 
-# Check if there are any uncommitted changes
-if ! git diff-index --quiet HEAD --; then
-    echo "Changes to the following files are uncommitted:"
-    git diff-index --name-only HEAD --
-    echo "Please commit the changes before proceeding."
-    echo "Aborting."
-    [[ "$0" = "$BASH_SOURCE" ]] && exit 1 || return 1
-fi
+TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/aria-deploy.XXXXXX")"
+BUILD_DIR="$TMP_DIR/build"
 
-# Check if there are any untracked files
-if ! test -z "$(git ls-files --exclude-standard --others)"; then
-    echo "There are untracked files:"
-    git ls-files --exclude-standard --others
-    echo "Please commit those files or stash them before proceeding."
-    echo "Aborting."
-    [[ "$0" = "$BASH_SOURCE" ]] && exit 1 || return 1
-fi
+cleanup() {
+    cd "$REPO_ROOT"
+    git worktree remove --force "$BUILD_DIR" >/dev/null 2>&1 || true
+    git worktree prune
+    rm -rf "$TMP_DIR"
+}
+trap cleanup EXIT
 
-# Switch to source branch (creates it if necessary from the current branch)
-if [ `git branch | grep $SRC_BRANCH | tr ' ' '\n' | tail -1` ]
-then
-    git checkout $SRC_BRANCH
-else
-    git checkout -b $SRC_BRANCH
-fi
+# Build the committed source in a temporary worktree
+git worktree add --detach --quiet "$BUILD_DIR" "$SRC_COMMIT"
+(
+    cd "$BUILD_DIR"
+    export JEKYLL_ENV=production
+    bundle exec jekyll build
+    purgecss -c purgecss.config.js
+)
 
-# Checkout DEPLOY_BRANCH branch
-if [ `git branch | grep $DEPLOY_BRANCH` ]
-then
-  git branch -D $DEPLOY_BRANCH
-fi
-git checkout -b $DEPLOY_BRANCH
+SITE_DIR="$BUILD_DIR/_site"
+[[ -d "$SITE_DIR" ]] || abort "The build produced no _site folder."
 
-# Export JEKYLL_ENV=production
-export JEKYLL_ENV=production
-
-# Build site
-bundle exec jekyll build
-
-# Purge unused css
-purgecss -c purgecss.config.js
-
-# Delete and move files
-find . -maxdepth 1 ! -name '_site' ! -name '.git' ! -name 'CNAME' ! -name '.gitignore' -exec rm -rf {} \;
-mv _site/* .
-rm -R _site/
+# Keep CNAME and .gitignore at the root of the deploy branch, as before
+for f in CNAME .gitignore; do
+    if [[ -f "$BUILD_DIR/$f" && ! -e "$SITE_DIR/$f" ]]; then
+        cp "$BUILD_DIR/$f" "$SITE_DIR/$f"
+    fi
+done
 
 # Create `.nojekyll` file (bypass GitHub Pages Jekyll processing)
-touch .nojekyll
+touch "$SITE_DIR/.nojekyll"
+
+# Commit the build output on top of the source commit, through a temporary index
+DEPLOY_INDEX="$TMP_DIR/index"
+GIT_INDEX_FILE="$DEPLOY_INDEX" git --work-tree="$SITE_DIR" add -fA .
+TREE="$(GIT_INDEX_FILE="$DEPLOY_INDEX" git write-tree)"
+DEPLOY_COMMIT="$(git commit-tree "$TREE" -p "$SRC_COMMIT" -m "$(git log -1 --pretty=%B "$SRC_COMMIT") [ci skip]")"
+git update-ref "refs/heads/$DEPLOY_BRANCH" "$DEPLOY_COMMIT"
+echo "Deploy commit: $(git rev-parse --short "$DEPLOY_COMMIT") on local branch $DEPLOY_BRANCH"
 
 # Push to DEPLOY_BRANCH
-git add -fA
-git commit --allow-empty -m "$(git log -1 --pretty=%B) [ci skip]"
-[[ ${NO_PUSH} ]] || git push -f -q origin $DEPLOY_BRANCH
-
-# Move back to SRC_BRANCH
-git checkout $SRC_BRANCH
-
-echo "Deployed successfully!"
+if [[ -z "$NO_PUSH" ]]; then
+    git push -f -q origin "refs/heads/$DEPLOY_BRANCH:refs/heads/$DEPLOY_BRANCH"
+    echo "Deployed successfully!"
+else
+    echo "Built and committed locally; not pushed (--no-push)."
+fi
 
 exit 0

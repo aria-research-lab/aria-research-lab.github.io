@@ -82,7 +82,7 @@ docker compose down
 - **Jupyter posts:** `bin/setup-python-deps` installs only `jupyter` and `nbconvert`. A missing `jupyter-nbconvert` only skips notebook rendering.
 - **Other Python tools:** `python3 -m pip install -r requirements.txt` (`rendercv[full]`, `scholarly`, `nbconvert`, `pyyaml`).
 - **Responsive images:** `imagemagick.enabled: true` needs ImageMagick `convert` on `PATH`.
-- **Manual deploy:** `bin/deploy` builds, purges CSS, and force-pushes `gh-pages`; it needs `npm install -g purgecss`. CI normally deploys.
+- **Manual deploy:** `bin/deploy` builds the committed `main` in a temporary worktree, purges CSS, and force-pushes `gh-pages`, leaving the working folder untouched (`--no-push` builds the local `gh-pages` only); it needs `bundle` and `npm install -g purgecss`. CI normally deploys.
 - **Gem pins:** `Gemfile` pins every `al-*` gem to a released version. To test a gem fix, repoint it at a checkout as in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md#working-on-a-gem-alongside-the-starter), and revert before committing.
 
 ## Before you open a PR
