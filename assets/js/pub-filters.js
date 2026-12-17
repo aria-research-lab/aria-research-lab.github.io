@@ -116,6 +116,22 @@
       return pair.count > 0;
     });
 
+    // Totals on the legend pills: how many papers on this page carry each rank (static, not affected by filters).
+    document.querySelectorAll(".pub-rank-legend .pub-rank-badge[data-pub-rank]").forEach(function (pill) {
+      var opt = rankOption(pill.getAttribute("data-pub-rank") || "");
+      if (!opt) return;
+      var total = records.filter(opt.test).length;
+      if (!total) {
+        pill.hidden = true;
+        return;
+      }
+      var countSpan = document.createElement("span");
+      countSpan.className = "pub-rank-count";
+      countSpan.textContent = String(total);
+      pill.appendChild(countSpan);
+      pill.setAttribute("title", pill.getAttribute("title") + " (" + total + (total === 1 ? " paper)" : " papers)"));
+    });
+
     if (!tagCounts.size && !rankCounts.length) {
       if (wrapper) wrapper.hidden = true;
       return;
@@ -212,7 +228,19 @@
       });
     });
 
-    // Year jump bar (#pub-year-nav): one chip per year heading, with the count of papers the topic filter and search leave visible.
+    // Rank pills on entries and in the legend (links to ?rank=<key>) filter in place on this page.
+    document.querySelectorAll(".pub-rank-badge[data-pub-rank]").forEach(function (pill) {
+      pill.addEventListener("click", function (event) {
+        var key = pill.getAttribute("data-pub-rank") || "";
+        if (!rankOption(key)) return;
+        event.preventDefault();
+        activeRank = activeRank === key ? "" : key;
+        applyFilters(true);
+        setMenuOpen(false);
+      });
+    });
+
+    // Year jump bar (#pub-year-nav): one chip per year heading; years with no visible papers are dimmed.
     var yearNav = document.getElementById("pub-year-nav");
     var yearLinks = [];
     if (yearNav) {
@@ -229,12 +257,7 @@
         var link = document.createElement("a");
         link.className = "pub-year-chip";
         link.href = "#" + heading.id;
-        var yearSpan = document.createElement("span");
-        yearSpan.textContent = year;
-        var countSpan = document.createElement("span");
-        countSpan.className = "pub-year-count";
-        link.appendChild(yearSpan);
-        link.appendChild(countSpan);
+        link.textContent = year;
         link.addEventListener("click", function (event) {
           event.preventDefault();
           if (link.getAttribute("aria-disabled") === "true") return;
@@ -243,7 +266,7 @@
           heading.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
         });
         yearNav.appendChild(link);
-        yearLinks.push({ link: link, year: year, list: list, count: countSpan });
+        yearLinks.push({ link: link, year: year, list: list });
       });
       yearNav.hidden = yearLinks.length < 2;
       // Stick just below the fixed navbar, whatever its height.
@@ -258,10 +281,8 @@
         var visible = Array.from(entry.list.children).filter(function (li) {
           return li.tagName === "LI" && !li.classList.contains("pub-filter-hidden") && !li.classList.contains("unloaded");
         }).length;
-        entry.count.textContent = String(visible);
         entry.link.classList.toggle("is-empty", visible === 0);
         entry.link.setAttribute("aria-disabled", visible === 0 ? "true" : "false");
-        entry.link.setAttribute("aria-label", entry.year + ": " + visible + (visible === 1 ? " paper" : " papers"));
       });
     }
 
@@ -355,6 +376,12 @@
         var isActive = activeTag === pill.getAttribute("data-pub-tag");
         pill.classList.toggle("is-active", isActive);
         pill.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+
+      document.querySelectorAll(".pub-rank-badge[data-pub-rank]").forEach(function (pill) {
+        var isActive = activeRank === pill.getAttribute("data-pub-rank");
+        pill.classList.toggle("is-active", isActive);
+        pill.setAttribute("aria-current", isActive ? "true" : "false");
       });
 
       syncYearVisibility();
