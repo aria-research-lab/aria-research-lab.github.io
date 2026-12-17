@@ -41,6 +41,7 @@ themes:
       - malhotra2026learningguidelocalsearch
       - vyas2026neural
       - vyas2026learning
+      - malhotra2027learning
       - arya2025relink
       - ghosh2026leap
   - name: Structure-aware learning
@@ -74,13 +75,13 @@ directions:
     agenda: >-
       Probabilistic models represent uncertain, structured systems, but computing their most probable explanation (MPE) is NP-hard
       in general. We combine neural networks with probabilistic inference, symbolic structure, classical algorithms, and
-      mathematical optimization. Learned models directly answer inference queries, including under constraints or with hidden
-      variables; guide classical solvers with conditioning, local search, and bounds; and support multi-label classification,
+      mathematical optimization. Learned models directly answer inference queries or sample high-probability assignments, including under constraints or with hidden
+      variables; guide classical solvers with conditioning, local search, bounds, and learned proposals; and support multi-label classification,
       where probabilistic models over deep features make image and video predictions more accurate and explainable.
     subdirections:
       - name: Neural Approximation of Probabilistic Inference
         text: networks that directly approximate inference solutions
-        papers: [pmlr-v258-arya25a, arya2024_nn_mpe_nips, arya_2024_networkapproximatorsa]
+        papers: [malhotra2027learning, pmlr-v258-arya25a, arya2024_nn_mpe_nips, arya_2024_networkapproximatorsa]
       - name: Neural-Augmented Classical Probabilistic Inference
         text: learned guidance and bounds for classical algorithms
         papers: [vyas2026learning, vyas2026neural, malhotra2025learning]
@@ -93,16 +94,16 @@ directions:
       height: 478
       alt: "Pipeline: a probabilistic model and an input query are embedded, a neural network is trained with a loss computed from the model, and inference and discretization modules turn its output into query values."
       caption: Neural inference pipeline. The probabilistic model itself supplies the training signal.
-    featured: [vyas2026learning, vyas2026neural, malhotra2025learning, arya2024_nn_mpe_nips]
+    featured: [malhotra2027learning, vyas2026learning, vyas2026neural, arya2024_nn_mpe_nips]
     tracks:
       - name: Neural approximation
-        papers: [arya_2024_networkapproximatorsa, arya_2024_solveconstraineda, arya2024_nn_mpe_nips, pmlr-v258-arya25a]
+        papers: [arya_2024_networkapproximatorsa, arya_2024_solveconstraineda, arya2024_nn_mpe_nips, pmlr-v258-arya25a, malhotra2027learning]
       - name: Neural-augmented solvers
         papers: [malhotra2025learning, malhotra2026learningguidelocalsearch, vyas2026neural, vyas2026learning]
       - name: Optimization-based inference
         papers: [pmlr-v238-arya24a]
     current: >-
-      [L2B](#vyas2026learning) has been accepted at AAAI 2027. [BEACON](#malhotra2026learningguidelocalsearch), on learning to
+      [Learning to Sample from Power Distributions](#malhotra2027learning) has been accepted at ICLR 2027, and [L2B](#vyas2026learning) has been accepted at AAAI 2027. [BEACON](#malhotra2026learningguidelocalsearch), on learning to
       guide local search, is available as a preprint and is ongoing work.
     goal: AI systems that reason under uncertainty and are reliable, interpretable, and scalable.
     opportunities:
@@ -269,6 +270,11 @@ papers:
     details:
       - The calibration holds for each node, not jointly along a search path. Keeping the calibrated bounds monotone lowers coverage on some models.
       - On regular grids, the gaps are comparable to Mini-Bucket. JGLP gives tighter bounds there, at 10 to 300 times the computational cost.
+  malhotra2027learning:
+    name: Neural sampling from power distributions
+    descriptive: true
+    step: Amortized neural sampling from power distributions for MPE inference, with optional test-time refinement
+    note: Trains a factor-reading neural sampler with a reverse-KL objective and a power-parameter curriculum to sample from distributions concentrated on high-probability configurations of a fixed graphical model, without labeled MPE solutions or normalizing constants. Returning the best draw outperforms evaluated neural MPE baselines with a single sample across nine models, and optional query-specific refinement outperforms evaluated branch-and-bound solvers on six benchmark models under matched wall-clock budgets. The learned proposals can also warm-start annealed sequential Monte Carlo and guide branch-and-bound search.
   pmlr-v238-arya24a:
     name: DDN
     long: Deep Dependency Networks

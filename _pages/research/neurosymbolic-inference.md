@@ -19,11 +19,11 @@ _Can neural networks directly approximate inference solutions?_
 
 **Challenge.** Finding the most probable explanation (MPE) is NP-hard in general, and it becomes especially difficult in large, high-treewidth models. Many applications ask closely related queries on the same model.
 
-**Approach.** We treat inference itself as a learnable mapping. Given a probabilistic model and evidence, a neural network predicts a solution in a single forward pass. When additional accuracy is required, self-supervised optimization at inference time can refine the prediction.
+**Approach.** We treat inference itself as a learnable mapping or sampling distribution. Given a probabilistic model and evidence, a neural network predicts a solution or draws candidate assignments from a learned proposal. When additional accuracy is required, self-supervised optimization at inference time can refine the prediction or proposal.
 
-**Established.** Neural solvers for marginal MAP, constrained MPE, and arbitrary MPE queries. Our library [NeuPI](/projects/neupi/) ([documentation](https://neupi.readthedocs.io/en/latest/)) implements neural inference methods from this line of work.
+**Established.** Neural solvers for marginal MAP, constrained MPE, and arbitrary MPE queries, as well as amortized neural sampling from power distributions for MPE inference. Our library [NeuPI](/projects/neupi/) ([documentation](https://neupi.readthedocs.io/en/latest/)) implements neural inference methods from this line of work.
 
-{% include research/papers.liquid keys="pmlr-v258-arya25a, arya2024_nn_mpe_nips, arya_2024_solveconstraineda, arya_2024_networkapproximatorsa" %}
+{% include research/papers.liquid keys="malhotra2027learning, pmlr-v258-arya25a, arya2024_nn_mpe_nips, arya_2024_solveconstraineda, arya_2024_networkapproximatorsa" %}
 
 {% include research/demo.liquid id="neural-inference" %}
 
