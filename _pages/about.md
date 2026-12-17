@@ -37,17 +37,24 @@ The ARIA Research Lab in the Department of Computer Science at the Ying Wu Colle
 
 ## Research Directions
 
-- **[Neuro-Symbolic Reasoning and Probabilistic Inference](/research/#neuro-symbolic-reasoning-and-probabilistic-inference)**
-  We combine neural networks with symbolic structure, classical algorithms, and mathematical optimization to develop fast, reliable, and scalable methods for probabilistic inference and reasoning under uncertainty.
-
-- **[Neural Combinatorial Optimization](/research/#neural-combinatorial-optimization)**
-  We design learning-based solvers—integrating deep reinforcement learning, representation learning, and classical optimization—to tackle large-scale discrete and graph-structured decision-making problems under complex constraints.
-
-- **[Structured and Multimodal Intelligence](/research/#structured-and-multimodal-intelligence)**
-  We integrate explicit temporal, procedural, and relational structure with human feedback to build reliable, interpretable models for procedural video understanding and vision-language reasoning.
-
-- **[AI for Scientific Discovery](/research/#ai-for-scientific-discovery)**
-  We develop machine learning methods that incorporate domain knowledge, biological interactions, and scientific constraints into structured generative models, with an emphasis on computational biology and single-cell genomics.
+<div class="home-direction-grid">
+  <a class="home-direction-card" href="{{ '/research/neurosymbolic-inference/' | relative_url }}">
+    <span class="home-direction-name">Neuro-Symbolic Reasoning and Probabilistic Inference</span>
+    <span class="home-direction-text">We combine neural networks with symbolic structure, classical algorithms, and mathematical optimization to develop fast, reliable, and scalable methods for probabilistic inference and reasoning under uncertainty.</span>
+  </a>
+  <a class="home-direction-card" href="{{ '/research/neural-combinatorial-optimization/' | relative_url }}">
+    <span class="home-direction-name">Neural Combinatorial Optimization</span>
+    <span class="home-direction-text">We design learning-based solvers—integrating deep reinforcement learning, representation learning, and classical optimization—to tackle large-scale discrete and graph-structured decision-making problems under complex constraints.</span>
+  </a>
+  <a class="home-direction-card" href="{{ '/research/structured-multimodal-intelligence/' | relative_url }}">
+    <span class="home-direction-name">Structured and Multimodal Intelligence</span>
+    <span class="home-direction-text">We integrate explicit temporal, procedural, and relational structure with human feedback to build reliable, interpretable models for procedural video understanding and vision-language reasoning.</span>
+  </a>
+  <a class="home-direction-card" href="{{ '/research/ai-for-scientific-discovery/' | relative_url }}">
+    <span class="home-direction-name">AI for Scientific Discovery</span>
+    <span class="home-direction-text">We develop machine learning methods that incorporate domain knowledge, biological interactions, and scientific constraints into structured generative models, with an emphasis on computational biology and single-cell genomics.</span>
+  </a>
+</div>
 
 ---
 
