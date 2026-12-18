@@ -85,6 +85,12 @@ See [undergraduate and M.S. research opportunities]({{ '/hiring/undergraduate-ms
 | [**DRL for graph optimization**](/hiring/drl-graph-optimization)     | MS, undergraduate students             | Apply deep reinforcement learning to graph-based combinatorial optimization problems.          |
 | [**Applications of neurosymbolic methods**](/hiring/applications)    | All levels                             | Apply methods from our core projects to vision, video understanding, and multimodal reasoning. |
 
+<blockquote class="block-tip" markdown="1">
+
+**Another way to start:** contribute to the lab's [open-source software and research artifacts]({{ '/projects/' | relative_url }}).
+
+</blockquote>
+
 ## What you'll do
 
 - Prototype novel algorithms and run ablations at scale.

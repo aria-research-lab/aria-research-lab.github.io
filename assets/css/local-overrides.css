@@ -3144,3 +3144,28 @@ html a.home-direction-card:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* Home page "Selected projects & highlights": one card per project, same frame as the direction cards (R02, 2026-12-18). */
+.home-highlight-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0.5rem 0 1.5rem;
+}
+.home-highlight-card {
+  padding: 0.95rem 1.05rem 0.35rem;
+  background: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-left: 3px solid var(--global-theme-color);
+  border-radius: 8px;
+}
+.home-highlight-card p {
+  margin-bottom: 0.6rem;
+  line-height: 1.55;
+}
+.home-highlight-card p.home-highlight-title {
+  margin-bottom: 0.35rem;
+  color: var(--global-theme-color);
+  font-weight: 600;
+  line-height: 1.3;
+}

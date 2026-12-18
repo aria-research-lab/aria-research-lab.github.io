@@ -241,6 +241,8 @@ exclude:
   - readme_preview/
   - requirements.txt
   - bugs-and-improvements/
+  # Private agent working notes; never published (also gitignored)
+  - sva-notes/
   - test/
   # Unused profile bio source (profiles.md has `content:` commented out); it
   # has no front matter, so Jekyll would otherwise publish it as a raw file.

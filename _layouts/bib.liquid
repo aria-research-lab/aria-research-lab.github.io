@@ -420,9 +420,15 @@
       <div class="pub-venue-row">
         {%- assign venue_info = site.data.venues[entry.abbr] -%}
         {%- assign venue_cat = venue_info.category | default: 'conference' -%}
-        {%- if venue_info.url and venue_info.url != '' -%}
+        {%- comment -%} Link the paper's year in `proceedings` (venues.yaml) when present, else the venue site. {%- endcomment -%}
+        {%- assign venue_year = entry.year | append: '' -%}
+        {%- assign venue_link = venue_info.url -%}
+        {%- if venue_info.proceedings and venue_info.proceedings[venue_year] -%}
+          {%- assign venue_link = venue_info.proceedings[venue_year] -%}
+        {%- endif -%}
+        {%- if venue_link and venue_link != '' -%}
           <a
-            href="{{ venue_info.url }}"
+            href="{{ venue_link }}"
             target="_blank"
             rel="noopener noreferrer"
             class="pub-venue-badge venue-cat-{{ venue_cat }}"

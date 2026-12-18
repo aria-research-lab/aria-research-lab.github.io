@@ -22,3 +22,7 @@ __pycache__/
 
 # Internal reports and screenshots. This repository is public, so keep them local.
 /bugs-and-improvements/
+
+# Private agent working notes (site context, consent, publication status). This repository and its
+# build are public, so the folder stays local; it is also in _config.yml `exclude`.
+/sva-notes/
