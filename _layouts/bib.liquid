@@ -146,23 +146,36 @@
 
       {%- comment -%}
         Equal contribution is marked with "*" on author names (e.g. "Roy*, Chiradeep"), optionally
-        with a "(*equal contribution)" note inside an author name. The note is stripped from the name
-        and always rendered after the author list, so it stays visible when authors are collapsed.
+        with a "(*equal contribution)" note inside an author name. The note and the "*" are stripped
+        from a shown name, which gets a small info button after it (.eq-contrib-mark in
+        assets/css/local-overrides.css) with an "Equal contribution" tooltip on hover, keyboard focus,
+        or tap (2026-12-25 weekly review). Collapsed "N more authors" text keeps a superscript "*", so
+        the note after the list appears only when a marked author is collapsed.
       {%- endcomment -%}
-      {%- assign has_equal_contribution = false -%}
-      {%- for author in entry.author_array -%}
-        {%- capture author_raw_name -%}{{ author.first }} {{ author.prefix }} {{ author.last }}{%- endcapture -%}
-        {%- assign author_raw_name_lower = author_raw_name | downcase -%}
-        {%- if author_raw_name contains '*' or author_raw_name contains '∗' or author_raw_name_lower contains 'equal contribution' -%}
-          {%- assign has_equal_contribution = true -%}
-          {%- break -%}
-        {%- endif -%}
-      {%- endfor -%}
+      {%- capture eq_contrib_mark -%}<button type="button" class="eq-contrib-mark" aria-label="Equal contribution" data-tooltip="Equal contribution"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></button>{%- endcapture -%}
 
       {% assign rendered_author_count = author_array_limit %}
       {% if self_author_index and self_author_index >= author_array_limit %}
         {% assign rendered_author_count = author_array_size %}
       {% endif %}
+
+      {%- assign equal_contribution_collapsed = false -%}
+      {%- for author in entry.author_array -%}
+        {%- assign author_is_collapsed = false -%}
+        {%- if forloop.index0 >= rendered_author_count -%}
+          {%- assign author_is_collapsed = true -%}
+        {%- elsif self_author_index and self_author_index >= author_array_limit and forloop.index0 >= 2 and forloop.index0 < self_author_index -%}
+          {%- assign author_is_collapsed = true -%}
+        {%- endif -%}
+        {%- if author_is_collapsed -%}
+          {%- capture author_raw_name -%}{{ author.first }} {{ author.prefix }} {{ author.last }}{%- endcapture -%}
+          {%- assign author_raw_name_lower = author_raw_name | downcase -%}
+          {%- if author_raw_name contains '*' or author_raw_name contains '∗' or author_raw_name_lower contains 'equal contribution' -%}
+            {%- assign equal_contribution_collapsed = true -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
 
       {%- for author in entry.author_array limit: rendered_author_count -%}
         {%- assign author_is_self = false -%}
@@ -175,7 +188,13 @@
           {%- assign author_clean_prefix = '' -%}
         {%- endif -%}
         {%- assign author_last_name = author_clean_last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
-        {%- assign author_last_html = author_clean_last | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
+        {%- assign author_is_equal = false -%}
+        {%- capture author_raw_name -%}{{ author.first }} {{ author_clean_family }}{%- endcapture -%}
+        {%- assign author_raw_name_lower = author_raw_name | downcase -%}
+        {%- if author_raw_name contains '*' or author_raw_name contains '∗' or author_raw_name_lower contains 'equal contribution' -%}
+          {%- assign author_is_equal = true -%}
+        {%- endif -%}
+        {%- assign author_last_html = author_clean_last | regex_replace: '[*∗]', '' | regex_replace: '([†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
         {%- if site.scholar.last_name contains author_last_name -%}
           {%- if site.scholar.first_name contains author.first -%}
             {%- assign author_is_self = true -%}
@@ -299,6 +318,7 @@
             {{- author_display_name -}}
           {%- endif -%}
         {%- endif -%}
+        {%- if author_is_equal -%}{{ eq_contrib_mark }}{%- endif -%}
       {%- endfor -%}
       {%- assign more_authors = author_array_size | minus: rendered_author_count -%}
 
@@ -354,7 +374,7 @@
           {{- more_authors_hide -}}
         </span>
       {% endif %}
-      {%- if has_equal_contribution -%}
+      {%- if equal_contribution_collapsed -%}
         {{- ' ' -}}
         <span class="equal-contribution-note">(<sup>*</sup>equal contribution)</span>
       {%- endif -%}
