@@ -50,15 +50,15 @@ _How can optimization reason over dependencies that were learned from data?_
 
 **Challenge.** The labels of an image or a video depend on one another. A classifier can miss a label that the other labels suggest.
 
-**Approach.** We develop optimization-based inference methods that explicitly reason over learned dependencies between labels.
+**Approach.** We develop multi-label classifiers, and optimization-based inference methods that explicitly reason over learned dependencies between labels.
 
-**Established.** Inference schemes based on local search and integer linear programming for deep dependency networks.
+**Established.** Inference schemes based on local search and integer linear programming for deep dependency networks, and a kernel-based random vector functional link classifier for multi-label classification that trains in one non-iterative step.
 
 <div class="rs-figure-pair" markdown="0">
 {% include research/figure.liquid src="/assets/img/research/ddn-example.webp" width=1200 height=743 alt="Baseball image in which the classifier is confident about person and baseball glove but not sports ball; inference over the deep dependency network recovers sports ball." caption="Inference over learned label relationships recovers a concealed object." %}
 {% include research/figure.liquid src="/assets/img/publication_preview/ddn_main_figure.png" width=1122 height=886 alt="Deep dependency network: a neural network turns video frames into features, and a dependency layer of sigmoid units models each label given the features and the other labels." caption="Deep dependency network for multi-label video classification." %}
 </div>
 
-{% include research/papers.liquid keys="pmlr-v238-arya24a" %}
+{% include research/papers.liquid keys="pmlr-v238-arya24a, 9207436" %}
 
 {% include research/demo.liquid id="ddn" %}

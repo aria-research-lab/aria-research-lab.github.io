@@ -87,7 +87,7 @@ directions:
         papers: [vyas2026learning, vyas2026neural, malhotra2025learning]
       - name: Optimization-Based Structured Inference
         text: integer programming and local search over learned dependencies
-        papers: [pmlr-v238-arya24a]
+        papers: [pmlr-v238-arya24a, "9207436"]
     figure:
       src: /assets/img/publication_preview/nn_pipeline.png
       width: 1429
@@ -101,7 +101,7 @@ directions:
       - name: Neural-augmented solvers
         papers: [malhotra2025learning, malhotra2026learningguidelocalsearch, vyas2026neural, vyas2026learning]
       - name: Optimization-based inference
-        papers: [pmlr-v238-arya24a]
+        papers: ["9207436", pmlr-v238-arya24a]
     current: >-
       [Learning to Sample from Power Distributions](#malhotra2027learning) has been accepted at ICLR 2027, and [L2B](#vyas2026learning) has been accepted at AAAI 2027. [BEACON](#malhotra2026learningguidelocalsearch), on learning to
       guide local search, is available as a preprint and is ongoing work.
@@ -280,6 +280,11 @@ papers:
     long: Deep Dependency Networks
     step: Integer programming and local search over deep dependency networks
     note: Couples deep dependency networks with inference schemes based on local search and integer linear programming, for multi-label classification of images and videos. The networks stay easy to train while inference accounts for dependencies between labels.
+  "9207436":
+    name: Kernel RVFL
+    long: Kernel Random Vector Functional Link Network
+    step: A multi-label classifier trained in one non-iterative step
+    note: Kernelizes the random vector functional link (RVFL) network and adds a threshold function for multi-label classification. The output weights come from a pseudo-inverse, so training is non-iterative and needs less fine-tuning, and the kernel removes the need to tune the number of neurons in the enhancement layer. On three benchmark multi-label datasets (bibtex, emotions, and scene), it outperforms several existing multi-label classifiers.
   arya2025relink:
     name: RELINK
     step: Edge-centric deep Q-learning (Double DQN), trained on exact marginal influence gains
