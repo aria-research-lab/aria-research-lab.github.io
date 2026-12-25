@@ -129,10 +129,15 @@ See [undergraduate and M.S. research opportunities]({{ '/hiring/undergraduate-ms
 
 ## Why NJIT
 
-- Ranked **#72** in the U.S. for AI & Machine Learning (CSRankings 2026).
-- Ranked **#80** Graduate School for Computer Science (U.S. News & World Report 2026).
-- Ranked **#84** among National Universities and **#42** among Top Public Universities (U.S. News & World Report 2026).
+<!-- prettier-ignore-start -->
+
+{% comment %}Rankings come from 10-profile/rankings in arya-academic-data (synced to _data/rankings.yml); never type one here.{% endcomment %}
+{% for ranking in site.data.rankings.items -%}
+- {{ ranking.line }}
+{% endfor -%}
 - Located in Newark, NJ—part of the NYC metropolitan area, ~30 minutes from Manhattan with strong industry connections.
+
+<!-- prettier-ignore-end -->
 
 ---
 
