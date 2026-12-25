@@ -4,9 +4,9 @@ items:
   source: csrankings
   source_label: CSRankings
   edition: '2026'
-  line: Ranked **#72** in the U.S. for AI & Machine Learning (CSRankings 2026).
+  line: Ranked **#62** in the U.S. for AI & Machine Learning (CSRankings 2026).
   url: https://csrankings.org/#/index?ai&mlmining&us
-  checked: ''
+  checked: '2026-12-25'
 - id: ranking-usnews-grad-cs
   source: usnews
   source_label: U.S. News & World Report
