@@ -52,6 +52,23 @@
     },
   ];
 
+  // Publication-type filter: data-pub-type on each entry is the venue category from _data/venues.yml,
+  // else the BibTeX type (_layouts/bib.liquid). Chips show only when the page has more than one type.
+  var TYPE_OPTIONS = [
+    { key: "conference", label: "Conference" },
+    { key: "journal", label: "Journal" },
+    { key: "workshop", label: "Workshop" },
+    { key: "preprint", label: "Preprint" },
+    { key: "thesis", label: "Dissertation" },
+  ];
+
+  function typeOption(key) {
+    for (var i = 0; i < TYPE_OPTIONS.length; i++) {
+      if (TYPE_OPTIONS[i].key === key) return TYPE_OPTIONS[i];
+    }
+    return null;
+  }
+
   function rankOption(key) {
     for (var i = 0; i < RANK_OPTIONS.length; i++) {
       if (RANK_OPTIONS[i].key === key) return RANK_OPTIONS[i];
@@ -100,7 +117,8 @@
       var tags = row ? parseTags(row.getAttribute("data-tags") || "") : [];
       var core = row ? (row.getAttribute("data-core-rank") || "").trim() : "";
       var csr = row ? row.getAttribute("data-csrankings") === "1" : false;
-      return { li: li, tags: tags, core: core, csr: csr };
+      var type = row ? (row.getAttribute("data-pub-type") || "").trim() : "";
+      return { li: li, tags: tags, core: core, csr: csr, type: type };
     });
 
     var tagCounts = new Map();
@@ -132,7 +150,19 @@
       pill.setAttribute("title", pill.getAttribute("title") + " (" + total + (total === 1 ? " paper)" : " papers)"));
     });
 
-    if (!tagCounts.size && !rankCounts.length) {
+    var typeCounts = TYPE_OPTIONS.map(function (opt) {
+      return {
+        opt: opt,
+        count: records.filter(function (r) {
+          return r.type === opt.key;
+        }).length,
+      };
+    }).filter(function (pair) {
+      return pair.count > 0;
+    });
+    if (typeCounts.length < 2) typeCounts = [];
+
+    if (!tagCounts.size && !rankCounts.length && !typeCounts.length) {
       if (wrapper) wrapper.hidden = true;
       return;
     }
@@ -143,6 +173,7 @@
 
     var activeTag = "";
     var activeRank = "";
+    var activeType = "";
 
     function matchParam(candidates, paramValue) {
       if (!paramValue) return "";
@@ -161,6 +192,8 @@
     activeTag = matchParam(sortedTags, params.get("tag"));
     var rankParam = rankOption(params.get("rank") || "");
     activeRank = rankParam ? rankParam.key : "";
+    var typeParam = typeCounts.length ? typeOption(params.get("type") || "") : null;
+    activeType = typeParam ? typeParam.key : "";
 
     function setMenuOpen(open) {
       filterBar.hidden = !open;
@@ -209,6 +242,18 @@
       chips.appendChild(
         makeChip(key, pair.opt.label, pair.count, "rank", function () {
           activeRank = activeRank === key ? "" : key;
+          applyFilters(true);
+          setMenuOpen(false);
+        })
+      );
+    });
+
+    if (typeCounts.length) chips.appendChild(groupLabel("Type"));
+    typeCounts.forEach(function (pair) {
+      var key = pair.opt.key;
+      chips.appendChild(
+        makeChip(key, pair.opt.label, pair.count, "type", function () {
+          activeType = activeType === key ? "" : key;
           applyFilters(true);
           setMenuOpen(false);
         })
@@ -318,12 +363,17 @@
       } else {
         url.searchParams.delete("rank");
       }
+      if (activeType) {
+        url.searchParams.set("type", activeType);
+      } else {
+        url.searchParams.delete("type");
+      }
       window.history.replaceState(null, "", url.pathname + url.search + url.hash);
     }
 
     function updateStatus(visibleCount) {
       if (!statusEl) return;
-      if (!activeTag && !activeRank) {
+      if (!activeTag && !activeRank && !activeType) {
         statusEl.hidden = true;
         statusEl.innerHTML = "";
         return;
@@ -335,6 +385,7 @@
       var parts = [];
       if (activeTag) parts.push(activeTag);
       if (activeRank) parts.push(rankOption(activeRank).label);
+      if (activeType) parts.push(typeOption(activeType).label);
       summary.textContent = parts.join(" · ") + " (" + visibleCount + " of " + records.length + ")";
 
       var clearBtn = document.createElement("button");
@@ -345,6 +396,7 @@
       clearBtn.addEventListener("click", function () {
         activeTag = "";
         activeRank = "";
+        activeType = "";
         applyFilters(true);
         setMenuOpen(false);
       });
@@ -357,7 +409,10 @@
       var visibleCount = 0;
       records.forEach(function (rec) {
         var rankOpt = activeRank ? rankOption(activeRank) : null;
-        var hidden = (Boolean(activeTag) && rec.tags.indexOf(activeTag) === -1) || Boolean(rankOpt && !rankOpt.test(rec));
+        var hidden =
+          (Boolean(activeTag) && rec.tags.indexOf(activeTag) === -1) ||
+          Boolean(rankOpt && !rankOpt.test(rec)) ||
+          Boolean(activeType && rec.type !== activeType);
         rec.li.classList.toggle("pub-filter-hidden", hidden);
         if (!hidden && !rec.li.classList.contains("unloaded")) {
           visibleCount += 1;
@@ -367,7 +422,7 @@
       filterBar.querySelectorAll(".pub-filter-chip").forEach(function (chip) {
         var val = chip.getAttribute("data-filter-value");
         var kind = chip.getAttribute("data-filter-kind");
-        var isActive = kind === "rank" ? activeRank === val : activeTag === val;
+        var isActive = kind === "rank" ? activeRank === val : kind === "type" ? activeType === val : activeTag === val;
         chip.classList.toggle("is-active", isActive);
         chip.setAttribute("aria-pressed", isActive ? "true" : "false");
       });

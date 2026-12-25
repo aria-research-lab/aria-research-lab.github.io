@@ -1,3 +1,8 @@
 plugins: ["@shopify/prettier-plugin-liquid"]
 printWidth: 150
 trailingComma: "es5"
+overrides:
+  # _layouts/publication.html is a Liquid layout that must end in .html (jekyll-scholar finds details layouts by that name).
+  - files: ["_layouts/*.html"]
+    options:
+      parser: liquid-html

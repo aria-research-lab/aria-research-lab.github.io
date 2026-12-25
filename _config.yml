@@ -372,8 +372,12 @@ scholar:
   replace_strings: true
   join_strings: true
 
-  details_dir: bibliography
-  details_link: Details
+  # One page per paper (R03, 2026-12-25): /publications/<bibkey>/ for every entry of papers.bib, drawn by
+  # _layouts/publication.html; each title on the publications list links there (the `details` URL in _layouts/bib.liquid).
+  details_dir: publications
+  details_layout: publication.html # must end in .html: jekyll-scholar looks the layout up by that name
+  details_permalink: /:details_dir/:key/
+  details_link: false
 
   query: "@*"
   group_by: year

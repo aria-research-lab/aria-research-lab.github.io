@@ -22,7 +22,7 @@ nav_order: 2
     </button>
     <div id="pub-filter-status" class="pub-filter-status" aria-live="polite" hidden></div>
   </div>
-  <div id="pub-filter-bar" class="pub-filter-bar" aria-label="Filter publications by topic or venue ranking" hidden></div>
+  <div id="pub-filter-bar" class="pub-filter-bar" aria-label="Filter publications by topic, venue ranking, or type" hidden></div>
   {% include publications/venue_rank_legend.liquid %}
 </div>
 

@@ -2,12 +2,29 @@
 ---
 {%- assign rank_venue = null -%}
 {%- if entry.abbr -%}{%- assign rank_venue = site.data.venues[entry.abbr] -%}{%- endif -%}
+{%- comment -%} Publication type for the type filter: the venue's category in venues.yml, else the BibTeX type. {%- endcomment -%}
+{%- assign pub_type = rank_venue.category -%}
+{%- unless pub_type -%}
+  {%- case entry.type -%}
+    {%- when 'article' -%}
+      {%- assign pub_type = 'journal' -%}
+    {%- when 'inproceedings', 'conference' -%}
+      {%- assign pub_type = 'conference' -%}
+    {%- when 'workshop' -%}
+      {%- assign pub_type = 'workshop' -%}
+    {%- when 'phdthesis', 'mastersthesis' -%}
+      {%- assign pub_type = 'thesis' -%}
+    {%- else -%}
+      {%- assign pub_type = 'preprint' -%}
+  {%- endcase -%}
+{%- endunless -%}
 <div
   class="row{% if entry.annotation or entry.award %} award-paper-highlight{% endif %}"
   data-venue="{{ entry.abbr | default: '' | escape }}"
   data-tags="{{ entry.tags | default: '' | escape }}"
   data-core-rank="{{ rank_venue.core_rank | default: '' }}"
   data-csrankings="{% if rank_venue.csrankings_area %}1{% endif %}"
+  data-pub-type="{{ pub_type }}"
 >
   {% if site.enable_publication_thumbnails %}
     <div class="col col-sm-2 abbr">
@@ -50,7 +67,14 @@
   <!-- Entry bib key -->
   <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-10{% endif %}">
     <!-- Title -->
-    <div class="title">{{ entry.title }}</div>
+    {%- comment -%} The title opens the paper's own page (R03); on that page (page.entry is set) it is plain text. {%- endcomment -%}
+    <div class="title">
+      {%- if page.entry or details == null or details == '' -%}
+        {{ entry.title }}
+      {%- else -%}
+        <a href="{{ details }}">{{ entry.title }}</a>
+      {%- endif -%}
+    </div>
     {% if entry.annotation or entry.award %}
       <div class="award-announcement">
         {% if entry.annotation %}

@@ -22,8 +22,13 @@
 
 {% capture site_name %}{{ site.title }}{% endcapture %}
 {% capture author_name %}ARIA Research Lab{% endcapture %}
-{% capture page_title %}{% if page.seo.title %}{{ page.seo.title }}{% elsif page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}{% endcapture %}
-{% capture page_description %}{% if page.description %}{{ page.description }}{% elsif page.seo.description %}{{ page.seo.description }}{% else %}{{ site.description }}{% endif %}{% endcapture %}
+{% if page.entry %}
+  {%- comment -%} One-paper page (R03): plain title, and the TL;DR (else venue and year) as the description. {%- endcomment -%}
+  {%- assign entry_plain_title = page.entry.title | remove: '{' | remove: '}' | strip -%}
+  {%- assign entry_venue = page.entry.journal | default: page.entry.booktitle | remove: '{' | remove: '}' | strip_html | strip -%}
+{% endif %}
+{% capture page_title %}{% if page.entry %}{{ entry_plain_title }}{% elsif page.seo.title %}{{ page.seo.title }}{% elsif page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}{% endcapture %}
+{% capture page_description %}{% if page.entry %}{% if page.entry.tldr and page.entry.tldr != '' %}{{ page.entry.tldr | strip_html }}{% else %}{{ entry_venue }}, {{ page.entry.year }}{% endif %}{% elsif page.description %}{{ page.description }}{% elsif page.seo.description %}{{ page.seo.description }}{% else %}{{ site.description }}{% endif %}{% endcapture %}
 {% capture canonical_url %}{{ page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' }}{% endcapture %}
 
 <!-- Standard metadata -->
@@ -45,6 +50,40 @@
 </title>
 <meta name="author" content="{{ author_name }}">
 <meta name="description" content="{{ page_description | strip | escape }}">
+{% if page.entry %}
+  {%- comment -%} Google Scholar tags for a one-paper page (_layouts/publication.html, R03). {%- endcomment -%}
+  {%- assign cite_e = page.entry -%}
+  <meta name="citation_title" content="{{ entry_plain_title | escape }}">
+  {%- for author in cite_e.author_array %}
+    <meta
+      name="citation_author"
+      content="{{ author.last | remove: '*' | remove: '∗' | strip | escape }}, {{ author.first | remove: '*' | remove: '∗' | strip | escape }}"
+    >
+  {%- endfor %}
+  <meta name="citation_publication_date" content="{{ cite_e.year }}">
+  {%- if cite_e.journal %}
+    <meta name="citation_journal_title" content="{{ entry_venue | escape }}">
+  {%- elsif cite_e.booktitle %}
+    <meta name="citation_conference_title" content="{{ entry_venue | escape }}">
+  {%- endif %}
+  {%- if cite_e.volume and cite_e.volume != '' %}
+    <meta name="citation_volume" content="{{ cite_e.volume | escape }}">
+  {%- endif %}
+  {%- if cite_e.publisher and cite_e.publisher != '' %}
+    <meta name="citation_publisher" content="{{ cite_e.publisher | escape }}">
+  {%- endif %}
+  {%- if cite_e.doi and cite_e.doi != '' %}
+    <meta name="citation_doi" content="{{ cite_e.doi | escape }}">
+  {%- endif %}
+  {%- if cite_e.pdf and cite_e.pdf != '' %}
+    {%- if cite_e.pdf contains '://' %}
+      <meta name="citation_pdf_url" content="{{ cite_e.pdf }}">
+    {%- else %}
+      <meta name="citation_pdf_url" content="{{ cite_e.pdf | prepend: '/assets/pdf/' | absolute_url }}">
+    {%- endif %}
+  {%- endif %}
+  <meta name="citation_abstract_html_url" content="{{ canonical_url }}">
+{% endif %}
 {% if page.keywords or site.keywords %}
   <meta name="keywords" content="{% if page.keywords %}{{ page.keywords }}{% else %}{{ site.keywords }}{% endif %}">
 {% endif %}
