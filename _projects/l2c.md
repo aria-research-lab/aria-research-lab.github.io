@@ -18,7 +18,7 @@ license: MIT
 requirements: Python 3.8, PyTorch 2.4, PySCIPOpt 5.2 (versions used by the authors)
 links:
   - { kind: code, url: "https://github.com/brijml/L2C" }
-  - { kind: demo, url: "/research/#l2c-details-wrapper", label: Conditioning walkthrough }
+  - { kind: demo, url: "/research/demos/l2c/", label: Conditioning walkthrough }
   - { kind: reproduce, url: "https://github.com/brijml/L2C#5-data-collection", label: "Data, training, and evaluation" }
 ---
 

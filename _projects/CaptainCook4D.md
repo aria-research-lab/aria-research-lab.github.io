@@ -36,7 +36,7 @@ links:
   - { kind: benchmark, url: "https://github.com/CaptainCook4D/error_recognition", label: Supervised error recognition code }
   - { kind: code, url: "https://github.com/CaptainCook4D", label: All repositories }
   - { kind: docs, url: "https://github.com/CaptainCook4D/annotations", label: Annotations and splits, detail_only: true }
-  - { kind: demo, url: "/research/#captaincook-details-wrapper", label: Error taxonomy explorer }
+  - { kind: demo, url: "/research/demos/captaincook4d/", label: Error taxonomy explorer }
   - { kind: benchmark, url: "https://github.com/CaptainCook4D/zero_shot_error_recognition", label: Zero-shot error recognition code }
   - { kind: code, url: "https://github.com/CaptainCook4D/feature_extractors", label: Feature extractors }
 ---

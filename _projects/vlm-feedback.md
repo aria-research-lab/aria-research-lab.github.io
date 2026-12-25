@@ -15,5 +15,5 @@ tasks: [vlm-feedback]
 publications: [TiiS_FACOLE_HITL]
 search_terms: [human-in-the-loop, HITL, vision-language models, user study, object detection, activity recognition]
 links:
-  - { kind: demo, url: "/research/#tiis-details-wrapper", label: Results explorer }
+  - { kind: demo, url: "/research/demos/vlm-feedback/", label: Results explorer }
 ---

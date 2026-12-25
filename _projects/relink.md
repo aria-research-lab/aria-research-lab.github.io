@@ -15,5 +15,5 @@ tasks: [influence-maximization]
 publications: [arya2025relink]
 search_terms: [Reinforcement Learning for Link Activation, deep reinforcement learning, Q-learning, closed social networks, message passing]
 links:
-  - { kind: demo, url: "/research/#relink-details-wrapper" }
+  - { kind: demo, url: "/research/demos/relink/" }
 ---

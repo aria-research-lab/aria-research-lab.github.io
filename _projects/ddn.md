@@ -34,7 +34,7 @@ search_terms:
 license: MIT
 links:
   - { kind: code, url: "https://github.com/Shivvrat/Advanced-Inference-Schemes-for-DDNs" }
-  - { kind: demo, url: "/research/#ddn-details-wrapper", label: ILP benchmark explorer }
+  - { kind: demo, url: "/research/demos/ddn/", label: ILP benchmark explorer }
   - {
       kind: reproduce,
       url: "https://github.com/Shivvrat/Advanced-Inference-Schemes-for-DDNs/blob/main/Methods/MLIC/GETTING_STARTED.md",
