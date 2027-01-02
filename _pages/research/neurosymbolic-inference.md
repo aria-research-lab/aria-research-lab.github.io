@@ -62,3 +62,7 @@ _How can optimization reason over dependencies that were learned from data?_
 {% include research/papers.liquid keys="pmlr-v238-arya24a, 9207436" %}
 
 {% include research/demo.liquid id="ddn" %}
+
+For [explainable activity recognition](/research/structured-multimodal-intelligence/#explainable-activity-recognition), we feed the output of a deep model into a tractable probabilistic model and perform joint inference over the combined model.
+
+{% include research/papers.liquid keys="Explainable_AI_TiiS" %}

@@ -433,6 +433,24 @@ html .publications ol.bibliography li .links a.btn:hover {
   text-decoration: none;
 }
 
+/* PDF is the paper itself: the one filled button among the outlined ones, so the eye finds it first (R02,
+   2027-01-01, as on the personal site). --global-hover-text-color is the contrast-checked text color on solid
+   theme surfaces in both themes (light 7.01:1 / 10.88:1, dark 7.63:1 / 11.01:1). */
+html .publications ol.bibliography li .links a.btn.btn-pdf,
+html .publications ol.bibliography li .links a.btn.btn-pdf:visited {
+  background-color: var(--global-theme-color);
+  border-color: var(--global-theme-color);
+  color: var(--global-hover-text-color);
+  font-weight: 600;
+}
+
+html .publications ol.bibliography li .links a.btn.btn-pdf:hover,
+html .publications ol.bibliography li .links a.btn.btn-pdf:focus-visible {
+  background-color: var(--global-hover-color);
+  border-color: var(--global-hover-color);
+  color: var(--global-hover-text-color);
+}
+
 /* Primary CTA buttons (used on /hiring/* subpages) */
 html a.btn.btn-primary,
 html button.btn.btn-primary {
@@ -3262,5 +3280,36 @@ html a.home-direction-card:focus-visible {
   }
   .eq-contrib-mark::before {
     content: "*";
+  }
+}
+
+/* Hiring page "Open research projects": on phones each project is a stacked block instead of a
+   three-column table whose Summary column is cut off at the screen edge. */
+@media (max-width: 575.98px) {
+  html .post table.hiring-projects-table thead {
+    display: none;
+  }
+
+  html .post table.hiring-projects-table,
+  html .post table.hiring-projects-table tbody,
+  html .post table.hiring-projects-table tr,
+  html .post table.hiring-projects-table td {
+    display: block;
+    width: 100%;
+  }
+
+  html .post table.hiring-projects-table tr {
+    border-top: 1px solid var(--global-divider-color);
+    padding: 0.6rem 0;
+  }
+
+  html .post table.hiring-projects-table td {
+    border: 0;
+    padding: 0.1rem 0;
+  }
+
+  html .post table.hiring-projects-table td:nth-child(2)::before {
+    content: "Levels: ";
+    font-weight: 600;
   }
 }

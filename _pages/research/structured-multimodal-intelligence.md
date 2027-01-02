@@ -41,7 +41,9 @@ Rather than treating videos as collections of isolated frames or short clips, we
 
 {% include research/papers.liquid keys="Explainable_AI_TiiS" %}
 
-[Deep dependency networks](/research/neurosymbolic-inference/#optimization-based-structured-inference) address a related task, multi-label activity classification, with the same two video datasets and others.
+[Deep dependency networks](/research/neurosymbolic-inference/#optimization-based-structured-inference) address a related task, multi-label activity classification, with the same two video datasets and others. The method is part of neuro-symbolic inference.
+
+{% include research/papers.liquid keys="pmlr-v238-arya24a" %}
 
 ### Predictive task guidance
 

@@ -222,6 +222,8 @@ kramdown:
 include: ["_pages"]
 exclude:
   - AGENTS.md
+  # Toolkit profile instructions (AGENTS.<profile>.md); untracked, but a local build would publish them
+  - AGENTS.*.md
   - al-folio-upgrade-report.md
   - bin/
   - CLAUDE.md

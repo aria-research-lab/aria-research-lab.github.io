@@ -109,3 +109,17 @@ nav_order: 6
 {% else %}
   <p><em>Talks will appear here soon.</em></p>
 {% endif %}
+
+{% comment %}
+R03 (2027-01-01): papers whose publications.bib entry has a `video` field (a recorded conference talk), drawn with the
+publications template (the bib layout) so the entry, venue, and links match /publications/. Hidden when none has one.
+{% endcomment %}
+{% capture paper_talks %}{% bibliography --query @*[video] --group_by none %}{% endcapture %}
+{% if paper_talks contains "<li" %}
+
+  <h2 class="paper-talks-heading">Recorded paper talks</h2>
+  <p>Conference talks recorded for our papers. The Video button opens the recording.</p>
+  <div class="publications paper-talks" markdown="0">
+    {{ paper_talks }}
+  </div>
+{% endif %}
