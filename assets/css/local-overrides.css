@@ -422,6 +422,24 @@ html .publications ol.bibliography li .links a.btn:hover {
   text-decoration: none;
 }
 
+/* PDF is the paper itself: the one filled button among the outlined ones, so the eye finds it first (R02,
+   2027-01-01, as on the personal site). --global-hover-text-color is the contrast-checked text color on solid
+   theme surfaces in both themes (light 7.01:1 / 10.88:1, dark 7.63:1 / 11.01:1). */
+html .publications ol.bibliography li .links a.btn.btn-pdf,
+html .publications ol.bibliography li .links a.btn.btn-pdf:visited {
+  background-color: var(--global-theme-color);
+  border-color: var(--global-theme-color);
+  color: var(--global-hover-text-color);
+  font-weight: 600;
+}
+
+html .publications ol.bibliography li .links a.btn.btn-pdf:hover,
+html .publications ol.bibliography li .links a.btn.btn-pdf:focus-visible {
+  background-color: var(--global-hover-color);
+  border-color: var(--global-hover-color);
+  color: var(--global-hover-text-color);
+}
+
 /* Primary CTA buttons (used on /hiring/* subpages) */
 html a.btn.btn-primary,
 html button.btn.btn-primary {
@@ -2843,4 +2861,130 @@ html a.home-direction-card:focus-visible {
   color: var(--global-theme-color);
   font-weight: 600;
   line-height: 1.3;
+}
+
+/* One page per paper (R03, 2026-12-25): /publications/<bibkey>/ from _layouts/publication.html.
+   The list's titles link there in the text color; the page heading already shows the title. */
+.publications .title a {
+  color: inherit;
+}
+.publications .title a:hover,
+.publications .title a:focus-visible {
+  color: var(--global-theme-color);
+  text-decoration: underline;
+}
+.pub-detail-back {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+.pub-detail .title,
+.pub-detail .links .abstract.btn {
+  display: none;
+}
+.pub-detail ol.bibliography {
+  padding-left: 0;
+  list-style: none;
+}
+.pub-detail-section h2 {
+  font-size: 1.35rem;
+  margin-top: 1.75rem;
+}
+
+/* Equal contribution: a small info button after each marked author on publication lists and paper pages
+   (_layouts/bib.liquid), with an "Equal contribution" tooltip on hover, keyboard focus, or tap
+   (2026-12-25 weekly review). The button keeps a 24px target; negative block margins keep the line height. */
+.publications .eq-contrib-mark,
+.eq-contrib-mark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  margin: -6px -4px -6px -2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--global-theme-color);
+  font-size: 0.78em;
+  line-height: 1;
+  vertical-align: middle;
+  cursor: help;
+}
+
+.eq-contrib-mark::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  z-index: 20;
+  padding: 0.3rem 0.55rem;
+  border-radius: 6px;
+  background: var(--global-text-color);
+  color: var(--global-bg-color);
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 0.15s ease;
+}
+
+.eq-contrib-mark:hover::after,
+.eq-contrib-mark:focus::after {
+  opacity: 1;
+}
+
+.eq-contrib-mark:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: -2px;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-contrib-mark::after {
+    transition: none;
+  }
+}
+
+@media print {
+  .eq-contrib-mark i {
+    display: none;
+  }
+  .eq-contrib-mark::before {
+    content: "*";
+  }
+}
+
+/* Hiring page "Open research projects": on phones each project is a stacked block instead of a
+   three-column table whose Summary column is cut off at the screen edge. */
+@media (max-width: 575.98px) {
+  html .post table.hiring-projects-table thead {
+    display: none;
+  }
+
+  html .post table.hiring-projects-table,
+  html .post table.hiring-projects-table tbody,
+  html .post table.hiring-projects-table tr,
+  html .post table.hiring-projects-table td {
+    display: block;
+    width: 100%;
+  }
+
+  html .post table.hiring-projects-table tr {
+    border-top: 1px solid var(--global-divider-color);
+    padding: 0.6rem 0;
+  }
+
+  html .post table.hiring-projects-table td {
+    border: 0;
+    padding: 0.1rem 0;
+  }
+
+  html .post table.hiring-projects-table td:nth-child(2)::before {
+    content: "Levels: ";
+    font-weight: 600;
+  }
 }

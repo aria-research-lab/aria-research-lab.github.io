@@ -1,0 +1,323 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <link rel="stylesheet" href="/assets/css/local-overrides.css?v=eed914f033d44bc54ebc6e029abac507"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Learning to Sample from Power Distributions for Amortized MPE Inference (ICLR 2027) | ARIA Research Lab at NJIT </title> <meta name="author" content="ARIA Research Lab"> <meta name="description" content="Neural sampler, trained once per graphical model without labeled solutions, that draws high-probability assignments for new evidence by learning the power distributions of the model's posterior."> <meta name="keywords" content="ARIA Research Lab, ARIA Lab, Dr. Shivvrat Arya, Shivvrat Arya, NJIT, New Jersey Institute of Technology, Ying Wu College of Computing, NJIT Computer Science, artificial intelligence research lab, machine learning research lab, neurosymbolic AI, probabilistic reasoning, neural combinatorial optimization, graph optimization, trustworthy AI, explainable AI, human-AI interaction, PhD positions AI, AI research opportunities NJIT "> <meta property="og:site_name" content="ARIA Research Lab at NJIT"> <meta property="og:type" content="website"> <meta property="og:title" content="Learning to Sample from Power Distributions for Amortized MPE Inference (ICLR 2027) | ARIA Research Lab at NJIT"> <meta property="og:url" content="https://aria-research-lab.github.io/projects/power-sampling/"> <meta property="og:description" content="Neural sampler, trained once per graphical model without labeled solutions, that draws high-probability assignments for new evidence by learning the power distributions of the model's posterior."> <meta property="og:image" content="https://aria-research-lab.github.io/assets/img/publication_preview/PowerSampling.png"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Learning to Sample from Power Distributions for Amortized MPE Inference (ICLR 2027)"> <meta name="twitter:description" content="Neural sampler, trained once per graphical model without labeled solutions, that draws high-probability assignments for new evidence by learning the power distributions of the model's posterior."> <meta name="twitter:image" content="https://aria-research-lab.github.io/assets/img/publication_preview/PowerSampling.png"> <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollegeOrUniversity",
+          "@id": "https://www.njit.edu/#organization",
+          "name": "New Jersey Institute of Technology",
+          "alternateName": "NJIT",
+          "url": "https://www.njit.edu/"
+        },
+        {
+          "@type": "ResearchOrganization",
+          "@id": "https://aria-research-lab.github.io/#organization",
+          "name": "ARIA Research Lab",
+          "alternateName": "Algorithms and Architectures for Reasoning and Intelligent Automation Lab",
+          "url": "https://aria-research-lab.github.io/",
+          "description": "ARIA Research Lab at the New Jersey Institute of Technology (NJIT), directed by Dr. Shivvrat Arya, studies trustworthy, structured, and efficient artificial intelligence, including neurosymbolic AI, probabilistic reasoning, neural combinatorial optimization, computer vision, video understanding, and human-AI interaction.",
+          
+            "sameAs": ["https://github.com/aria-research-lab"],
+          
+          "parentOrganization": {
+            "@id": "https://www.njit.edu/#organization"
+          },
+          "department": "Department of Computer Science, Ying Wu College of Computing",
+          "founder": {
+            "@type": "Person",
+            "name": "Dr. Shivvrat Arya"
+          },
+          "keywords": "ARIA Research Lab, ARIA Lab, Dr. Shivvrat Arya, Shivvrat Arya, NJIT, New Jersey Institute of Technology, Ying Wu College of Computing, NJIT Computer Science, artificial intelligence research lab, machine learning research lab, neurosymbolic AI, probabilistic reasoning, neural combinatorial optimization, graph optimization, trustworthy AI, explainable AI, human-AI interaction, PhD positions AI, AI research opportunities NJIT"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://aria-research-lab.github.io/projects/power-sampling/#webpage",
+          "url": "https://aria-research-lab.github.io/projects/power-sampling/",
+          "name": "Learning to Sample from Power Distributions for Amortized MPE Inference (ICLR 2027)",
+          "headline": "Learning to Sample from Power Distributions for Amortized MPE Inference (ICLR 2027)",
+          "description": "Neural sampler, trained once per graphical model without labeled solutions, that draws high-probability assignments for new evidence by learning the power distributions of the model's posterior.",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://aria-research-lab.github.io/#website",
+            "name": "ARIA Research Lab at NJIT",
+            "url": "https://aria-research-lab.github.io/",
+            "publisher": {
+              "@id": "https://aria-research-lab.github.io/#organization"
+            }
+          },
+          "author": {
+            "@id": "https://aria-research-lab.github.io/#organization"
+          }
+        }
+      ]
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link rel="stylesheet" href="/assets/css/bootstrap-compat.css?v=aa8aa1241f76708eaa8c8fad88fe7955"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/favicon.ico?v=5015ac1a61abb74011ef48dc05f74682"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://aria-research-lab.github.io/projects/power-sampling/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> <link rel="stylesheet" href="/assets/al_email_protect/css/email-protect.css"> </head> <body class="fixed-top-nav "> <header> <a class="skip-link" href="#main-content">Skip to main content</a> <script>
+    // Move focus without changing the URL hash, which the publications search reads as its query.
+    document.currentScript.previousElementSibling.addEventListener('click', function (event) {
+      var target = document.getElementById('main-content');
+      if (!target) return;
+      event.preventDefault();
+      target.focus();
+    });
+  </script> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <img src="/assets/img/aria-symbol.svg" alt="ARIA Research Lab" style="height: 1.6rem; width: auto; margin-right: 0.5rem; vertical-align: text-bottom;"> ARIA Research Lab at NJIT </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item nav-item-home "> <a class="nav-link" href="/" style="white-space: nowrap; min-width: max-content;">ARIA Lab </a> </li> <li class="nav-item "> <a class="nav-link" href="/research/">research </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">research opportunities </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/hiring/">Research Opportunities</a> <a class="dropdown-item " href="/hiring/undergraduate-ms-research">Undergraduate and M.S. Research</a> <a class="dropdown-item " href="/hiring/neurosymbolic-ai">Project: Neurosymbolic AI</a> <a class="dropdown-item " href="/hiring/neural-optimization">Project: Neural Combinatorial and Constrained Optimization</a> <a class="dropdown-item " href="/hiring/drl-graph-optimization">Project: Deep Reinforcement Learning for Combinatorial Optimization on Graphs</a> <a class="dropdown-item " href="/hiring/applications">Project: Research Applications of Neurosymbolic Methods</a> </div> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/">projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/talks/">talks </a> </li> <li class="nav-item "> <a class="nav-link" href="/people/">people </a> </li> <li class="nav-item "> <a class="nav-link" href="/news/">news </a> </li> <li class="nav-item"> <a class="nav-link" href="https://shivvrat.github.io/" target="_blank" rel="noopener noreferrer" style="white-space: nowrap;"> PI <i class="fa-solid fa-arrow-up-right-from-square fa-xs" aria-hidden="true"></i> </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> <div id="main-content" class="skip-link-target" tabindex="-1"></div> </header> <div class="container mt-5" role="main"> <link rel="stylesheet" href="/assets/css/project-catalog.css?v=11f2894928119d954c407f7e2c722991"> <div class="post pd-page"> <nav class="pd-breadcrumb" aria-label="Breadcrumb"> <a href="/projects/">Software &amp; Research Artifacts</a> <span aria-hidden="true">/</span> <span aria-current="page">Learning to Sample from Power Distributions</span> </nav> <header class="post-header pd-header"> <div class="pd-intro"> <p class="pc-type"><a href="/projects/?type=algorithm">Research algorithm</a></p> <h1 class="post-title">Learning to Sample from Power Distributions</h1> <p class="pd-subtitle">Learning to Sample from Power Distributions for Amortized MPE Inference in Probabilistic Graphical Models</p> <p class="pd-description">Neural sampler, trained once per graphical model without labeled solutions, that draws high-probability assignments for new evidence by learning the power distributions of the model's posterior.</p> </div> <div class="pc-figure pd-figure"><picture><source type="image/webp" srcset="/assets/img/publication_preview/PowerSampling-480.webp 480w, /assets/img/publication_preview/PowerSampling-800.webp 800w" sizes="(max-width: 600px) 90vw, 420px"><img src="/assets/img/publication_preview/PowerSampling.png" alt="Completions of partially observed Fashion-MNIST images of a trouser and an ankle boot at powers 0.5, 1, 4, and 8, next to the ground truth and the incomplete image; higher powers give cleaner completions" width="480" height="270" decoding="async"> </source></picture></div> </header> <section class="pd-resources" aria-label="Resources"> <ul class="pc-links" aria-label="Resources for Learning to Sample from Power Distributions"> <li> <a class="pc-link pc-link-primary" href="https://openreview.net/forum?id=atUcqgANfG" rel="external nofollow noopener" target="_blank"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>Paper<span class="sr-only"> for Learning to Sample from Power Distributions</span></a> </li> <li> <a class="pc-link" href="/publications/#malhotra2027learning" data-pc-copy="@inproceedings{malhotra2027learning, author={Malhotra, Brij and Arya, Shivvrat and Rahman, Tahrima and Gogate, Vibhav Giridhar}, title={Learning to Sample from Power Distributions for Amortized {MPE} Inference in Probabilistic Graphical Models}, booktitle={The Fifteenth International Conference on Learning Representations}, year={2027}, month=apr, url={https://openreview.net/forum?id=atUcqgANfG}, }" data-pc-done="BibTeX copied"><i class="fa-solid fa-quote-right" aria-hidden="true"></i><span data-pc-label>Cite</span> <span class="sr-only"> Learning to Sample from Power Distributions (copies BibTeX)</span></a> </li> <li class="pc-no-code">No public code</li> </ul> </section> <dl class="pd-facts"> <div> <dt>Research area</dt> <dd><a href="/research/#neuro-symbolic-reasoning-and-probabilistic-inference">Neuro-Symbolic Reasoning and Probabilistic Inference</a></dd> </div> <div> <dt>Tasks</dt> <dd><a href="/projects/?task=mpe">MPE / MAP inference</a></dd> </div> </dl> <article> <p>This method trains a neural sampler for <strong>repeated most probable explanation (MPE) queries on a fixed probabilistic graphical model (PGM)</strong>. For each new evidence configuration, the sampler draws assignments to the remaining variables, and the highest-scoring draw is the answer. It learns to sample from the <strong>power family</strong> P<sub>β</sub>(<strong>q</strong> | <strong>e</strong>) ∝ P(<strong>q</strong> | <strong>e</strong>)<sup>β</sup>: at β = 1 this is the posterior, and larger β keeps the order of assignments but concentrates probability on the high-probability ones, reaching the MPE assignments as β → ∞.</p> <h2 id="why-sample-for-mpe">Why sample for MPE</h2> <p>Finding the MPE assignment is NP-hard in general, and in many applications the same PGM is queried again and again under changing evidence. Classical algorithms such as branch-and-bound solve these queries independently, repeating substantial computation as the evidence changes; an amortized method learns computation that it reuses across queries.</p> <p>A general-purpose sampler has to represent the whole conditional distribution, which MPE does not need. Raising β lets a sampler put more weight on the configurations that matter for MPE, at a cost: larger β increases concentration around high-probability modes but can reduce coverage of distinct modes in multimodal PGMs. High powers are also hard for classical samplers: as probability mass concentrates, moves between modes become unlikely, which slows the mixing of MCMC and degenerates the importance weights of annealing and sequential Monte Carlo (SMC). The target is available only through its unnormalized score, and exact MPE labels would require solving the NP-hard problem itself.</p> <p>The figure above is the paper’s illustration on a PGM fitted to Fashion-MNIST: one amortized sampler completes partially observed images, and increasing β concentrates the completions from broad, noisy samples toward a clean, high-probability completion.</p> <h2 id="method">Method</h2> <ul> <li> <strong>Objective.</strong> The sampler q<sub>θ</sub> minimizes the reverse Kullback-Leibler divergence KL(q<sub>θ</sub> ‖ P<sub>β</sub>). Reverse KL is mode-seeking, which suits MPE, and the normalizing constant drops out: training needs only samples from the sampler and the PGM’s unnormalized score, with no labeled MPE solutions and no samples from the target.</li> <li> <strong>Masked-reveal sampler.</strong> With the evidence fixed and the query variables masked, the sampler reveals the variables over a fixed number of steps in an order drawn at random, predicting a distribution for the newly revealed variables at each step from the current partial assignment and the evidence.</li> <li> <strong>Factor-reading network.</strong> The sampler is a message-passing network on the PGM’s factor graph that reads the numerical factor potentials, so it sees the soft costs and hard constraints of assignments and not only the graph’s connectivity. It follows SINE’s factor encoding, with iterated message passing and a per-variable reveal head.</li> <li> <strong>Training.</strong> The objective is optimized on-policy with the REINFORCE estimator and a batch-mean baseline. Training evidence comes from complete assignments drawn by Gibbs sampling, with a random subset of variables kept as evidence.</li> <li> <strong>Power curriculum.</strong> Instead of conditioning one network on β, training ramps β to each target power, holds it there to convergence, and saves a checkpoint before moving on. One training run therefore produces one sampler per target power.</li> <li> <strong>Inference.</strong> Once trained on a PGM, the sampler is reused for unseen evidence: it draws samples and returns the highest-scoring assignment. Optional test-time refinement continues to optimize the same objective on the individual query.</li> </ul> <h2 id="results">Results</h2> <p>The main evaluation uses nine fixed PGMs from three families: grids (Grid-20, Grid-40, Grid-80) and graph-coloring weighted constraint satisfaction problems (Le450-2, Le450-3, Le450-4) from UAI inference competition benchmarks, and synthetic spin glasses on 6-regular graphs (Glass-400, Glass-800, Glass-1200). One sampler is trained per PGM (a six-layer message-passing network of width 64, on one NVIDIA A40 GPU), and every result is on 100 test queries whose evidence was not seen in training. Each table gives the mean over those queries of the best log P(<strong>q</strong>, <strong>e</strong>) a method finds; higher is better.</p> <h3 id="one-sample-beats-the-neural-baselines">One sample beats the neural baselines</h3> <p>The paper’s Table 2 compares the sampler’s best of K samples with three neural MPE solvers, SSMP, SINE, and GUIDE. A single sample (K = 1) already exceeds every baseline on all nine instances, and more samples improve it further.</p> <table> <thead> <tr> <th>Family</th> <th>Instance</th> <th style="text-align: right">SSMP</th> <th style="text-align: right">SINE</th> <th style="text-align: right">GUIDE</th> <th style="text-align: right">Ours, K = 1</th> <th style="text-align: right">Ours, K = 32</th> </tr> </thead> <tbody> <tr> <td>Grids</td> <td>Grid-20</td> <td style="text-align: right">536.1</td> <td style="text-align: right">522.5</td> <td style="text-align: right">546.3</td> <td style="text-align: right">620.5</td> <td style="text-align: right">621.9</td> </tr> <tr> <td>Grids</td> <td>Grid-40</td> <td style="text-align: right">2406</td> <td style="text-align: right">2210</td> <td style="text-align: right">2339</td> <td style="text-align: right">2661.8</td> <td style="text-align: right">2664.6</td> </tr> <tr> <td>Grids</td> <td>Grid-80</td> <td style="text-align: right">9790</td> <td style="text-align: right">8600</td> <td style="text-align: right">9371</td> <td style="text-align: right">10722.7</td> <td style="text-align: right">10727.9</td> </tr> <tr> <td>Spin glass</td> <td>Glass-400</td> <td style="text-align: right">535.1</td> <td style="text-align: right">549.4</td> <td style="text-align: right">588.7</td> <td style="text-align: right">733.6</td> <td style="text-align: right">742.9</td> </tr> <tr> <td>Spin glass</td> <td>Glass-800</td> <td style="text-align: right">1164</td> <td style="text-align: right">1102</td> <td style="text-align: right">1208</td> <td style="text-align: right">1471.3</td> <td style="text-align: right">1486.1</td> </tr> <tr> <td>Spin glass</td> <td>Glass-1200</td> <td style="text-align: right">1783</td> <td style="text-align: right">1653</td> <td style="text-align: right">1821</td> <td style="text-align: right">2221.1</td> <td style="text-align: right">2237.2</td> </tr> <tr> <td>Coloring</td> <td>Le450-2</td> <td style="text-align: right">−20636</td> <td style="text-align: right">−21305</td> <td style="text-align: right">−20808</td> <td style="text-align: right">−18267</td> <td style="text-align: right">−18251</td> </tr> <tr> <td>Coloring</td> <td>Le450-3</td> <td style="text-align: right">−11458</td> <td style="text-align: right">−11484</td> <td style="text-align: right">−11490</td> <td style="text-align: right">−8617</td> <td style="text-align: right">−8597</td> </tr> <tr> <td>Coloring</td> <td>Le450-4</td> <td style="text-align: right">−6804</td> <td style="text-align: right">−6925</td> <td style="text-align: right">−5886</td> <td style="text-align: right">−4319</td> <td style="text-align: right">−4225</td> </tr> </tbody> </table> <p>The baselines answer a query in 2-4 ms; one sample from the sampler takes 41-82 ms, and 32 samples take 156-1117 ms (same table).</p> <h3 id="refinement-against-branch-and-bound">Refinement against branch-and-bound</h3> <p>Test-time training fine-tunes the sampler on each query with the same objective, drawing 64 fresh samples per step and keeping the best assignment found. The paper’s Table 3 compares it with two branch-and-bound solvers, toulbar2 and daoopt, and with the neural baselines refined by ITSELF, under matched 20- and 60-second budgets; the 60-second results are below.</p> <table> <thead> <tr> <th>Instance</th> <th style="text-align: right">Ours + TTT</th> <th style="text-align: right">toulbar2</th> <th style="text-align: right">daoopt</th> <th style="text-align: right">SSMP + ITSELF</th> <th style="text-align: right">SINE + ITSELF</th> <th style="text-align: right">GUIDE + ITSELF</th> </tr> </thead> <tbody> <tr> <td>Grid-20</td> <td style="text-align: right">625.4</td> <td style="text-align: right">625.1</td> <td style="text-align: right">627.4*</td> <td style="text-align: right">559.7</td> <td style="text-align: right">522.5</td> <td style="text-align: right">564.8</td> </tr> <tr> <td>Grid-40</td> <td style="text-align: right">2673.1</td> <td style="text-align: right">2637</td> <td style="text-align: right">2679†</td> <td style="text-align: right">2428.8</td> <td style="text-align: right">2209.5</td> <td style="text-align: right">2411.4</td> </tr> <tr> <td>Grid-80</td> <td style="text-align: right">10731.6</td> <td style="text-align: right">—</td> <td style="text-align: right">—</td> <td style="text-align: right">9869.9</td> <td style="text-align: right">8600.3</td> <td style="text-align: right">9715.5</td> </tr> <tr> <td>Glass-400</td> <td style="text-align: right">755.8</td> <td style="text-align: right">741.3</td> <td style="text-align: right">700.4</td> <td style="text-align: right">669.0</td> <td style="text-align: right">550.1</td> <td style="text-align: right">630.5</td> </tr> <tr> <td>Glass-800</td> <td style="text-align: right">1506.7</td> <td style="text-align: right">1470.3</td> <td style="text-align: right">—</td> <td style="text-align: right">1223.4</td> <td style="text-align: right">1101.5</td> <td style="text-align: right">1287.3</td> </tr> <tr> <td>Glass-1200</td> <td style="text-align: right">2268.1</td> <td style="text-align: right">2208.6</td> <td style="text-align: right">—</td> <td style="text-align: right">1867.5</td> <td style="text-align: right">1653.1</td> <td style="text-align: right">1947.7</td> </tr> <tr> <td>Le450-2</td> <td style="text-align: right">−18214</td> <td style="text-align: right">−20422</td> <td style="text-align: right">—</td> <td style="text-align: right">−20331</td> <td style="text-align: right">−21263</td> <td style="text-align: right">−20419</td> </tr> <tr> <td>Le450-3</td> <td style="text-align: right">−8469</td> <td style="text-align: right">−10041</td> <td style="text-align: right">—</td> <td style="text-align: right">−11143</td> <td style="text-align: right">−11481</td> <td style="text-align: right">−11009</td> </tr> <tr> <td>Le450-4</td> <td style="text-align: right">−3967</td> <td style="text-align: right">−5145</td> <td style="text-align: right">—</td> <td style="text-align: right">−6484</td> <td style="text-align: right">−6924</td> <td style="text-align: right">−5523</td> </tr> </tbody> </table> <p>— no feasible solution within the budget; * a proven optimum; † a mean over only the 72 of 100 Grid-40 queries that daoopt solved within 60 seconds, so it is not directly comparable.</p> <p>Refinement gives the best mean over all test queries on all three spin-glass and all three coloring instances. On Grid-20, daoopt reaches the optimum and the refined sampler stays close; on Grid-80, neither branch-and-bound solver returns a feasible solution within the budget.</p> <h3 id="helping-existing-solvers">Helping existing solvers</h3> <ul> <li> <strong>Warm-starting annealed SMC.</strong> The curriculum’s checkpoints at β = 1, 2, or 4 let annealed SMC start partway along its schedule instead of at β = 0. On the three spin-glass instances, warm starts are substantially better than cold SMC at 5 seconds; at 60 seconds cold SMC slightly exceeds them on Glass-400, while they remain substantially better on Glass-800 and Glass-1200 (Table 4).</li> <li> <strong>Guiding branch-and-bound.</strong> Per-variable marginals estimated from the sampler’s draws serve as a variable-value ordering heuristic for branch-and-bound MPE in the SCIP solver. On three further instances, this gives the best mean anytime result at 10, 30, and 60 seconds, against SCIP’s default ordering and the L2C neural branching heuristic (Table 5).</li> </ul> <h2 id="limitations">Limitations</h2> <ul> <li> <strong>Not a faithful posterior sampler.</strong> The reverse-KL objective is mode-seeking, so the sampler does not faithfully cover the full posterior or power distribution.</li> <li> <strong>One sampler per model.</strong> It amortizes across evidence for a single fixed PGM, not across different PGM structures.</li> <li> <strong>No guarantee of the global optimum.</strong> Concentrating at a finite power does not guarantee that the sampler recovers the MPE assignment; in multimodal landscapes it may concentrate around a suboptimal basin, which motivates test-time refinement.</li> </ul> </article> <section class="pd-section" aria-labelledby="pd-publications"> <h2 id="pd-publications">Publications</h2> <ul class="pd-publications"> <li> <a href="/publications/#malhotra2027learning">Learning to Sample from Power Distributions for Amortized MPE Inference in Probabilistic Graphical Models</a>. <span class="pd-authors">Brij Malhotra, Shivvrat Arya, Tahrima Rahman, Vibhav Giridhar Gogate.</span> <span class="pub-venue-badge venue-cat-conference">ICLR 2027</span> </li> </ul> </section> <section class="pd-section" aria-labelledby="cite"> <h2 id="cite">Cite</h2> <div class="language-bibtex highlighter-rouge"> <div class="highlight"> <pre class="highlight"><code>@inproceedings{malhotra2027learning,
+  author = {Malhotra, Brij and Arya, Shivvrat and Rahman, Tahrima and Gogate, Vibhav Giridhar},
+  title = {Learning to Sample from Power Distributions for Amortized {MPE} Inference in Probabilistic Graphical Models},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year = {2027},
+  month = apr,
+  url = {https://openreview.net/forum?id=atUcqgANfG},
+}</code></pre> </div> </div> </section> <section class="pd-section" aria-labelledby="pd-related"> <h2 id="pd-related">Related projects</h2> <ul class="pd-related"> <li> Related: <a href="/projects/sine/">SINE</a> (its factor encoding is the basis of the sampler's architecture) </li> </ul> </section> </div> <script src="/assets/js/project-catalog.js?v=b09bf602c7faa99ba5da42aa5f443956" defer></script> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2027 The Algorithms and Architectures for Reasoning and Intelligent Automation Lab (ARIA). Last updated: January 02, 2027. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: true
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script src="/assets/js/bootstrap-compat.js?v=b5579a3408e7c44d505c6a9755578409"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-2PF9JGR2XE"></script> <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-2PF9JGR2XE");
+</script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-aria-lab",
+    title: "ARIA Lab",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-research",
+          title: "Research",
+          description: "Core research directions of the ARIA Research Lab at NJIT, including neuro-symbolic AI, probabilistic reasoning, neural combinatorial optimization, graph optimization, human-AI interaction, vision-language AI, and AI applications.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/research/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "Research publications from the ARIA Research Lab at NJIT spanning artificial intelligence, machine learning, probabilistic reasoning, combinatorial optimization, and computer vision. For a complete and up-to-date list of publications and preprints, visit Dr. Arya&#39;s Google Scholar profile. For Dr. Arya&#39;s prior publications, including work from his doctoral research, visit Dr. Arya&#39;s publications page.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "dropdown-research-opportunities",
+              title: "Research Opportunities",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/";
+              },
+            },{id: "dropdown-undergraduate-and-m-s-research",
+              title: "Undergraduate and M.S. Research",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/undergraduate-ms-research";
+              },
+            },{id: "dropdown-project-neurosymbolic-ai",
+              title: "Project: Neurosymbolic AI",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/neurosymbolic-ai";
+              },
+            },{id: "dropdown-project-neural-combinatorial-and-constrained-optimization",
+              title: "Project: Neural Combinatorial and Constrained Optimization",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/neural-optimization";
+              },
+            },{id: "dropdown-project-deep-reinforcement-learning-for-combinatorial-optimization-on-graphs",
+              title: "Project: Deep Reinforcement Learning for Combinatorial Optimization on Graphs",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/drl-graph-optimization";
+              },
+            },{id: "dropdown-project-research-applications-of-neurosymbolic-methods",
+              title: "Project: Research Applications of Neurosymbolic Methods",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/hiring/applications";
+              },
+            },{id: "nav-software-amp-research-artifacts",
+          title: "Software &amp; Research Artifacts",
+          description: "Software, datasets, benchmarks, and reusable research artifacts from the ARIA Research Lab at NJIT, including Neural Dual Bounds, NeuPI, CaptainCook4D, Learning to Condition, CoLa-VAE, and neural optimization.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-talks",
+          title: "talks",
+          description: "Invited talks, tutorials, and conference presentations from the ARIA Research Lab at NJIT.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/talks/";
+          },
+        },{id: "nav-people",
+          title: "people",
+          description: "Members of the ARIA Research Lab at NJIT, directed by Dr. Shivvrat Arya.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/people/";
+          },
+        },{id: "nav-news",
+          title: "news",
+          description: "News and announcements from the ARIA Research Lab at NJIT, directed by Dr. Shivvrat Arya.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/news/";
+          },
+        },{id: "news-milestone-dr-arya-has-joined-njit-as-an-assistant-professor-in-the-department-of-computer-science-at-the-ying-wu-college-of-computing",
+          title: 'Milestone Dr. Arya has joined NJIT as an Assistant Professor in the Department...',
+          description: "",
+          section: "News",},{id: "news-oral-spotlight-our-paper-relink-edge-activation-for-closed-network-influence-maximization-via-deep-reinforcement-learning-has-been-accepted-for-publication-in-the-proceedings-of-the-34th-acm-international-conference-on-information-and-knowledge-management-cikm-2025-as-an-oral-presentation-cikm-2025-oral-presentation",
+          title: 'Oral/Spotlight Our paper, “RELINK: Edge Activation for Closed Network Influence Maximization via Deep...',
+          description: "",
+          section: "News",},{id: "news-paper-our-paper-learning-to-condition-a-neural-heuristic-for-scalable-mpe-inference-has-been-accepted-for-publication-in-the-thirty-ninth-annual-conference-on-neural-information-processing-systems-neurips-2025-as-a-poster-presentation-code",
+          title: 'Paper Our paper, “Learning to Condition: A Neural Heuristic for Scalable MPE Inference...',
+          description: "",
+          section: "News",},{id: "news-paper-our-paper-comparison-of-text-based-inputs-for-human-in-the-loop-feedback-in-vision-language-models-has-been-published-in-acm-transactions-on-interactive-intelligent-systems-tiis-volume-16-issue-3",
+          title: 'Paper Our paper, “Comparison of Text-Based Inputs for Human-in-the-Loop Feedback in Vision-Language Models...',
+          description: "",
+          section: "News",},{id: "news-oral-spotlight-our-paper-neural-dual-bounds-valid-by-construction-jglp-warm-starts-for-map-and-constrained-map-has-been-accepted-for-publication-in-advances-in-neural-information-processing-systems-neurips-2026-as-a-spotlight-presentation-top-1-of-papers-neurips-2026-spotlight-top-1",
+          title: 'Oral/Spotlight Our paper, “Neural Dual Bounds: Valid-by-Construction JGLP Warm-Starts for MAP and Constrained...',
+          description: "",
+          section: "News",},{id: "news-paper-our-paper-leap-learning-evolutionary-advantage-policies-for-fixation-maximization-via-deep-reinforcement-learning-has-been-published-in-the-proceedings-of-the-35th-acm-international-conference-on-information-and-knowledge-management-cikm-2026",
+          title: 'Paper Our paper, “LEAP: Learning Evolutionary Advantage Policies for Fixation Maximization via Deep...',
+          description: "",
+          section: "News",},{id: "news-paper-our-paper-learning-to-bound-monotonic-calibrated-neural-upper-bounds-for-mpe-inference-has-been-accepted-for-publication-in-the-41st-annual-aaai-conference-on-artificial-intelligence-aaai-2027-main-technical-track-13-2-acceptance-rate",
+          title: 'Paper Our paper, “Learning to Bound: Monotonic, Calibrated Neural Upper Bounds for MPE...',
+          description: "",
+          section: "News",},{id: "news-paper-our-paper-learning-to-sample-from-power-distributions-for-amortized-mpe-inference-in-probabilistic-graphical-models-has-been-accepted-for-publication-in-the-fifteenth-international-conference-on-learning-representations-iclr-2027-24-acceptance-rate",
+          title: 'Paper Our paper, “Learning to Sample from Power Distributions for Amortized MPE Inference...',
+          description: "",
+          section: "News",},{id: "projects-captaincook4d",
+          title: 'CaptainCook4D',
+          description: "Egocentric 4D dataset of people following recipes correctly and with errors. 384 recordings (94.5 hours) with step annotations, fine-grained action annotations for 20% of the data, and baseline code.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/CaptainCook4D/";
+            },},{id: "projects-beacon",
+          title: 'BEACON',
+          description: "Attention-based network that scores local search moves by predicted reduction in Hamming distance to a near-optimal solution, for repeated MPE queries on one model.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/beacon/";
+            },},{id: "projects-cola-vae",
+          title: 'CoLa-VAE',
+          description: "Variational autoencoder that uses ligand-receptor communication structure to learn latent representations and denoise single-cell and spatial transcriptomic data.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/cola-vae/";
+            },},{id: "projects-ddn",
+          title: 'DDN',
+          description: "Deep dependency networks for multi-label image and video classification, with local search and integer linear programming inference.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ddn/";
+            },},{id: "projects-itself-and-guide",
+          title: 'ITSELF and GUIDE',
+          description: "Neural solvers for arbitrary MPE queries, trained without precomputed solutions. ITSELF refines answers at test time; GUIDE adds teacher-student training.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/itself/";
+            },},{id: "projects-l2b",
+          title: 'L2B',
+          description: "Neural network that predicts upper bounds for branch-and-bound MPE search in milliseconds. Bounds are monotone in the evidence by construction, and calibration makes them valid with high probability.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/l2b/";
+            },},{id: "projects-l2c",
+          title: 'L2C',
+          description: "Neural heuristic that scores variable-value assignments by their utility for conditioning, before exact MPE inference or within branch-and-bound search.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/l2c/";
+            },},{id: "projects-leap",
+          title: 'LEAP',
+          description: "Deep reinforcement learning for selecting the network nodes where mutants get a fitness advantage, to maximize their fixation probability under the positional Moran process.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/leap/";
+            },},{id: "projects-neupi",
+          title: 'NeuPI',
+          description: "PyTorch library for training neural solvers for MPE and marginal MAP queries, using the probabilistic model itself as the supervisory signal.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/neupi/";
+            },},{id: "projects-neural-dual-bounds",
+          title: 'Neural Dual Bounds',
+          description: "A neural network predicts dual messages that give a valid upper bound for MAP inference in one forward pass, and a warm start for join-graph linear programming (JGLP).",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/neural-dual-bounds/";
+            },},{id: "projects-learning-to-sample-from-power-distributions",
+          title: 'Learning to Sample from Power Distributions',
+          description: "Neural sampler, trained once per graphical model without labeled solutions, that draws high-probability assignments for new evidence by learning the power distributions of the model&#39;s posterior.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/power-sampling/";
+            },},{id: "projects-relink",
+          title: 'RELINK',
+          description: "Deep reinforcement learning for selecting edges to activate under a budget, to maximize influence spread in closed social networks.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/relink/";
+            },},{id: "projects-sine",
+          title: 'SINE',
+          description: "Neural MPE solver that embeds the graphical model&#39;s structure and parameters, with two methods for discretizing the network&#39;s continuous outputs.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/sine/";
+            },},{id: "projects-ss-cmpe",
+          title: 'SS-CMPE',
+          description: "Self-supervised training of neural networks that solve constrained MPE queries in probabilistic graphical models, without precomputed solutions.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ss-cmpe/";
+            },},{id: "projects-ssmp",
+          title: 'SSMP',
+          description: "Self-supervised neural solver for marginal MAP queries over probabilistic circuits. The trained network answers a query in one forward pass.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ssmp/";
+            },},{id: "projects-human-in-the-loop-feedback-for-vlms",
+          title: 'Human-in-the-Loop Feedback for VLMs',
+          description: "Interactive results for a user study that compares four ways people can review and correct model predictions on videos, weighing human effort against model improvement.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/vlm-feedback/";
+            },},{
+        id: 'social-github',
+        title: 'Github',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/aria-research-lab", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> <script defer src="/assets/al_email_protect/js/email-protect.js"></script> </body> </html>
