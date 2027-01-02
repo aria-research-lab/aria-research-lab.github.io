@@ -94,6 +94,8 @@ A neural sampler, trained without labeled solutions on power distributions, for 
 
 **Publication:** [Learning to Sample from Power Distributions (ICLR 2027)](https://openreview.net/forum?id=atUcqgANfG)
 
+<span class="project-resource-links"><a href="/projects/power-sampling/" class="project-resource-btn"><i class="fa-solid fa-globe" aria-hidden="true"></i> Project</a></span>
+
 </div>
 
 <div class="home-highlight-card" markdown="1">
